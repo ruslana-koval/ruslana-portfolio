@@ -1,4 +1,4 @@
-/** Raised glass look of the current page, shared by nav items and projects. */
+/** Raised glass look of the selected item, shared by nav items, projects and filters. */
 export const ACTIVE_LENS =
   "glass-rim bg-glass-thick bg-sheen-thick shadow-glass-thumb";
 

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ACTIVE_LENS, IDLE_ROW } from "@/components/layout/sidebar/active-lens";
+import { ACTIVE_LENS, IDLE_ROW } from "@/components/ui/active-lens";
 import { Icon } from "@/components/ui/Icon";
 import type { NavAccent, NavEntry } from "@/content/site";
 import { classNames } from "@/lib/class-names";

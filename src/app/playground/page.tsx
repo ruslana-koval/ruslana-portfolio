@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { FilterDemo } from "./FilterDemo";
 import { PlaygroundSection } from "./PlaygroundSection";
 import { TokenGallery } from "./TokenGallery";
+import { RecommendationCard } from "@/components/home/RecommendationCard";
+import { WorkCard } from "@/components/home/WorkCard";
 import { ContentCard } from "@/components/layout/ContentCard";
 import { NavItem } from "@/components/layout/sidebar/NavItem";
 import { ProfileCard } from "@/components/layout/sidebar/ProfileCard";
@@ -14,6 +17,7 @@ import { GlassCaption } from "@/components/ui/GlassCaption";
 import { IconButton } from "@/components/ui/IconButton";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { getProjectCover, PROJECTS } from "@/content/projects";
+import { RECOMMENDATIONS, WORK } from "@/content/home";
 import { NAV_ENTRIES } from "@/content/site";
 import { jetbrainsMono } from "@/fonts/cases";
 
@@ -80,6 +84,17 @@ export default function PlaygroundPage() {
           <Chip>Mobile app</Chip>
           <Chip size="sm">Product design</Chip>
           <Chip size="sm">2026</Chip>
+        </div>
+      </PlaygroundSection>
+
+      <PlaygroundSection title="Filter">
+        <FilterDemo />
+      </PlaygroundSection>
+
+      <PlaygroundSection title="Home cards">
+        <div className="grid items-start gap-6 md:grid-cols-2">
+          <WorkCard item={WORK.items[0]} />
+          <RecommendationCard recommendation={RECOMMENDATIONS.items[0]} />
         </div>
       </PlaygroundSection>
 

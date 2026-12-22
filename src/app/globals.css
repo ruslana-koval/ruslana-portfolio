@@ -9,6 +9,9 @@
  * scale (p-2 = 8px, gap-6 = 24px).
  */
 
+/* Real `disabled`, or `aria-disabled` for controls that keep a tooltip. */
+@custom-variant inactive (&:is(:disabled, [aria-disabled="true"]));
+
 /* `inline` so utilities resolve font variables set on nested case wrappers. */
 @theme inline {
   --font-sans: var(--family-inter), system-ui, sans-serif;
@@ -87,6 +90,7 @@
   /* Raw radii in Figma, no variables */
   --radius-glyph: 0.375rem;
   --radius-thumbnail: 0.4375rem;
+  --radius-avatar: 0.5rem;
   --radius-content: 1.75rem; /* one radius for all pages; Figma mixes 16px and 28px */
   --radius-shell: 1.5rem;
   --radius-cover-panel: 1.75rem;

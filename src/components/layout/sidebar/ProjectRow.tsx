@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ACTIVE_LENS, IDLE_ROW } from "@/components/layout/sidebar/active-lens";
+import { ACTIVE_LENS, IDLE_ROW } from "@/components/ui/active-lens";
 import {
   getProjectHref,
   getProjectThumbnail,

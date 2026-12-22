@@ -1,7 +1,14 @@
+export type ProjectSlug =
+  | "lunaflow"
+  | "courtspace"
+  | "estateon"
+  | "the-coat"
+  | "sono";
+
 export type Project = {
-  slug: string;
+  slug: ProjectSlug;
   title: string;
-  /** Sidebar line: category and year. */
+  /** Category and year: sidebar line and the tag on Home covers. */
   sidebarMeta: string;
   /** Mono line on the "See more" card. */
   cardMeta: string;
@@ -45,6 +52,12 @@ export const PROJECTS: Project[] = [
     description: "Music streaming that picks music to match your mood.",
   },
 ];
+
+export const getProject = (slug: ProjectSlug): Project => {
+  const project = PROJECTS.find((candidate) => candidate.slug === slug);
+  if (!project) throw new Error(`Unknown project: ${slug}`);
+  return project;
+};
 
 export const getProjectHref = ({ slug }: Project) => `/work/${slug}`;
 export const getProjectThumbnail = ({ slug }: Project) =>

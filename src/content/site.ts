@@ -1,16 +1,18 @@
 import type { IconName } from "@/components/ui/Icon";
 
 const EMAIL = "ruslanakoval.main@gmail.com";
+const LINKEDIN_URL = "https://www.linkedin.com/in/ruslana-koval/";
 
 export const PROFILE = {
   name: "Ruslana",
-  role: "UI/UX designer, Irpin",
+  role: "Product designer, Irpin",
   status: "Open to projects",
   city: "Irpin",
   location: "Irpin, Ukraine",
   // "Europe/Kyiv" is the newer name, but older browsers only know this one.
   timeZone: "Europe/Kiev",
   email: EMAIL,
+  recommendationsUrl: `${LINKEDIN_URL}details/recommendations/`,
 } as const;
 
 export type NavAccent = "blue" | "orange" | "green" | "indigo";
@@ -35,7 +37,7 @@ export const NAV_ENTRIES: NavEntry[] = [
   },
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/ruslana-koval/",
+    href: LINKEDIN_URL,
     icon: "nav-linkedin",
     accent: "indigo",
     isExternal: true,
