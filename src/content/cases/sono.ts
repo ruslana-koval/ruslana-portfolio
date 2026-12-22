@@ -1,4 +1,5 @@
 import type { SonoStudy } from "@/content/cases/types";
+import type { LoopVideoSource, Region } from "@/content/media";
 
 const IMAGES = "/images/sono";
 const VIDEOS = "/videos/sono";
@@ -7,6 +8,13 @@ const PHONE_SIZE = { width: 891, height: 1869 } as const;
 
 /** Rounded from 23.42px in Figma. */
 const ICON_SIZE = { width: 23, height: 23 } as const;
+
+/** Video that shows only the part of its frame that is visible in Figma. */
+const croppedVideo = (name: string, crop: Region): LoopVideoSource => ({
+  src: `${VIDEOS}/${name}.mp4`,
+  poster: `${VIDEOS}/${name}-poster.jpg`,
+  screen: { x: 0, y: 0, width: 100, height: 100, crop },
+});
 
 export const SONO: SonoStudy = {
   slug: "sono",
@@ -180,6 +188,12 @@ export const SONO: SonoStudy = {
           alt: "Phone on a dark rock against an orange wall with the Home screen: top picks, recently played and the player bar.",
           width: 851,
           height: 1140,
+          video: croppedVideo("home-card", {
+            x: 27.71,
+            y: 0,
+            width: 44.58,
+            height: 100,
+          }),
         },
         tag: "Home: mood picks and recently played",
       },
@@ -228,6 +242,12 @@ export const SONO: SonoStudy = {
         alt: "Sono UI kit in Figma: rows with atoms and molecules, organisms and templates.",
         width: 1062,
         height: 1064,
+        video: croppedVideo("ui-kit", {
+          x: 16.88,
+          y: 0.49,
+          width: 55.31,
+          height: 98.54,
+        }),
       },
       tag: "UI kit",
     },
@@ -245,6 +265,12 @@ export const SONO: SonoStudy = {
       alt: "",
       width: 557,
       height: 555,
+      video: croppedVideo("logo", {
+        x: 28.13,
+        y: 8.33,
+        width: 43.52,
+        height: 77.08,
+      }),
     },
     dock: {
       src: `${IMAGES}/app-icon-dock.jpg`,
@@ -268,6 +294,12 @@ export const SONO: SonoStudy = {
       alt: "Orange circles that spread like a sound wave on a black background.",
       width: 1208,
       height: 597,
+      video: croppedVideo("bento", {
+        x: 19.74,
+        y: 27.34,
+        width: 60.4,
+        height: 55.28,
+      }),
     },
     arrow: {
       src: `${IMAGES}/arrow-tile.svg`,
