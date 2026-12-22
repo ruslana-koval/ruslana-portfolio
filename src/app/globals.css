@@ -67,13 +67,36 @@
   --color-glass-rim: rgb(255 255 255 / 0.85);
   --color-glass-edge: rgb(0 0 0 / 0.07);
 
+  /* Dark glass over images: raw values in Figma, no variables */
+  --color-glass-caption: rgb(10 10 10 / 0.42);
+  --color-glass-cover: rgb(10 10 10 / 0.38);
+  --color-glass-dark-rim: rgb(255 255 255 / 0.16);
+  --color-glass-arrow: rgb(255 255 255 / 0.2);
+  --color-cover-backdrop: #171717;
+  --color-on-cover-meta: rgb(255 255 255 / 0.7);
+  --color-on-cover: rgb(255 255 255 / 0.85);
+
   /* Radii */
   --radius-tile: 0.625rem;
   --radius-control: 0.75rem;
   --radius-card: 1.25rem;
   --radius-panel: 1.375rem;
-  --radius-window: 1.75rem;
+  --radius-window: 1.75rem; /* variable exists, but the Window layer uses 24px */
   --radius-pill: 999px;
+
+  /* Raw radii in Figma, no variables */
+  --radius-glyph: 0.375rem;
+  --radius-thumbnail: 0.4375rem;
+  --radius-content: 1.75rem; /* one radius for all pages; Figma mixes 16px and 28px */
+  --radius-shell: 1.5rem;
+  --radius-cover-panel: 1.75rem;
+  --radius-cover: 2.5rem;
+
+  /* Layout sizes measured on the Home frame */
+  --container-window: 87.5rem;
+  --container-search: 33.375rem;
+  --spacing-sidebar: 14.75rem;
+  --spacing-gutter: 5.0625rem; /* side padding of the content card */
 
   /* Shadows */
   --shadow-rest: 0 1px 2px rgb(0 0 0 / 0.04); /* Elevation/Rest */
@@ -92,6 +115,47 @@
     0 8px 20px rgb(0 0 0 / 0.26), inset 0 1px 0 rgb(255 255 255 / 0.26),
     inset 0 -1px 0 rgb(0 0 0 / 0.25);
   --shadow-button-pressed: inset 0 1px 4px rgb(0 0 0 / 0.28);
+  --shadow-window: 0 24px 60px rgb(0 0 0 / 0.35);
+
+  /* Background blur: half the Figma radius, as in Figma's own CSS export */
+  --blur-glass: 8px;
+  --blur-control: 4px;
+  --blur-caption: 10px;
+  --blur-cover: 12px;
+
+  /* Motion, from the Figma guidelines frame */
+  --transition-duration-press: 120ms;
+  --transition-duration-hover: 200ms;
+  --transition-duration-lift: 250ms;
+  --transition-duration-select: 280ms;
+
+  /* Gradients. Sheens sit on top of a fill; the rim is a 1px border. */
+  --background-image-backdrop: linear-gradient(
+    rgb(171 194 218),
+    rgb(5 47 89) 35%,
+    rgb(0 0 0 / 0)
+  );
+  --background-image-sheen: linear-gradient(
+    rgb(255 255 255 / 0.35),
+    rgb(255 255 255 / 0) 60%
+  );
+  --background-image-sheen-thick: linear-gradient(
+    rgb(255 255 255 / 0.4),
+    rgb(255 255 255 / 0) 70%
+  );
+  --background-image-sheen-ink: linear-gradient(
+    rgb(255 255 255 / 0.16),
+    rgb(255 255 255 / 0) 55%
+  );
+  --background-image-sheen-ink-hover: linear-gradient(
+    rgb(255 255 255 / 0.2),
+    rgb(255 255 255 / 0) 60%
+  );
+  --background-image-rim: linear-gradient(
+    rgb(255 255 255 / 0.95),
+    rgb(255 255 255 / 0.35) 50%,
+    rgb(0 0 0 / 0.06)
+  );
 
   /* Type scale: each text-* utility sets size, line height, tracking, weight */
   --text-display-xl: 3.5rem;
@@ -191,6 +255,45 @@
   --text-badge: 0.6875rem;
   --text-badge--line-height: 1.2;
   --text-badge--font-weight: 600;
+
+  /* Project card text: raw values in Figma, no text styles */
+  --text-cover-meta: 0.6875rem;
+  --text-cover-meta--line-height: 1rem;
+  --text-cover-meta--font-weight: 400;
+
+  --text-cover-title: 1.25rem;
+  --text-cover-title--line-height: 1.625rem;
+  --text-cover-title--font-weight: 600;
+
+  --text-cover-body: 0.875rem;
+  --text-cover-body--line-height: 1.25rem;
+  --text-cover-body--font-weight: 400;
+}
+
+/*
+ * 1px gradient border. A pseudo-element, because CSS borders cannot take a
+ * gradient on rounded corners. It also keeps active rows from changing size.
+ */
+@utility glass-rim {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: var(--background-image-rim);
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+}
+
+/* For narrow glass panels, where a scrollbar would squeeze the content. */
+@utility scrollbar-hidden {
+  scrollbar-width: none;
 }
 
 @layer base {
@@ -198,6 +301,11 @@
     background-color: var(--color-canvas);
     color: var(--color-ink);
     font-family: var(--font-sans);
+  }
+
+  /* The page behind an open menu must not scroll. */
+  html:has(dialog[open]) {
+    overflow: hidden;
   }
 
   :focus-visible {

@@ -17,6 +17,7 @@ Figma file key: `ffVpNI8eNlNSo9nQEF9fUR`, page "done".
 
 - Case content lives in typed data/MDX files (`src/content/cases/`), separate from layout components.
 - Images go to `/public/images/<page>/` with descriptive names and are rendered with `next/image`.
+- All site copy is in English. The CourtSpace frame in Figma still has Ukrainian text: translate all of it to English when building that case.
 
 ## Accessibility
 
