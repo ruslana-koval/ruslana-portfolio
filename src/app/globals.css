@@ -183,6 +183,7 @@
   --transition-duration-hover: 200ms;
   --transition-duration-lift: 250ms;
   --transition-duration-select: 280ms;
+  --transition-duration-step: 350ms;
   --transition-duration-reveal: 500ms;
   --transition-duration-fill: 700ms;
 

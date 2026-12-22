@@ -377,18 +377,22 @@ export type KeyDecisionContent = {
   takeaway: { tag: string; text: string };
 };
 
-export type FlowStep = {
+type FlowState = {
   title: string;
-  text: string;
   image: CaseImage;
-  /** Decorative line to the next step. */
-  arrow?: CaseImage;
+  /** Price on this screen. Stays until a later state changes it. */
+  total?: { value: string; note: string };
 };
+
+export type FlowStep = FlowState & { text: string };
+
+export type FlowPayment = FlowState & { paragraphs: string[] };
 
 export type BookingFlowContent = {
   intro: PosterIntro;
   steps: FlowStep[];
-  payment: { image: CaseImage; tag: string; paragraphs: string[] };
+  /** Last state of the sequence, without a number. */
+  payment: FlowPayment;
 };
 
 export type CourtSpaceStudy = CaseStudy & {

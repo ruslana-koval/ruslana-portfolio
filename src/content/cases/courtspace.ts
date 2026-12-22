@@ -1,18 +1,15 @@
 import type { CourtSpaceStudy } from "@/content/cases/types";
 
 const IMAGES = "/images/courtspace";
+const VIDEOS = "/videos/courtspace";
 
-/** Size of every phone picture in the booking flow. */
-const FLOW_SCREEN = { width: 803, height: 1644 } as const;
+/** Size of every app screen in the booking flow. The phone is separate. */
+const FLOW_SCREEN = { width: 740, height: 1594 } as const;
 /** Size of the phone pictures in the key decision. */
 const COURT_SCREEN = { width: 870, height: 1812 } as const;
 /** Size of the phone pictures in the system states. */
 const STATE_SCREEN = { width: 866, height: 1773 } as const;
 
-/*
- * Files that end in `-poster` are still frames of videos. When a video is
- * ready, add `video: { src, poster }` to that image.
- */
 export const COURTSPACE: CourtSpaceStudy = {
   slug: "courtspace",
   category: "SportsTech · Mobile",
@@ -198,10 +195,14 @@ export const COURTSPACE: CourtSpaceStudy = {
       height: 1600,
     },
     wide: {
-      src: `${IMAGES}/tile-home-app-poster.jpg`,
+      src: `${VIDEOS}/tile-accent-poster.jpg`,
       alt: "CourtSpace home screen on a phone: search, list and map buttons, and a club card with its address and price per hour.",
       width: 1600,
       height: 908,
+      video: {
+        src: `${VIDEOS}/tile-accent.mp4`,
+        poster: `${VIDEOS}/tile-accent-poster.jpg`,
+      },
     },
     small: [
       {
@@ -210,6 +211,18 @@ export const COURTSPACE: CourtSpaceStudy = {
           alt: "CourtSpace logo in 3D with a tennis ball instead of the “o”.",
           width: 810,
           height: 942,
+          video: {
+            src: `${VIDEOS}/logo-3d.mp4`,
+            poster: `${VIDEOS}/logo-3d-poster.jpg`,
+            // The wide recording keeps its width in the tall tile.
+            screen: {
+              x: 0,
+              y: 24.59,
+              width: 100,
+              height: 50.31,
+              crop: { x: 1.4, y: 0, width: 97.87, height: 100 },
+            },
+          },
         },
       },
       {
@@ -229,6 +242,17 @@ export const COURTSPACE: CourtSpaceStudy = {
       alt: "A phone hangs on an orange rope and shows the Saved screen with four tennis clubs.",
       width: 2268,
       height: 1742,
+      video: {
+        src: `${VIDEOS}/screen-flow-a.mp4`,
+        poster: `${VIDEOS}/screen-flow-a-poster.jpg`,
+        screen: {
+          x: 0,
+          y: 0,
+          width: 100,
+          height: 100,
+          crop: { x: 1.38, y: 0, width: 90.57, height: 92.65 },
+        },
+      },
     },
   },
 
@@ -400,95 +424,67 @@ export const COURTSPACE: CourtSpaceStudy = {
         title: "Club",
         text: "Price per hour, surfaces and free days at a glance.",
         image: {
-          src: `${IMAGES}/flow-home.webp`,
+          src: `${IMAGES}/booking-club.webp`,
           alt: "Home screen with search and club cards.",
           ...FLOW_SCREEN,
-        },
-        arrow: {
-          src: `${IMAGES}/flow-arrow-1.svg`,
-          alt: "",
-          width: 272,
-          height: 155,
         },
       },
       {
         title: "Date and players",
         text: "Taken times are crossed out, so free slots stand out.",
         image: {
-          src: `${IMAGES}/flow-club-detail.webp`,
+          src: `${IMAGES}/booking-date.webp`,
           alt: "Club screen: court type, date and time slots.",
           ...FLOW_SCREEN,
-        },
-        arrow: {
-          src: `${IMAGES}/flow-arrow-2.svg`,
-          alt: "",
-          width: 379,
-          height: 183,
         },
       },
       {
         title: "Coach",
         text: "Photo, level, languages and free hours of every coach.",
         image: {
-          src: `${IMAGES}/flow-coaches.webp`,
+          src: `${IMAGES}/booking-coach.webp`,
           alt: "List of coaches with level, languages and price per hour.",
           ...FLOW_SCREEN,
-        },
-        arrow: {
-          src: `${IMAGES}/flow-arrow-3.svg`,
-          alt: "",
-          width: 372,
-          height: 116,
         },
       },
       {
         title: "Court",
         text: "Photo or map: number, surface and row of every court.",
+        total: { value: "₴600", note: "Court · 1 hour" },
         image: {
-          src: `${IMAGES}/flow-courts.webp`,
+          src: `${IMAGES}/booking-court.webp`,
           alt: "“Choose a court” screen with photos of the courts.",
           ...FLOW_SCREEN,
-        },
-        arrow: {
-          src: `${IMAGES}/flow-arrow-4.svg`,
-          alt: "",
-          width: 188,
-          height: 116,
         },
       },
       {
         title: "Summary",
         text: "Court, coach and equipment as separate lines with prices.",
+        total: { value: "₴1,680", note: "Total" },
         image: {
-          src: `${IMAGES}/flow-summary.webp`,
+          src: `${IMAGES}/booking-summary.webp`,
           alt: "Booking summary with the price of every item and the total.",
           ...FLOW_SCREEN,
-        },
-        arrow: {
-          src: `${IMAGES}/flow-arrow-3.svg`,
-          alt: "",
-          width: 372,
-          height: 116,
         },
       },
       {
         title: "Done",
         text: "Court number, time and a “Send to players” button.",
         image: {
-          src: `${IMAGES}/flow-confirmed.webp`,
+          src: `${IMAGES}/booking-done.webp`,
           alt: "Confirmation “Court 3 is yours” with the date, time and address.",
           ...FLOW_SCREEN,
         },
       },
     ],
     payment: {
+      title: "Payment",
+      total: { value: "₴1,680", note: "Total · 4 items" },
       image: {
-        src: `${IMAGES}/payment.webp`,
+        src: `${IMAGES}/booking-payment.webp`,
         alt: "Payment screen: itemised total, Apple Pay selected, a card as the second option and a “Pay ₴1,680” button.",
-        width: 880,
-        height: 1830,
+        ...FLOW_SCREEN,
       },
-      tag: "Payment",
       paragraphs: [
         "The total is itemised: court, coach, rackets, balls. Same as in the booking summary.",
         "Apple Pay by default, card as a backup. One button, with the amount right on it.",
@@ -512,6 +508,17 @@ export const COURTSPACE: CourtSpaceStudy = {
         alt: "A phone with the CourtSpace home screen stands on an orange clay court next to a racket and a ball.",
         width: 1924,
         height: 1812,
+        video: {
+          src: `${VIDEOS}/before-after.mp4`,
+          poster: `${VIDEOS}/before-after-poster.jpg`,
+          screen: {
+            x: 36.11,
+            y: 18.72,
+            width: 27.38,
+            height: 64.42,
+            radius: "15.5% / 7%",
+          },
+        },
       },
     },
   },
@@ -565,10 +572,14 @@ export const COURTSPACE: CourtSpaceStudy = {
     },
     figure: {
       image: {
-        src: `${IMAGES}/prototype-poster.jpg`,
+        src: `${VIDEOS}/screen-flow-b-poster.jpg`,
         alt: "The prototype in Figma: onboarding and booking screens connected with arrows.",
         width: 2268,
         height: 1996,
+        video: {
+          src: `${VIDEOS}/screen-flow-b.mp4`,
+          poster: `${VIDEOS}/screen-flow-b-poster.jpg`,
+        },
       },
     },
   },
