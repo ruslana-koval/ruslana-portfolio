@@ -1,0 +1,22 @@
+# Ruslana Portfolio
+
+Product design portfolio built with Next.js, TypeScript and Tailwind CSS.
+
+Requires a stable Node.js release (24 recommended, see `.nvmrc`). The dev server
+crashes on the Node 27 alpha.
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:3000. Run `npm run lint` and `npm run build` before
+sharing a change. Project rules are in [CLAUDE.md](CLAUDE.md).
+
+## Structure
+
+- `src/app`: routes, root layout, design tokens (`globals.css`)
+- `src/components/layout`: shared window, sidebar and top bar
+- `src/content/cases`: case study content
+- `src/fonts`: site and case fonts, with open licensing TODOs
+- `public/images/<page>`: images grouped by page
