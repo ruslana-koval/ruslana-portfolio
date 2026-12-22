@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { CaseHeader } from "@/components/case/CaseHeader";
 import { CaseHero } from "@/components/case/CaseHero";
+import { HeroIntro } from "@/components/case/HeroIntro";
 import { ContentCard, SIDE_PADDING } from "@/components/layout/ContentCard";
 import type { CaseStudy } from "@/content/cases/types";
 import { getProject } from "@/content/projects";
@@ -35,7 +36,11 @@ export const CasePage = ({
         logo={study.logo}
         nav={study.nav}
       />
-      <CaseHero {...study.hero} />
+      {"title" in study.hero ? (
+        <HeroIntro {...study.hero} />
+      ) : (
+        <CaseHero {...study.hero} />
+      )}
       {/* The header stays light: it is glass over the page. */}
       <div
         data-scheme={isDark ? "dark" : undefined}

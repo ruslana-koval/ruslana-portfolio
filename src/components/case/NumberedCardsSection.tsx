@@ -1,5 +1,8 @@
 import { CaseSection } from "@/components/case/CaseSection";
-import { PosterHeader } from "@/components/case/PosterHeader";
+import {
+  PosterHeader,
+  type PosterHeaderVariant,
+} from "@/components/case/PosterHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import type { CaseSectionId, NumberedCardsContent } from "@/content/cases/types";
 import { classNames } from "@/lib/class-names";
@@ -8,6 +11,9 @@ import { formatOrdinal } from "@/lib/format-ordinal";
 type NumberedCardsSectionProps = NumberedCardsContent & {
   id?: CaseSectionId;
   className?: string;
+  variant?: PosterHeaderVariant;
+  /** See `PosterHeader`. */
+  isTextOnTop?: boolean;
 };
 
 export const NumberedCardsSection = ({
@@ -15,9 +21,11 @@ export const NumberedCardsSection = ({
   cards,
   id,
   className,
+  variant,
+  isTextOnTop,
 }: NumberedCardsSectionProps) => (
   <CaseSection id={id} className={classNames("gap-10", className)}>
-    <PosterHeader {...intro} />
+    <PosterHeader {...intro} variant={variant} isTextOnTop={isTextOnTop} />
     <ol className="grid gap-4 @2xl:grid-cols-3">
       {cards.map(({ title, text }, index) => (
         <Reveal
@@ -27,7 +35,12 @@ export const NumberedCardsSection = ({
         >
           <p
             aria-hidden="true"
-            className="font-oswald text-impact-sm leading-none text-case-accent"
+            className={classNames(
+              "leading-none text-case-accent",
+              variant === "quiet"
+                ? "font-anton text-display font-normal tracking-normal"
+                : "font-oswald text-impact-sm",
+            )}
           >
             {formatOrdinal(index)}
           </p>

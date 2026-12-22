@@ -3,7 +3,7 @@ import { GlassCaption } from "@/components/ui/GlassCaption";
 import { ACTIVE_LENS } from "@/components/ui/active-lens";
 import { classNames } from "@/lib/class-names";
 
-export type CaseTagVariant = "glass" | "dark" | "mono" | "outline";
+export type CaseTagVariant = "glass" | "dark" | "mono" | "plain" | "outline";
 
 type CaseTagProps = {
   children: ReactNode;
@@ -12,6 +12,7 @@ type CaseTagProps = {
   isLarge?: boolean;
   /**
    * `dark` and `mono` are for dark pages; `mono` is plain accent text.
+   * `plain` is accent text in the font of the page.
    * `outline` is a thin frame with small capitals.
    */
   variant?: CaseTagVariant;
@@ -35,6 +36,19 @@ export const CaseTag = ({
         className={classNames(
           "font-mono text-case-accent",
           isLarge ? "text-base" : "text-body",
+          className,
+        )}
+      >
+        {children}
+      </p>
+    );
+  }
+
+  if (variant === "plain") {
+    return (
+      <p
+        className={classNames(
+          "text-body-sm font-medium tracking-caps text-case-accent",
           className,
         )}
       >

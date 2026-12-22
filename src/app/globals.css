@@ -29,6 +29,7 @@
   --color-case-accent-surface: var(--case-accent-surface);
   --color-case-accent-ring: var(--case-accent-ring);
   --color-case-ink: var(--case-ink);
+  --color-case-ember: var(--case-ember);
   --color-case-board: var(--case-board);
   --color-case-board-line: var(--case-board-line);
   --background-image-case-ember: linear-gradient(
@@ -225,6 +226,19 @@
     rgb(0 0 0 / 0.06)
   );
 
+  /* Soft light on the edges of the Sono bento tiles */
+  --shadow-tile-edge:
+    inset 0 0.75px 1.5px rgb(216 236 248 / 0.2),
+    inset 0 17.5px 41px rgb(168 216 245 / 0.06);
+  --shadow-status-dot: 0 0 16px 2px rgb(245 160 38 / 0.9);
+
+  /* Glows: half the Figma radius, like the glass blur above */
+  --blur-glow-sm: 37px;
+  --blur-glow: 70px;
+  --blur-glow-lg: 100px;
+
+  --tracking-caps: 0.08em;
+
   /* Type scale: each text-* utility sets size, line height, tracking, weight */
   --text-impact-lg: 5.375rem; /* Poster headings, set in Oswald */
   --text-impact-lg--line-height: 1.1;
@@ -267,6 +281,21 @@
   --text-pull-quote--line-height: 1.18;
   --text-pull-quote--letter-spacing: -0.035em;
   --text-pull-quote--font-weight: 500;
+
+  --text-hero: 4.75rem;
+  --text-hero--line-height: 0.98;
+  --text-hero--letter-spacing: -0.03em;
+  --text-hero--font-weight: 600;
+
+  --text-two-tone: 3.25rem; /* Sono section headings */
+  --text-two-tone--line-height: 1.04;
+  --text-two-tone--letter-spacing: -0.03em;
+  --text-two-tone--font-weight: 600;
+
+  --text-two-tone-sm: 2.125rem;
+  --text-two-tone-sm--line-height: 1.04;
+  --text-two-tone-sm--letter-spacing: -0.03em;
+  --text-two-tone-sm--font-weight: 600;
 
   --text-headline: 3.25rem;
   --text-headline--line-height: 1.18;
@@ -504,6 +533,22 @@
   --case-ink: #646566;
   --case-board: #eaeaea;
   --case-board-line: #cfcfcf;
+}
+
+[data-case="sono"] {
+  --case-accent: #f5a026;
+  --case-ember: #e8590c;
+  --color-line-faint: rgb(255 255 255 / 0.08);
+  --color-ink-faded: rgb(255 255 255 / 0.42);
+}
+
+/* Slightly smaller radius for the large cards of a case. */
+[data-corners="soft"] {
+  --radius-cover: 2rem;
+}
+
+[data-corners="compact"] {
+  --radius-cover: 1.5rem;
 }
 
 /* Case with sharp edges: the shared pictures and cards lose their radius. */

@@ -21,7 +21,10 @@ export type CaseSectionId =
   | "solution"
   | "mobile"
   | "design-system"
-  | "results";
+  | "results"
+  | "idea"
+  | "ui-kit"
+  | "value";
 
 export type SectionIntro = {
   tag: string;
@@ -306,6 +309,23 @@ export type HeroPosterContent = {
   meta: string;
 };
 
+/** Glass note over the hero picture. `position` places it on wide screens. */
+export type HeroNote = {
+  position: "left" | "top-right" | "bottom-right";
+  title: string;
+  text: string;
+};
+
+/** Hero that opens with a two-tone page title above the picture. */
+export type HeroIntroContent = {
+  image: CaseMedia;
+  meta: Array<{ label: string; value: string }>;
+  title: string;
+  titleFaded: string;
+  lead: string;
+  notes: HeroNote[];
+};
+
 /** What the case template needs. Every case adds its own sections. */
 export type CaseStudy = {
   slug: ProjectSlug;
@@ -313,7 +333,9 @@ export type CaseStudy = {
   category: string;
   logo?: CaseImage;
   nav: Array<{ id: CaseSectionId; label: string }>;
-  hero: { image: CaseMedia; caption: string; poster?: HeroPosterContent };
+  hero:
+    | { image: CaseMedia; caption: string; poster?: HeroPosterContent }
+    | HeroIntroContent;
 };
 
 export type LunaFlowStudy = CaseStudy & {
@@ -487,5 +509,61 @@ export type TheCoatStudy = CaseStudy & {
   uiKit: { intro: EditorialIntro; figure: FigureContent };
   designSystem: { intro: EditorialIntro; guideline: GuidelineContent };
   outcome: OutcomeContent;
+  otherProjects: OtherProjectsContent;
+};
+
+export type FactsContent = {
+  facts: Array<{ label: string; value: string }>;
+  text: string;
+};
+
+/** Dark card with a heading at the bottom and, optionally, a warm glow. */
+export type GlowCardContent = {
+  tag?: string;
+  title: string;
+  text: string;
+  hasGlow?: boolean;
+};
+
+export type BentoContent = {
+  logo: CaseMedia;
+  dock: CaseImage;
+  /** One row of icons from the UI kit. */
+  icons: { label: string; images: CaseImage[] };
+  wallpaper: CaseMedia;
+  arrow: CaseImage;
+};
+
+export type TypeSpecimenContent = {
+  label: string;
+  weights: string;
+  name: string;
+  /** Sample alphabet, one string per line. */
+  glyphs: string[];
+};
+
+export type SonoStudy = CaseStudy & {
+  overview: FactsContent;
+  problem: NumberedCardsContent;
+  idea: { intro: PosterIntro; phones: PhoneShot[] };
+  decisions: { intro: PosterIntro; cards: GlowCardContent[] };
+  keyScreens: { intro: PosterIntro; screens: CaptionedImage[] };
+  uiKit: {
+    intro: PosterIntro;
+    steps: NumberedCard[];
+    board: CaptionedImage;
+    library: GlowCardContent;
+  };
+  bento: BentoContent;
+  colourAndType: {
+    intro: PosterIntro;
+    typeface: TypeSpecimenContent;
+    swatches: GuidelineSwatch[];
+  };
+  value: {
+    intro: PosterIntro;
+    cards: GlowCardContent[];
+    nextSteps: { title: string; items: NumberedCard[] };
+  };
   otherProjects: OtherProjectsContent;
 };

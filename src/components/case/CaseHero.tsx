@@ -2,10 +2,14 @@ import Image from "next/image";
 import { HeroPoster } from "@/components/case/HeroPoster";
 import { CoverVideo } from "@/components/ui/CoverVideo";
 import { GlassCaption } from "@/components/ui/GlassCaption";
-import type { CaseStudy } from "@/content/cases/types";
+import type { CaseMedia, HeroPosterContent } from "@/content/cases/types";
 import { classNames } from "@/lib/class-names";
 
-type CaseHeroProps = CaseStudy["hero"];
+type CaseHeroProps = {
+  image: CaseMedia;
+  caption: string;
+  poster?: HeroPosterContent;
+};
 
 const SIZES = "(min-width: 1440px) 1144px, 100vw";
 
