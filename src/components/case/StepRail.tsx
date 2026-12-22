@@ -23,7 +23,7 @@ export const StepRail = ({
     >
       <span
         ref={lineRef}
-        // The scroll takes over from here, see `useScrollSteps`.
+        // The scroll takes over from here, see `useBookingScroll`.
         style={{ transform: "scaleY(0)" }}
         className="block size-full origin-top bg-case-accent"
       />

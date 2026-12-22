@@ -1,4 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  FIRST_FRAME,
+  getBookingFrame,
+  getLineProgress,
+  keepSameFrame,
+} from "@/lib/booking-timeline";
+
+/** A dot scrolls slightly past the start of its step, before the tap. */
+const STEP_START_SHARE = 0.1;
 
 const clamp = (value: number, max: number) =>
   Math.min(Math.max(value, 0), max);
@@ -9,19 +18,19 @@ const getPinnedDistance = (track: HTMLElement) =>
 
 /**
  * Splits the scroll through a tall track into equal steps. The page scrolls
- * natively; the hook only reads its position, so it also works backwards.
+ * natively; the hook only reads its position.
  */
-export const useScrollSteps = (count: number) => {
+export const useBookingScroll = (count: number) => {
   const trackRef = useRef<HTMLDivElement>(null);
   /** Line that grows from the first step to the last one. */
   const lineRef = useRef<HTMLSpanElement>(null);
-  const [step, setStep] = useState(0);
+  const [frame, setFrame] = useState(FIRST_FRAME);
 
   useEffect(() => {
-    let frame = 0;
+    let request = 0;
 
     const update = () => {
-      frame = 0;
+      request = 0;
       const track = trackRef.current;
       // The track has no height while its section shows the plain list.
       if (!track || track.offsetHeight === 0) return;
@@ -31,22 +40,22 @@ export const useScrollSteps = (count: number) => {
         1,
       );
       const position = progress * count;
-      setStep(clamp(Math.floor(position), count - 1));
+      setFrame(keepSameFrame(getBookingFrame(position, count)));
       // Set directly, because it changes on every frame of the scroll.
       lineRef.current?.style.setProperty(
         "transform",
-        `scaleY(${clamp(position / (count - 1), 1)})`,
+        `scaleY(${getLineProgress(position, count)})`,
       );
     };
     const scheduleUpdate = () => {
-      if (frame === 0) frame = requestAnimationFrame(update);
+      if (request === 0) request = requestAnimationFrame(update);
     };
 
     scheduleUpdate();
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
     window.addEventListener("resize", scheduleUpdate);
     return () => {
-      cancelAnimationFrame(frame);
+      cancelAnimationFrame(request);
       window.removeEventListener("scroll", scheduleUpdate);
       window.removeEventListener("resize", scheduleUpdate);
     };
@@ -58,12 +67,11 @@ export const useScrollSteps = (count: number) => {
       if (!track) return;
 
       const trackTop = track.getBoundingClientRect().top + window.scrollY;
-      // The middle of the step, so a small scroll does not leave it.
-      const share = (index + 0.5) / count;
+      const share = (index + STEP_START_SHARE) / count;
       window.scrollTo({ top: trackTop + getPinnedDistance(track) * share });
     },
     [count],
   );
 
-  return { trackRef, lineRef, step, scrollToStep };
+  return { trackRef, lineRef, frame, scrollToStep };
 };

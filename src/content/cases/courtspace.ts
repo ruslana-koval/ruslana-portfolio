@@ -422,54 +422,83 @@ export const COURTSPACE: CourtSpaceStudy = {
     steps: [
       {
         title: "Club",
-        text: "Price per hour, surfaces and free days at a glance.",
+        number: "01",
+        captions: ["Price per hour, surfaces and free days at a glance."],
         image: {
           src: `${IMAGES}/booking-club.webp`,
           alt: "Home screen with search and club cards.",
           ...FLOW_SCREEN,
         },
+        // The card of Dynamo Tennis Club.
+        tap: { x: 27, y: 418, width: 685, height: 562, shape: "card" },
       },
       {
         title: "Date and players",
-        text: "Taken times are crossed out, so free slots stand out.",
+        number: "02",
+        captions: ["Taken times are crossed out, so free slots stand out."],
         image: {
           src: `${IMAGES}/booking-date.webp`,
           alt: "Club screen: court type, date and time slots.",
           ...FLOW_SCREEN,
         },
+        // The 18:00 slot.
+        tap: { x: 500, y: 1306, width: 214, height: 71, shape: "chip" },
       },
       {
         title: "Coach",
-        text: "Photo, level, languages and free hours of every coach.",
+        number: "03",
+        captions: ["Photo, level, languages and free hours of every coach."],
         image: {
           src: `${IMAGES}/booking-coach.webp`,
           alt: "List of coaches with level, languages and price per hour.",
           ...FLOW_SCREEN,
         },
+        // The card of Andrii Melnyk, the coach in the summary.
+        tap: { x: 28, y: 471, width: 684, height: 217, shape: "card" },
       },
       {
         title: "Court",
-        text: "Photo or map: number, surface and row of every court.",
-        total: { value: "₴600", note: "Court · 1 hour" },
+        number: "04",
+        captions: ["Photo or map: number, surface and row of every court."],
         image: {
           src: `${IMAGES}/booking-court.webp`,
           alt: "“Choose a court” screen with photos of the courts.",
           ...FLOW_SCREEN,
         },
+        // “Continue”: the court is already selected.
+        tap: { x: 215, y: 1434, width: 497, height: 92, shape: "button" },
       },
       {
         title: "Summary",
-        text: "Court, coach and equipment as separate lines with prices.",
-        total: { value: "₴1,680", note: "Total" },
+        number: "05",
+        captions: ["Court, coach and equipment as separate lines with prices."],
         image: {
           src: `${IMAGES}/booking-summary.webp`,
           alt: "Booking summary with the price of every item and the total.",
           ...FLOW_SCREEN,
         },
+        // “Confirm booking”.
+        tap: { x: 28, y: 1435, width: 684, height: 91, shape: "button" },
+      },
+      {
+        title: "Payment",
+        captions: [
+          "The total is itemised: court, coach, rackets, balls. Same as in the booking summary.",
+          "Apple Pay by default, card as a backup. One button, with the amount right on it.",
+          "Cancellation terms are visible before paying, next to the button. After payment the booking gets a “Paid” status, so no receipt in the chat is needed.",
+        ],
+        image: {
+          src: `${IMAGES}/booking-payment.webp`,
+          alt: "Payment screen: itemised total, Apple Pay selected, a card as the second option and a “Pay ₴1,680” button.",
+          ...FLOW_SCREEN,
+        },
+        // “Pay ₴1,680”.
+        tap: { x: 202, y: 1428, width: 497, height: 91, shape: "button", isLoading: true },
       },
       {
         title: "Done",
-        text: "Court number, time and a “Send to players” button.",
+        number: "06",
+        captions: ["Court number, time and a “Send to players” button."],
         image: {
           src: `${IMAGES}/booking-done.webp`,
           alt: "Confirmation “Court 3 is yours” with the date, time and address.",
@@ -477,20 +506,6 @@ export const COURTSPACE: CourtSpaceStudy = {
         },
       },
     ],
-    payment: {
-      title: "Payment",
-      total: { value: "₴1,680", note: "Total · 4 items" },
-      image: {
-        src: `${IMAGES}/booking-payment.webp`,
-        alt: "Payment screen: itemised total, Apple Pay selected, a card as the second option and a “Pay ₴1,680” button.",
-        ...FLOW_SCREEN,
-      },
-      paragraphs: [
-        "The total is itemised: court, coach, rackets, balls. Same as in the booking summary.",
-        "Apple Pay by default, card as a backup. One button, with the amount right on it.",
-        "Cancellation terms are visible before paying, next to the button. After payment the booking gets a “Paid” status, so no receipt in the chat is needed.",
-      ],
-    },
   },
 
   iteration: {

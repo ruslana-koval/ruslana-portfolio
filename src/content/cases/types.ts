@@ -377,22 +377,30 @@ export type KeyDecisionContent = {
   takeaway: { tag: string; text: string };
 };
 
-type FlowState = {
-  title: string;
-  image: CaseImage;
-  /** Price on this screen. Stays until a later state changes it. */
-  total?: { value: string; note: string };
+/** Element that gets pressed on an app screen, in pixels of its picture. */
+export type TapTarget = {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  shape: "button" | "chip" | "card";
+  /** Shows a spinner on the button before the next screen. */
+  isLoading?: boolean;
 };
 
-export type FlowStep = FlowState & { text: string };
-
-export type FlowPayment = FlowState & { paragraphs: string[] };
+export type FlowStep = {
+  title: string;
+  /** Payment is a part of the booking without a number of its own. */
+  number?: string;
+  captions: string[];
+  image: CaseImage;
+  /** Missing on the last screen. */
+  tap?: TapTarget;
+};
 
 export type BookingFlowContent = {
   intro: PosterIntro;
   steps: FlowStep[];
-  /** Last state of the sequence, without a number. */
-  payment: FlowPayment;
 };
 
 export type CourtSpaceStudy = CaseStudy & {

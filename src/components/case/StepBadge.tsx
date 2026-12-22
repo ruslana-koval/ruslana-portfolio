@@ -1,17 +1,21 @@
 import { classNames } from "@/lib/class-names";
-import { formatOrdinal } from "@/lib/format-ordinal";
 
 type StepBadgeProps = {
   title: string;
-  index: number;
+  number: string;
+  isAccent?: boolean;
 };
 
-/** Name and number of a step. The first one is highlighted. */
-export const StepBadge = ({ title, index }: StepBadgeProps) => (
+/** Name and number of a step. */
+export const StepBadge = ({
+  title,
+  number,
+  isAccent = false,
+}: StepBadgeProps) => (
   <div
     className={classNames(
       "flex w-fit flex-col items-start gap-1.5 rounded-3xl px-4 pt-4 pb-3.5",
-      index === 0
+      isAccent
         ? "bg-case-ember"
         : "border border-line-faint bg-surface-subtle",
     )}
@@ -20,7 +24,7 @@ export const StepBadge = ({ title, index }: StepBadgeProps) => (
       {title}
     </h3>
     <p aria-hidden="true" className="font-oswald text-impact leading-none">
-      {formatOrdinal(index)}
+      {number}
     </p>
   </div>
 );
