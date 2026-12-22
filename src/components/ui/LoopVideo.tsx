@@ -17,8 +17,9 @@ const MOTION_OK = "(prefers-reduced-motion: no-preference)";
 const VISIBLE_SHARE = 0.2;
 
 /**
- * Silent looped video that plays only while it is on screen. With reduced
- * motion the browser skips the source, so only the poster is shown.
+ * Silent looped video that plays only while it is on screen. There is no
+ * `autoPlay`, because it makes the browser download every video at once.
+ * With reduced motion the browser skips the source and shows the poster.
  */
 export const LoopVideo = ({
   src,
@@ -50,7 +51,7 @@ export const LoopVideo = ({
       update();
     };
 
-    // React does not write `muted` to the HTML, and autoplay depends on it.
+    // Browsers only let a script start a video that is muted.
     video.muted = true;
 
     const observer = new IntersectionObserver(
@@ -72,7 +73,6 @@ export const LoopVideo = ({
   return (
     <video
       ref={ref}
-      autoPlay
       muted
       loop
       playsInline
