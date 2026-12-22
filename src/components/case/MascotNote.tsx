@@ -7,11 +7,11 @@ type MascotNoteProps = NonNullable<SummaryContent["mascot"]>;
 
 /** Mascot leaning over the card below, with a speech bubble behind it. */
 export const MascotNote = ({ image, greeting, message }: MascotNoteProps) => (
-  <div className="relative flex flex-col items-center gap-4 @3xl:items-end @3xl:pr-34.5">
+  <div className="relative flex flex-col items-center gap-4 @3xl:items-end @3xl:pr-10 @4xl:pr-34.5">
     <div
       className={classNames(
         ACTIVE_LENS,
-        "flex flex-col gap-0.75 rounded-3xl px-5.75 py-5.5 @3xl:absolute @3xl:top-11 @3xl:left-0 @3xl:w-121.5",
+        "flex flex-col gap-0.75 rounded-3xl px-5.75 py-5.5 @3xl:absolute @3xl:top-11 @3xl:left-0 @3xl:w-83.75 @4xl:right-126 @4xl:left-auto",
       )}
     >
       <p className="text-heading-sm">{greeting}</p>

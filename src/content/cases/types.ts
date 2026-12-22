@@ -62,7 +62,6 @@ export type Persona = {
   context: string;
   statement: string;
   lists: Array<{ title: string; tone: PersonaListTone; items: string[] }>;
-  note?: { title: string; text: string };
 };
 
 export type PersonasContent = {
@@ -93,6 +92,8 @@ export type ResearchContent = {
     tag: string;
     title: string;
     text: string;
+    /** A few stories from the board as real text. */
+    stories: { label: string; items: string[] };
     board: CaptionedImage;
   };
 };

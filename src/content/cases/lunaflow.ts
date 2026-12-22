@@ -238,27 +238,48 @@ export const LUNAFLOW: CaseStudy = {
             height: 610,
           },
           context:
-            "Supporting persona: a scenario the design also has to handle",
+            "Works full time, has a family, studies in the evenings or on the commute",
           statement:
-            "Has 20 free minutes and wants to spend them learning, not searching.",
+            "“I don’t have much time. If a lesson is simple and works even offline, I’ll finish it.”",
           lists: [
             {
-              title: "Pain",
+              title: "Pains",
               tone: "pain",
               items: [
-                "Hunting for a file or trying to remember where he stopped.",
+                "Constant lack of time",
+                "Distractions from work, family and messages",
+                "Unstable internet and technical hiccups",
               ],
             },
             {
-              title: "Need",
+              title: "Goals",
               tone: "goal",
-              items: ["See right away what he can finish in a free 20 minutes."],
+              items: [
+                "Learn in free time without overload",
+                "Practical skills he can use right away",
+                "Access to lessons offline and after the course ends",
+              ],
+            },
+            {
+              title: "Motivation",
+              tone: "neutral",
+              items: [
+                "Short, clear lessons of 20–30 minutes",
+                "Listening in the background, faster playback",
+                "A simple interface that works on a weak connection",
+              ],
+            },
+            {
+              title: "Behaviour",
+              tone: "accent",
+              items: [
+                "Studies in the evening or on the commute",
+                "Uses PDF summaries as the main material",
+                "Watches lessons at 1.5–2x",
+                "Often pauses a course and comes back later",
+              ],
             },
           ],
-          note: {
-            title: "Why this persona is here",
-            text: "The full profile is built for Maryna, the primary persona. Oleksandr is a scenario the same screens have to handle without extra work from the student.",
-          },
         },
         {
           id: "sofia",
@@ -271,28 +292,48 @@ export const LUNAFLOW: CaseStudy = {
             width: 499,
             height: 612,
           },
-          context:
-            "Supporting persona: a scenario the design also has to handle",
+          context: "Marketer, growing her digital skills alongside work",
           statement:
-            "Loses the thread when the course lives in several places at once.",
+            "“Learning has to be structured and practical. That’s the only way I feel I’m growing.”",
           lists: [
             {
-              title: "Pain",
+              title: "Pains",
               tone: "pain",
               items: [
-                "Learning is scattered across channels, so context gets lost.",
+                "Dry content without practice or examples",
+                "No mentor feedback, so her confidence drops",
+                "Materials and chats scattered across different tools",
               ],
             },
             {
-              title: "Need",
+              title: "Goals",
               tone: "goal",
-              items: ["A clear course structure and knowing what to do next."],
+              items: [
+                "Learn at her own pace, but with structure and deadlines",
+                "Quality feedback to feel sure of her knowledge",
+                "A clear progress bar to see her results",
+              ],
+            },
+            {
+              title: "Motivation",
+              tone: "neutral",
+              items: [
+                "The course price: she doesn’t want to lose the investment",
+                "Practical examples that work in real life",
+                "Deadlines and group tasks",
+              ],
+            },
+            {
+              title: "Behaviour",
+              tone: "accent",
+              items: [
+                "Watches recorded lectures when it suits her",
+                "Does homework right after a lesson to keep the context",
+                "Uses reminders and a calendar for live sessions",
+                "Keeps notes and materials in one place",
+              ],
             },
           ],
-          note: {
-            title: "Why this persona is here",
-            text: "The full profile is built for Maryna, the primary persona. Sofia is a scenario the same screens have to handle without extra work from the student.",
-          },
         },
         {
           id: "serhii",
@@ -305,26 +346,46 @@ export const LUNAFLOW: CaseStudy = {
             width: 499,
             height: 612,
           },
-          context:
-            "Supporting persona: a scenario the design also has to handle",
+          context: "Junior designer who wants to reach middle level fast",
           statement:
-            "Learns for a job and measures progress by what he can show.",
+            "“Learning isn’t enough for me. I want a result I can show an employer.”",
           lists: [
             {
-              title: "Pain",
+              title: "Pains",
               tone: "pain",
-              items: ["Courses without real projects don’t feel like progress."],
+              items: [
+                "Courses without certificates or cases don’t feel like progress",
+                "Material without current examples feels dead",
+              ],
             },
             {
-              title: "Need",
+              title: "Goals",
               tone: "goal",
-              items: ["A result he can show an employer."],
+              items: [
+                "Practical skills he can show an employer",
+                "Certificates for LinkedIn and his portfolio",
+                "Real-world examples of the skills",
+              ],
+            },
+            {
+              title: "Motivation",
+              tone: "neutral",
+              items: [
+                "Certificates and formal proof",
+                "Practical results: projects and cases",
+                "Applying knowledge at work right away",
+              ],
+            },
+            {
+              title: "Behaviour",
+              tone: "accent",
+              items: [
+                "Chooses courses with certificates and real projects",
+                "Keeps LinkedIn updated and shares achievements",
+                "Values short PDF summaries as proof",
+              ],
             },
           ],
-          note: {
-            title: "Why this persona is here",
-            text: "The full profile is built for Maryna, the primary persona. Serhii is a scenario the same screens have to handle without extra work from the student.",
-          },
         },
       ],
     },
@@ -332,12 +393,14 @@ export const LUNAFLOW: CaseStudy = {
       tag: "MVP priorities",
       title: "User stories",
       text: "After interviews with the stakeholder and students, I wrote user stories and sorted them by epic and priority: Must, Should and Nice to have. That showed what the MVP can't work without and what can wait.",
+      // Figma has only the label so far; the list appears once items are added.
+      stories: { label: "6 of 80+ stories", items: [] },
       board: {
         image: {
-          src: `${IMAGES}/user-stories.jpg`,
-          alt: "User stories on yellow notes in four groups: platform and access, planning, course content, and AI as a coach.",
-          width: 1150,
-          height: 1152,
+          src: `${IMAGES}/user-stories-board.jpg`,
+          alt: "User stories on yellow sticky notes, grouped by topic: the groups in view include course content and AI as a coach.",
+          width: 944,
+          height: 945,
         },
         tag: "User stories by priority",
       },
@@ -573,7 +636,7 @@ export const LUNAFLOW: CaseStudy = {
             className: "top-3.5 -left-2.5 w-82.75",
           },
         ],
-        hasCornerSpark: true,
+        sparks: ["top-39 left-18.75 text-lg"],
       },
       {
         tone: "butter",
