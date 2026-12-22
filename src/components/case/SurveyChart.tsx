@@ -1,0 +1,50 @@
+import type { ChartColor, SurveyChartContent } from "@/content/cases/types";
+import { classNames } from "@/lib/class-names";
+
+type SurveyChartProps = SurveyChartContent;
+
+const BAR_COLORS: Record<ChartColor, string> = {
+  coral: "bg-chart-coral",
+  purple: "bg-chart-purple",
+  light: "bg-chart-light",
+  orange: "bg-chart-orange",
+  yellow: "bg-chart-yellow",
+  blue: "bg-chart-blue",
+  muted: "bg-chart-muted",
+};
+
+/** Horizontal bars. The most popular answer fills the whole track. */
+export const SurveyChart = ({ question, note, answers }: SurveyChartProps) => {
+  const maxCount = Math.max(...answers.map(({ count }) => count));
+
+  return (
+    <div className="flex flex-col gap-3.5 rounded-content bg-surface-chart px-6 pt-5.5 pb-6 text-ink-inverse">
+      <div className="flex flex-col gap-0.5">
+        <h4 className="text-body-lg font-semibold">{question}</h4>
+        {note && <p className="text-caption text-ink-tertiary">{note}</p>}
+      </div>
+      <ul className="flex flex-col gap-3.5">
+        {answers.map(({ label, count, color }) => (
+          <li key={label} className="flex flex-col gap-1.5">
+            <p className="flex justify-between gap-4 text-body-sm">
+              <span className="text-chart-label">{label}</span>
+              <span className="font-semibold">{count}</span>
+            </p>
+            <div
+              aria-hidden="true"
+              className="h-2 overflow-hidden rounded-pill bg-chart-track"
+            >
+              <div
+                className={classNames(
+                  "h-full rounded-pill",
+                  BAR_COLORS[color],
+                )}
+                style={{ width: `${(count / maxCount) * 100}%` }}
+              />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};

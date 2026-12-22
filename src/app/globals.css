@@ -20,6 +20,20 @@
   --font-oswald: var(--family-oswald), sans-serif;
   --font-mulish: var(--family-mulish), sans-serif;
   --font-montserrat: var(--family-montserrat), sans-serif;
+
+  /* Case colours: values are set per case in `[data-case]` below. */
+  --color-case-accent: var(--case-accent);
+  --color-case-accent-soft: var(--case-accent-soft);
+  --color-case-accent-line: var(--case-accent-line);
+  --color-case-accent-surface: var(--case-accent-surface);
+  --color-case-accent-ring: var(--case-accent-ring);
+  --shadow-case-accent: 0 8px 18px -6px var(--case-accent-shadow);
+
+  /* Card colours: values are set per `[data-tone]` inside a case. */
+  --color-tone-surface: var(--tone-surface);
+  --color-tone-ink: var(--tone-ink);
+  --color-tone-spark: var(--tone-spark);
+  --color-tone-horizon: var(--tone-horizon);
 }
 
 @theme {
@@ -34,6 +48,8 @@
 
   /* Text */
   --color-ink: #1d1d1f; /* text/primary */
+  --color-ink-body: #3d3d40; /* case tags, lists */
+  --color-ink-muted: #5f5f64; /* case labels, captions */
   --color-ink-secondary: #6e6e73;
   --color-ink-tertiary: #a1a1a6; /* 2.6:1 on white: decorative text only */
   --color-ink-inverse: #ffffff;
@@ -62,6 +78,20 @@
   --color-accent-yellow: #ffb800;
   --color-accent-indigo: #5e5ce6;
   --color-accent-terracotta: #b5603e;
+
+  /* Case studies: dark panels, survey charts, persona lists */
+  --color-surface-panel: #171717;
+  --color-surface-chart: #191919;
+  --color-chart-track: #2c2c2e;
+  --color-chart-label: #d1d1d6;
+  --color-chart-coral: #e07b6c;
+  --color-chart-purple: #b98edb;
+  --color-chart-light: #e5e5ea;
+  --color-chart-orange: #e0a060;
+  --color-chart-yellow: #e8cc7a;
+  --color-chart-blue: #6e97e0;
+  --color-chart-muted: #3a3a3c;
+  --color-pain: #e5484d;
 
   /* Liquid glass */
   --color-glass: rgb(255 255 255 / 0.55); /* glass/fill-regular */
@@ -119,6 +149,9 @@
     0 8px 20px rgb(0 0 0 / 0.26), inset 0 1px 0 rgb(255 255 255 / 0.26),
     inset 0 -1px 0 rgb(0 0 0 / 0.25);
   --shadow-button-pressed: inset 0 1px 4px rgb(0 0 0 / 0.28);
+  --shadow-step: 0 8px 20px -12px rgb(0 0 0 / 0.12);
+  --shadow-snippet: 0 8px 24px rgb(26 26 51 / 0.08);
+  --shadow-overlay: -1px 2px 11.4px rgb(0 0 0 / 0.25);
   --shadow-window: 0 24px 60px rgb(0 0 0 / 0.35);
 
   /* Background blur: half the Figma radius, as in Figma's own CSS export */
@@ -167,6 +200,10 @@
   --text-display-xl--letter-spacing: -0.035em;
   --text-display-xl--font-weight: 600;
 
+  --text-stat-lg: 3.25rem;
+  --text-stat-lg--line-height: 1.1;
+  --text-stat-lg--font-weight: 600;
+
   --text-stat: 3rem; /* Heading/Stat */
   --text-stat--line-height: 1.1;
   --text-stat--letter-spacing: -0.03em;
@@ -182,6 +219,15 @@
   --text-display-sm--letter-spacing: -0.03em;
   --text-display-sm--font-weight: 600;
 
+  --text-metric: 2.25rem;
+  --text-metric--line-height: 2.75rem;
+  --text-metric--font-weight: 600;
+
+  --text-finding: 1.875rem;
+  --text-finding--line-height: 1.1;
+  --text-finding--letter-spacing: -0.02em;
+  --text-finding--font-weight: 600;
+
   --text-h2: 1.75rem;
   --text-h2--line-height: 1.2;
   --text-h2--letter-spacing: -0.025em;
@@ -192,10 +238,18 @@
   --text-quote-lg--letter-spacing: -0.02em;
   --text-quote-lg--font-weight: 500;
 
+  --text-persona: 1.625rem;
+  --text-persona--line-height: 1.2;
+  --text-persona--font-weight: 600;
+
   --text-h3: 1.5rem;
   --text-h3--line-height: 1.25;
   --text-h3--letter-spacing: -0.015em;
   --text-h3--font-weight: 600;
+
+  --text-statement: 1.375rem;
+  --text-statement--line-height: 1.35;
+  --text-statement--font-weight: 500;
 
   --text-lead: 1.25rem; /* Body/Lead */
   --text-lead--line-height: 1.5;
@@ -305,11 +359,53 @@
   scrollbar-width: none;
 }
 
+/*
+ * Case themes. `data-case` sits on the case wrapper, `data-tone` on a card.
+ */
+[data-case="lunaflow"] {
+  --case-accent: #765fef;
+  --case-accent-soft: #c9b8ff;
+  --case-accent-line: #e1ccff;
+  --case-accent-surface: #b9a8ff;
+  --case-accent-ring: #5b43e0;
+  --case-accent-shadow: rgb(117 94 240 / 0.6);
+
+  & [data-tone="lilac"] {
+    --tone-surface: #f1ecff;
+    --tone-ink: #3e2a9e;
+    --tone-spark: #8b6cf6;
+  }
+
+  & [data-tone="peach"] {
+    --tone-surface: #ffeee6;
+    --tone-ink: #8a3216;
+    --tone-spark: #f08a5d;
+  }
+
+  & [data-tone="mint"] {
+    --tone-surface: #e7f5ee;
+    --tone-ink: #17603f;
+    --tone-spark: #3bb37a;
+  }
+
+  & [data-tone="butter"] {
+    --tone-surface: #fff5d1;
+    --tone-ink: #7a5a00;
+    --tone-spark: #e0a800;
+    --tone-horizon: #ffe58a;
+  }
+}
+
 @layer base {
   body {
     background-color: var(--color-canvas);
     color: var(--color-ink);
     font-family: var(--font-sans);
+  }
+
+  /* The case nav scrolls to its sections. */
+  html:has([data-case]) {
+    scroll-behavior: smooth;
   }
 
   /* The page behind an open menu must not scroll. */

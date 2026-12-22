@@ -2,7 +2,7 @@ import type { ComponentPropsWithRef } from "react";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { classNames } from "@/lib/class-names";
 
-type IconButtonVariant = "glass" | "plain" | "primary";
+export type IconButtonVariant = "glass" | "plain" | "primary";
 
 type IconButtonProps = Omit<
   ComponentPropsWithRef<"button">,
@@ -22,6 +22,17 @@ const VARIANTS: Record<IconButtonVariant, string> = {
     "bg-ink bg-sheen-ink text-ink-inverse shadow-button hover:bg-ink-hover hover:bg-sheen-ink-hover hover:shadow-button-hover active:bg-ink-pressed active:bg-none active:shadow-button-pressed inactive:bg-state-disabled",
 };
 
+/** Also used by IconLink, so links and buttons look the same. */
+export const getIconButtonClasses = (
+  variant: IconButtonVariant,
+  className?: string,
+) =>
+  classNames(
+    "flex size-11 shrink-0 items-center justify-center rounded-pill transition duration-hover ease-out active:duration-press inactive:pointer-events-none inactive:bg-none inactive:text-ink-tertiary inactive:shadow-none lg:size-8",
+    VARIANTS[variant],
+    className,
+  );
+
 export const IconButton = ({
   icon,
   label,
@@ -34,11 +45,7 @@ export const IconButton = ({
     {...buttonProps}
     type={type}
     aria-label={label}
-    className={classNames(
-      "flex size-11 shrink-0 items-center justify-center rounded-pill transition duration-hover ease-out active:duration-press inactive:pointer-events-none inactive:bg-none inactive:text-ink-tertiary inactive:shadow-none lg:size-8",
-      VARIANTS[variant],
-      className,
-    )}
+    className={getIconButtonClasses(variant, className)}
   >
     <Icon name={icon} />
   </button>

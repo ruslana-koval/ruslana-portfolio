@@ -3,10 +3,13 @@ import { classNames } from "@/lib/class-names";
 export type IconName =
   | "arrow-up-right"
   | "arrow-up-right-bold"
+  | "calendar-check"
   | "chevron-left"
   | "chevron-right"
   | "download"
   | "file-text"
+  | "heart"
+  | "list"
   | "nav-about"
   | "nav-contact"
   | "nav-linkedin"

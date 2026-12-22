@@ -8,7 +8,8 @@ type ContentCardProps = {
   isFullBleed?: boolean;
 };
 
-const SIDE_PADDING = "px-5 sm:px-10 xl:px-gutter";
+/** Shared with full-bleed sections, so all pages line up. */
+export const SIDE_PADDING = "px-5 sm:px-10 xl:px-gutter";
 
 /** White main area. Holds the page content and the footer. */
 export const ContentCard = ({

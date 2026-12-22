@@ -10,7 +10,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} antialiased`}>
+    // The attribute tells Next.js to jump, not scroll, when the page changes.
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${inter.variable} antialiased`}
+    >
       <body>
         <AppShell>{children}</AppShell>
       </body>

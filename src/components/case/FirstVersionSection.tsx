@@ -1,0 +1,32 @@
+import { CaseSection } from "@/components/case/CaseSection";
+import { CaseTag } from "@/components/case/CaseTag";
+import { MediaCard } from "@/components/case/MediaCard";
+import { SectionHeader } from "@/components/case/SectionHeader";
+import { TaskList } from "@/components/case/TaskList";
+import type { FirstVersionContent } from "@/content/cases/types";
+
+type FirstVersionSectionProps = FirstVersionContent;
+
+export const FirstVersionSection = ({
+  intro,
+  wireframes,
+  tag,
+  title,
+  text,
+  tasks,
+}: FirstVersionSectionProps) => (
+  <CaseSection className="gap-8 @3xl:gap-10.5">
+    <SectionHeader {...intro} />
+    <div className="grid gap-8 @3xl:grid-cols-[474fr_468fr] @3xl:gap-10">
+      <MediaCard {...wireframes} className="aspect-[474/463]" />
+      <div className="flex flex-col justify-between gap-8">
+        <div className="flex flex-col items-start gap-3">
+          <CaseTag>{tag}</CaseTag>
+          <h3 className="text-h3">{title}</h3>
+          <p className="text-body-lg text-ink-muted">{text}</p>
+        </div>
+        <TaskList tasks={tasks} />
+      </div>
+    </div>
+  </CaseSection>
+);
