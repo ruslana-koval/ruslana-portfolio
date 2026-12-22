@@ -38,12 +38,7 @@
   );
   --shadow-case-accent: 0 8px 18px -6px var(--case-accent-shadow);
   --shadow-case-tile: 0 14px 30px -12px var(--case-tile-shadow);
-  --shadow-case-glow: 0 30px 60px -30px var(--case-glow);
-  --background-image-case-glow: radial-gradient(
-    closest-side,
-    var(--case-glow),
-    transparent
-  );
+  --shadow-case-glow: 0 16px 48px var(--case-glow);
 
   /* Card colours: values are set per `[data-tone]` inside a case. */
   --color-tone-surface: var(--tone-surface);
@@ -170,6 +165,7 @@
     0 8px 20px rgb(0 0 0 / 0.26), inset 0 1px 0 rgb(255 255 255 / 0.26),
     inset 0 -1px 0 rgb(0 0 0 / 0.25);
   --shadow-button-pressed: inset 0 1px 4px rgb(0 0 0 / 0.28);
+  --shadow-arrow: 0 4px 12px rgb(0 0 0 / 0.25);
   --shadow-step: 0 8px 20px -12px rgb(0 0 0 / 0.12);
   --shadow-snippet: 0 8px 24px rgb(26 26 51 / 0.08);
   --shadow-overlay: -1px 2px 11.4px rgb(0 0 0 / 0.25);
@@ -188,18 +184,11 @@
   --transition-duration-lift: 250ms;
   --transition-duration-select: 280ms;
   --transition-duration-step: 350ms;
+  --transition-duration-slide: 450ms;
   --transition-duration-reveal: 500ms;
   --transition-duration-fill: 700ms;
 
   --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
-
-  --animate-breathe: breathe 5s ease-in-out infinite;
-
-  @keyframes breathe {
-    50% {
-      transform: translateY(-4px) scale(1.012);
-    }
-  }
 
   /* Darkens pictures under text */
   --color-scrim: rgb(0 0 0 / 0.68);
@@ -229,10 +218,6 @@
   --background-image-sheen-ink-hover: linear-gradient(
     rgb(255 255 255 / 0.2),
     rgb(255 255 255 / 0) 60%
-  );
-  --background-image-picker: linear-gradient(
-    rgb(255 255 255 / 0.7),
-    rgb(255 255 255 / 0.38)
   );
   --background-image-rim: linear-gradient(
     rgb(255 255 255 / 0.95),
@@ -473,7 +458,8 @@
   --case-accent-ring: #5b43e0;
   --case-accent-shadow: rgb(117 94 240 / 0.6);
   --case-tile-shadow: rgb(61 41 140 / 0.45);
-  --case-glow: rgb(120 40 120 / 0.4);
+  --case-glow: rgb(117 94 240 / 0.35);
+  --case-board: #faf8ff;
 
   & [data-tone="lilac"] {
     --tone-surface: #f1ecff;

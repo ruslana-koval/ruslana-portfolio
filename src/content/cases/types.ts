@@ -224,11 +224,14 @@ export type CaptionedFigureContent = FigureContent & { caption: string };
 
 export type CharacterState = {
   id: string;
-  icon: IconName;
   /** Card colours: `[data-tone]` inside the case theme in globals.css. */
   tone: string;
   title: string;
-  text: string;
+  subtitle: string;
+  /** One of `CharacterContent["triggers"]`. */
+  trigger: string;
+  /** The situation in which the character appears. */
+  when: string;
   image: CaseImage;
 };
 
@@ -237,13 +240,17 @@ export type CharacterContent = {
   /** "Meet" + the name, which takes the accent colour. */
   greeting: string;
   name: string;
-  paragraphs: string[];
+  lead: string;
+  story: string;
   /** Brand colours of the character. The values are content, not styling. */
   colors: Array<{ value: string; isDark: boolean }>;
   triggers: string[];
   /** Read by screen readers only. */
-  pickerLabel: string;
-  /** The first state is selected on load and sits in the middle. */
+  triggersLabel: string;
+  triggerPrefix: string;
+  whenLabel: string;
+  carousel: CarouselLabels;
+  /** The first state is selected on load. */
   states: CharacterState[];
 };
 

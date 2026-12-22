@@ -2,7 +2,7 @@ import type { ComponentPropsWithRef } from "react";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { classNames } from "@/lib/class-names";
 
-export type IconButtonVariant = "glass" | "plain" | "primary";
+export type IconButtonVariant = "glass" | "plain" | "primary" | "solid";
 
 type IconButtonProps = Omit<
   ComponentPropsWithRef<"button">,
@@ -20,6 +20,9 @@ const VARIANTS: Record<IconButtonVariant, string> = {
   plain: "text-ink hover:bg-state-hover active:bg-state-pressed",
   primary:
     "bg-ink bg-sheen-ink text-ink-inverse shadow-button hover:bg-ink-hover hover:bg-sheen-ink-hover hover:shadow-button-hover active:bg-ink-pressed active:bg-none active:shadow-button-pressed inactive:bg-state-disabled",
+  /** Over pictures and dark panels. */
+  solid:
+    "bg-surface/92 text-ink shadow-arrow hover:bg-surface active:bg-surface-muted",
 };
 
 /** Also used by IconLink, so links and buttons look the same. */

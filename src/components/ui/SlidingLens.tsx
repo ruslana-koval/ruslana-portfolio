@@ -4,13 +4,19 @@ import { classNames } from "@/lib/class-names";
 type SlidingLensProps = {
   id: string;
   isActive: boolean;
+  /** Look of the highlight. */
+  className?: string;
 };
 
 /**
  * Glass highlight behind one item, moved by `useSlidingLens`. The item must be
  * `relative` and the group `isolate`, so the lens stays under all labels.
  */
-export const SlidingLens = ({ id, isActive }: SlidingLensProps) => (
+export const SlidingLens = ({
+  id,
+  isActive,
+  className = ACTIVE_LENS,
+}: SlidingLensProps) => (
   <span
     aria-hidden="true"
     data-lens={id}
@@ -19,6 +25,6 @@ export const SlidingLens = ({ id, isActive }: SlidingLensProps) => (
       !isActive && "opacity-0",
     )}
   >
-    <span className={classNames(ACTIVE_LENS, "block size-full rounded-pill")} />
+    <span className={classNames(className, "block size-full rounded-pill")} />
   </span>
 );

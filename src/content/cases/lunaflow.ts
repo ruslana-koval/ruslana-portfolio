@@ -940,24 +940,31 @@ export const LUNAFLOW: LunaFlowStudy = {
     tag: "LunaFlow character",
     greeting: "Meet",
     name: "Luna",
-    paragraphs: [
-      "Students study in the evening and at night, when people are most tired, and a cat sees best in the dark. That is where Luna comes from: the course’s night guide, also in a hoodie, with coffee and a laptop. Not a perfect mentor from above, but someone right next to you.",
-      "Not decorative stickers: each state is a support scenario for a specific trigger. Luna changes along with the student.",
-    ],
+    lead: "Not decorative stickers: each state is a support scenario for a specific trigger. Luna changes along with the student.",
+    story:
+        "Students study in the evening and at night, when people are most tired, and a cat sees best in the dark. That is where Luna comes from: the course’s night guide, also in a hoodie, with coffee and a laptop. Not a perfect mentor from above, but someone right next to you.",
     colors: [
       { value: "#765FEF", isDark: true },
       { value: "#E1CCFF", isDark: false },
       { value: "#202124", isDark: true },
     ],
     triggers: ["Login time", "Progress", "Deadline", "Break"],
-    pickerLabel: "Choose Luna's state",
+    triggersLabel: "What makes Luna appear",
+    triggerPrefix: "Trigger:",
+    whenLabel: "When Luna appears",
+    carousel: {
+      label: "Luna's states",
+      previousLabel: "Previous state",
+      nextLabel: "Next state",
+    },
     states: [
       {
         id: "morning",
-        icon: "sun",
         tone: "butter",
         title: "Morning",
-        text: "shares the plan for the day",
+        subtitle: "shares the plan for the day",
+        trigger: "Login time",
+        when: "When the student opens the app in the morning",
         image: {
           src: `${IMAGES}/luna-state-morning.png`,
           alt: "Luna in headphones writes on a tablet.",
@@ -967,10 +974,11 @@ export const LUNAFLOW: LunaFlowStudy = {
       },
       {
         id: "evening",
-        icon: "coffee",
         tone: "lilac",
         title: "Evening after work",
-        text: "supports instead of pushing",
+        subtitle: "supports instead of pushing",
+        trigger: "Login time",
+        when: "When the student opens the app after a working day",
         image: {
           src: `${IMAGES}/luna-state-evening.png`,
           alt: "Luna wrapped in a checked blanket with a mug in her hands.",
@@ -980,10 +988,11 @@ export const LUNAFLOW: LunaFlowStudy = {
       },
       {
         id: "lesson",
-        icon: "alarm",
         tone: "sky",
         title: "Long lesson",
-        text: "reminds you to take a break",
+        subtitle: "reminds you to take a break",
+        trigger: "Break",
+        when: "When the student has been in one lesson for a long time",
         image: {
           src: `${IMAGES}/luna-state-lesson.png`,
           alt: "Luna checks the watch on her wrist.",
@@ -993,10 +1002,11 @@ export const LUNAFLOW: LunaFlowStudy = {
       },
       {
         id: "deadline",
-        icon: "flag",
         tone: "peach",
         title: "Before a deadline",
-        text: "breaks the task into steps",
+        subtitle: "breaks the task into steps",
+        trigger: "Deadline",
+        when: "When the homework deadline is getting close",
         image: {
           src: `${IMAGES}/luna-state-deadline.png`,
           alt: "Luna thinks, looking up from her tablet.",
@@ -1006,10 +1016,11 @@ export const LUNAFLOW: LunaFlowStudy = {
       },
       {
         id: "streak",
-        icon: "party",
         tone: "mint",
         title: "Streak completed",
-        text: "celebrates with the student",
+        subtitle: "celebrates with the student",
+        trigger: "Progress",
+        when: "When the student completes a streak of study days",
         image: {
           src: `${IMAGES}/luna-state-streak.png`,
           alt: "Luna stands relaxed with a tablet under her arm.",
