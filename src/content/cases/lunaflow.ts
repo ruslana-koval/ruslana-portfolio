@@ -738,4 +738,421 @@ export const LUNAFLOW: CaseStudy = {
       ],
     },
   },
+
+  solution: {
+    intro: {
+      tag: "Solutions",
+      title: "What changed after the test",
+      paragraphs: [
+        "There was no second round of testing, so the result here is the set of decisions I made from the first test's data and carried into the final design.",
+      ],
+    },
+    labels: { before: "Before", after: "After" },
+    changes: [
+      {
+        topic: "Entering a course",
+        before: {
+          image: {
+            src: `${IMAGES}/change-course-before.jpg`,
+            alt: "First version: a day calendar with one lesson card in a time slot, outlined in red.",
+            width: 625,
+            height: 555,
+          },
+          title: "No clear way into a lesson",
+          text: "Lessons lived in a day calendar, and the way in was a card in a time slot.",
+        },
+        after: {
+          image: {
+            src: `${IMAGES}/change-course-after.jpg`,
+            alt: "Final design: Continue Viewing lessons and My tasks with a Start lesson button, both outlined.",
+            width: 625,
+            height: 555,
+          },
+          title: "Continue where you stopped",
+          text: "“Continue viewing” and “My tasks” come with Start lesson and Continue buttons.",
+        },
+      },
+      {
+        topic: "Homework",
+        before: {
+          image: {
+            src: `${IMAGES}/change-homework-before.jpg`,
+            alt: "First version: a lesson page with the homework form at the very bottom, outlined in red.",
+            width: 625,
+            height: 555,
+          },
+          title: "Homework below the fold",
+          text: "The first screen showed the video and materials. The form sat at the very bottom.",
+        },
+        after: {
+          image: {
+            src: `${IMAGES}/change-homework-after.jpg`,
+            alt: "Final design: Luna's “Submit your homework” card with the deadline at the top of the lesson, outlined.",
+            width: 625,
+            height: 555,
+          },
+          title: "The deadline comes first",
+          text: "Luna’s card shows the homework deadline right away, and the form moved up.",
+        },
+      },
+      {
+        topic: "AI planner",
+        before: {
+          image: {
+            src: `${IMAGES}/change-planner-before.jpg`,
+            alt: "First version: the intensive-days option between the main choice and the Next button, outlined in red.",
+            width: 625,
+            height: 555,
+          },
+          title: "An extra option took the clicks",
+          text: "Intensive days sat under the main choice and pulled attention away from Next.",
+        },
+        after: {
+          image: {
+            src: `${IMAGES}/change-planner-after.jpg`,
+            alt: "Final design: intensive days greyed out under a switch, with a plan summary below, outlined.",
+            width: 625,
+            height: 555,
+          },
+          title: "Optional stays optional",
+          text: "Intensive days unlock with the switch, and a live plan summary sits above Next.",
+        },
+      },
+      {
+        topic: "Google Calendar",
+        before: {
+          image: {
+            src: `${IMAGES}/change-calendar-before.jpg`,
+            alt: "First version: the planner item in the side menu and the dashboard banner, both outlined in red.",
+            width: 625,
+            height: 555,
+          },
+          title: "Planner hidden in the side menu",
+          text: "A dashboard banner was the main way in, and testers looked past it.",
+        },
+        after: {
+          image: {
+            src: `${IMAGES}/change-calendar-after.jpg`,
+            alt: "Final design: AI Planner in the top navigation and buttons to connect Google or Apple Calendar, both outlined.",
+            width: 625,
+            height: 555,
+          },
+          title: "Planner in the top navigation",
+          text: "Luna offers Google or Apple Calendar, or starting without one.",
+        },
+      },
+    ],
+  },
+
+  interface: {
+    intro: {
+      tag: "Interface",
+      title: "Everything around the daily plan",
+      paragraphs: [
+        "The final interface is built around the daily plan: the dashboard shows what to study today, and the AI planner spreads lessons and homework across the week.",
+        "Separate screens cover the lesson, the course programme, homework review, onboarding and plan optimisation.",
+      ],
+    },
+    screens: [
+      {
+        image: {
+          src: `${IMAGES}/screen-dashboard.jpg`,
+          alt: "Dashboard with a greeting from Luna, lessons to continue, tasks for the week and course progress.",
+          width: 1365,
+          height: 1020,
+        },
+        tag: "Dashboard",
+        title: "Start where you left off",
+        text: "The calendar of lesson cards gave way to “Continue viewing” and “My tasks” with explicit buttons: Start lesson, Continue, Resubmit. Answers finding 01: half of the participants took the long way into a course.",
+      },
+      {
+        image: {
+          src: `${IMAGES}/screen-planner.jpg`,
+          alt: "AI planner: a month calendar with lessons and events, progress to the goal and unplanned tasks.",
+          width: 1365,
+          height: 1020,
+        },
+        tag: "AI planner",
+        title: "One plan, synced with your calendar",
+        text: "The month view brings lessons, homework and Google Calendar events together. Luna offers to schedule unplanned tasks in one click, and the progress card shows whether you are behind.",
+      },
+      {
+        image: {
+          src: `${IMAGES}/screen-lesson.jpg`,
+          alt: "Lesson page with the video, its description, the lesson plan and a homework card with the deadline.",
+          width: 1365,
+          height: 1020,
+        },
+        tag: "Lesson",
+        title: "Homework right under the lesson",
+        text: "The homework block moved up under the description, and Luna’s card keeps the deadline and time left in view. Answers finding 02: 55.6% misclicks while looking for the form.",
+      },
+      {
+        image: {
+          src: `${IMAGES}/screen-onboarding.jpg`,
+          alt: "Onboarding step “Which days do you study?” with the intensive days switched off and a plan summary above Next.",
+          width: 1365,
+          height: 1020,
+        },
+        tag: "Onboarding",
+        title: "Extra options stay secondary",
+        text: "Intensive days stay available but inactive until the switch is on, and a live plan summary sits above Next. Answers finding 03: 72.7% misclicks on this step.",
+      },
+    ],
+  },
+
+  showcase: {
+    image: {
+      src: `${IMAGES}/planner-laptop.jpg`,
+      alt: "Two hands hold a laptop with the calendar connection screen of the AI planner. Luna stands on one of the palms.",
+      width: 2268,
+      height: 1276,
+    },
+    caption: "AI planner: connect a calendar",
+  },
+
+  character: {
+    tag: "LunaFlow character",
+    greeting: "Meet",
+    name: "Luna",
+    paragraphs: [
+      "Students study in the evening and at night, when people are most tired, and a cat sees best in the dark. That is where Luna comes from: the course’s night guide, also in a hoodie, with coffee and a laptop. Not a perfect mentor from above, but someone right next to you.",
+      "Not decorative stickers: each state is a support scenario for a specific trigger. Luna changes along with the student.",
+    ],
+    colors: [
+      { value: "#765FEF", isDark: true },
+      { value: "#E1CCFF", isDark: false },
+      { value: "#202124", isDark: true },
+    ],
+    triggers: ["Login time", "Progress", "Deadline", "Break"],
+    pickerLabel: "Choose Luna's state",
+    states: [
+      {
+        id: "morning",
+        icon: "sun",
+        tone: "butter",
+        title: "Morning",
+        text: "shares the plan for the day",
+        image: {
+          src: `${IMAGES}/luna-state-morning.png`,
+          alt: "Luna in headphones writes on a tablet.",
+          width: 342,
+          height: 900,
+        },
+      },
+      {
+        id: "evening",
+        icon: "coffee",
+        tone: "lilac",
+        title: "Evening after work",
+        text: "supports instead of pushing",
+        image: {
+          src: `${IMAGES}/luna-state-evening.png`,
+          alt: "Luna wrapped in a checked blanket with a mug in her hands.",
+          width: 416,
+          height: 900,
+        },
+      },
+      {
+        id: "lesson",
+        icon: "alarm",
+        tone: "sky",
+        title: "Long lesson",
+        text: "reminds you to take a break",
+        image: {
+          src: `${IMAGES}/luna-state-lesson.png`,
+          alt: "Luna checks the watch on her wrist.",
+          width: 456,
+          height: 900,
+        },
+      },
+      {
+        id: "deadline",
+        icon: "flag",
+        tone: "peach",
+        title: "Before a deadline",
+        text: "breaks the task into steps",
+        image: {
+          src: `${IMAGES}/luna-state-deadline.png`,
+          alt: "Luna thinks, looking up from her tablet.",
+          width: 379,
+          height: 900,
+        },
+      },
+      {
+        id: "streak",
+        icon: "party",
+        tone: "mint",
+        title: "Streak completed",
+        text: "celebrates with the student",
+        image: {
+          src: `${IMAGES}/luna-state-streak.png`,
+          alt: "Luna stands relaxed with a tablet under her arm.",
+          width: 469,
+          height: 900,
+        },
+      },
+    ],
+  },
+
+  scene: {
+    image: {
+      src: `${IMAGES}/evening-study.jpg`,
+      alt: "Late evening in an office: Luna hugs a student who is working on a laptop.",
+      width: 1452,
+      height: 909,
+    },
+    caption: "Evening study, Luna beside you",
+  },
+
+  designSystem: {
+    intro: {
+      tag: "Design system",
+      title: "Built once, works everywhere",
+      paragraphs: [
+        "Colour tokens, typography, radii and buttons live in one system: one set for the web and a separate mobile set in Apple's Liquid Glass style, visually consistent with each other.",
+        "I moved the tested flow into a token-based design system: colours, typography, spacing and radii are Figma variables, with no hard-coded values. Every component takes its values from the tokens, so one change updates the whole product. I built the system together with the AI assistant Claude.",
+      ],
+    },
+    typeface: {
+      eyebrow: "LunaFlow · design system",
+      title: "TYPOGRAPHY &",
+      titleAccent: "COLOURS",
+      name: "SF Pro",
+      weightsTitle: "Weight",
+      weights: [
+        { label: "Bold", value: 700 },
+        { label: "Semibold", value: 600 },
+        { label: "Medium", value: 500 },
+        { label: "Regular", value: 400 },
+      ],
+      glyphs: [
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "abcdefghijklmnopqrstuvwxyz",
+        "АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ",
+        "1234567890.,:;?! / ABCabc123…",
+      ],
+      description:
+        "SF Pro is Apple's system typeface with clear shapes and open letterforms. It stays readable even at small interface sizes and fully supports Cyrillic.",
+      specimen: "Aa",
+    },
+    swatches: [
+      { name: "ink/800", value: "#202124", isDark: true },
+      { name: "neutral/950", value: "#171717", isDark: true },
+      { name: "violet/200 · Luna", value: "#E1CCFF", isDark: false },
+      { name: "neutral/25", value: "#F8F8F8", isDark: false },
+      { name: "violet/500 · Brand", value: "#765FEF", isDark: true },
+    ],
+    library: {
+      image: {
+        src: `${IMAGES}/design-library.jpg`,
+        alt: "The LunaFlow library in Figma: boards with foundations, components, icons and the mobile UI kit.",
+        width: 906,
+        height: 1026,
+      },
+      caption: "Library: tokens and components",
+      tag: "Library",
+      title: "From tokens to components",
+      text: "Variables come first, then components that use them: buttons, fields, cards, the calendar and Luna's states. The library has 80 component sets with their own properties and states, and the variables include light and dark themes and UA/EN text.",
+    },
+  },
+
+  mobile: {
+    intro: {
+      tag: "Mobile",
+      title: "Key flows in your pocket",
+      paragraphs: [
+        "The key flows are adapted for mobile. Here: the weekly planner and the moment Luna confirms the updated plan.",
+      ],
+    },
+    tall: {
+      src: `${IMAGES}/mobile-lesson.jpg`,
+      alt: "Phone with a lesson page: homework deadline, video and description.",
+      width: 966,
+      height: 1302,
+    },
+    wide: {
+      src: `${IMAGES}/mobile-planned.jpg`,
+      alt: "Phone seen from the side: Luna says “All planned! Now let's take it one day at a time.”",
+      width: 966,
+      height: 634,
+    },
+    small: [
+      {
+        image: {
+          src: `${IMAGES}/mobile-week.jpg`,
+          alt: "Weekly planner on a phone: Luna offers to schedule unplanned tasks in one click.",
+          width: 699,
+          height: 945,
+        },
+        tag: "Mobile planner: week",
+      },
+      {
+        image: {
+          src: `${IMAGES}/mobile-course.jpg`,
+          alt: "Hand holding a phone with the list of lessons in a course.",
+          width: 699,
+          height: 951,
+        },
+        tag: "Plan updated: Luna confirms",
+      },
+    ],
+  },
+
+  tools: {
+    tag: "Tools",
+    title: "What I used",
+    logos: [
+      {
+        src: `${IMAGES}/tool-claude.svg`,
+        alt: "Claude",
+        width: 92,
+        height: 20,
+      },
+      {
+        src: `${IMAGES}/tool-maze.svg`,
+        alt: "Maze",
+        width: 110,
+        height: 16,
+      },
+      {
+        src: `${IMAGES}/tool-github.svg`,
+        alt: "GitHub",
+        width: 114,
+        height: 33,
+      },
+      {
+        src: `${IMAGES}/tool-figma.svg`,
+        alt: "Figma",
+        width: 110,
+        height: 41,
+      },
+      {
+        src: `${IMAGES}/tool-chatgpt.svg`,
+        alt: "ChatGPT",
+        width: 127,
+        height: 29,
+      },
+      {
+        src: `${IMAGES}/tool-vercel.svg`,
+        alt: "Vercel",
+        width: 103,
+        height: 21,
+      },
+    ],
+  },
+
+  otherProjects: {
+    eyebrow: "Other projects",
+    title: "See more",
+    slugs: ["courtspace", "sono", "estateon", "the-coat"],
+    unlinked: [
+      {
+        title: "SonexAI",
+        cardMeta: "Landing page · ’25",
+        description: "A landing page for an AI audio platform.",
+        cover: `${IMAGES}/sonexai-cover.jpg`,
+      },
+    ],
+  },
 };

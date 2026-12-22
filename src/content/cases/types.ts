@@ -177,6 +177,104 @@ export type TestingContent = {
   };
 };
 
+export type ChangeCardContent = {
+  image: CaseImage;
+  title: string;
+  text: string;
+};
+
+export type SolutionContent = {
+  intro: SectionIntro;
+  labels: { before: string; after: string };
+  changes: Array<{
+    topic: string;
+    before: ChangeCardContent;
+    after: ChangeCardContent;
+  }>;
+};
+
+export type InterfaceContent = {
+  intro: SectionIntro;
+  screens: Array<CaptionedImage & { title: string; text: string }>;
+};
+
+/** One large picture with a glass caption. */
+export type FigureContent = {
+  image: CaseImage;
+  caption: string;
+};
+
+export type CharacterState = {
+  id: string;
+  icon: IconName;
+  /** Card colours: `[data-tone]` inside the case theme in globals.css. */
+  tone: string;
+  title: string;
+  text: string;
+  image: CaseImage;
+};
+
+export type CharacterContent = {
+  tag: string;
+  /** "Meet" + the name, which takes the accent colour. */
+  greeting: string;
+  name: string;
+  paragraphs: string[];
+  /** Brand colours of the character. The values are content, not styling. */
+  colors: Array<{ value: string; isDark: boolean }>;
+  triggers: string[];
+  /** Read by screen readers only. */
+  pickerLabel: string;
+  /** The first state is selected on load and sits in the middle. */
+  states: CharacterState[];
+};
+
+export type DesignSystemContent = {
+  intro: SectionIntro;
+  typeface: {
+    eyebrow: string;
+    title: string;
+    titleAccent: string;
+    name: string;
+    weightsTitle: string;
+    weights: Array<{ label: string; value: number }>;
+    /** Sample alphabet, one string per line. */
+    glyphs: string[];
+    description: string;
+    specimen: string;
+  };
+  swatches: Array<{ name: string; value: string; isDark: boolean }>;
+  library: FigureContent & { tag: string; title: string; text: string };
+};
+
+export type MobileContent = {
+  intro: SectionIntro;
+  /** Tall picture, wide picture, then two small ones. */
+  tall: CaseImage;
+  wide: CaseImage;
+  small: CaptionedImage[];
+};
+
+export type ToolsContent = {
+  tag: string;
+  title: string;
+  logos: CaseImage[];
+};
+
+export type OtherProjectsContent = {
+  eyebrow: string;
+  title: string;
+  /** Case studies on this site. The first one is the next case. */
+  slugs: ProjectSlug[];
+  /** Work without a case page yet, shown as cards without a link. */
+  unlinked: Array<{
+    title: string;
+    cardMeta: string;
+    description: string;
+    cover: string;
+  }>;
+};
+
 export type CaseStudy = {
   slug: ProjectSlug;
   /** Short category shown next to the name in the sticky header. */
@@ -190,4 +288,13 @@ export type CaseStudy = {
   insights: InsightsContent;
   firstVersion: FirstVersionContent;
   testing: TestingContent;
+  solution: SolutionContent;
+  interface: InterfaceContent;
+  showcase: FigureContent;
+  character: CharacterContent;
+  scene: FigureContent;
+  designSystem: DesignSystemContent;
+  mobile: MobileContent;
+  tools: ToolsContent;
+  otherProjects: OtherProjectsContent;
 };

@@ -1,0 +1,47 @@
+import Image from "next/image";
+import { CaseSection } from "@/components/case/CaseSection";
+import { CaseTag } from "@/components/case/CaseTag";
+import { SectionHeader } from "@/components/case/SectionHeader";
+import { SwatchRow } from "@/components/case/SwatchRow";
+import { TypefaceCards } from "@/components/case/TypefaceCards";
+import { GlassCaption } from "@/components/ui/GlassCaption";
+import type { DesignSystemContent } from "@/content/cases/types";
+
+type DesignSystemSectionProps = DesignSystemContent;
+
+export const DesignSystemSection = ({
+  intro,
+  typeface,
+  swatches,
+  library,
+}: DesignSystemSectionProps) => (
+  <CaseSection className="gap-8">
+    <SectionHeader {...intro} />
+    <div className="flex flex-col gap-4">
+      <TypefaceCards {...typeface} />
+      <SwatchRow swatches={swatches} />
+    </div>
+    <div className="grid gap-3 @2xl:grid-cols-[453fr_517fr]">
+      <figure className="relative overflow-hidden rounded-cover">
+        <Image
+          {...library.image}
+          alt={library.image.alt}
+          sizes="(min-width: 1280px) 453px, (min-width: 768px) 50vw, 100vw"
+          className="size-full object-cover"
+        />
+        <figcaption className="absolute bottom-5 left-5">
+          <GlassCaption>{library.caption}</GlassCaption>
+        </figcaption>
+      </figure>
+      <div className="flex flex-col justify-between gap-16 rounded-cover bg-surface-panel p-6 text-ink-inverse sm:p-8">
+        <CaseTag>{library.tag}</CaseTag>
+        <div className="flex flex-col gap-3">
+          <h3 className="text-statement font-semibold">{library.title}</h3>
+          <p className="text-body-lg leading-normal text-ink-tertiary">
+            {library.text}
+          </p>
+        </div>
+      </div>
+    </div>
+  </CaseSection>
+);

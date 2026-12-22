@@ -1,22 +1,27 @@
 import { classNames } from "@/lib/class-names";
 
 export type IconName =
+  | "alarm"
   | "arrow-up-right"
   | "arrow-up-right-bold"
   | "calendar-check"
   | "chevron-left"
   | "chevron-right"
+  | "coffee"
   | "download"
   | "file-text"
+  | "flag"
   | "heart"
   | "list"
   | "nav-about"
   | "nav-contact"
   | "nav-linkedin"
   | "nav-work"
+  | "party"
   | "search"
   | "settings"
-  | "sidebar";
+  | "sidebar"
+  | "sun";
 
 type IconProps = {
   name: IconName;

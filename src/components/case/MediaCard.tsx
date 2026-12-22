@@ -3,9 +3,15 @@ import { CaseTag } from "@/components/case/CaseTag";
 import type { CaptionedImage } from "@/content/cases/types";
 import { classNames } from "@/lib/class-names";
 
-type MediaCardProps = CaptionedImage & {
+type MediaCardProps = {
+  image: CaptionedImage["image"];
+  tag?: CaptionedImage["tag"];
   /** For images on white, where the card edge would disappear. */
   hasBorder?: boolean;
+  /** Inside another card: a smaller radius that follows the outer one. */
+  isInset?: boolean;
+  /** Long tag on a narrow card. */
+  isTagTight?: boolean;
   className?: string;
 };
 
@@ -14,11 +20,14 @@ export const MediaCard = ({
   image,
   tag,
   hasBorder = false,
+  isInset = false,
+  isTagTight = false,
   className,
 }: MediaCardProps) => (
   <figure
     className={classNames(
-      "relative overflow-hidden rounded-cover bg-surface-subtle",
+      "relative overflow-hidden bg-surface-subtle",
+      isInset ? "rounded-content" : "rounded-cover",
       hasBorder && "border border-line",
       className,
     )}
@@ -29,8 +38,17 @@ export const MediaCard = ({
       sizes="(min-width: 1280px) 480px, (min-width: 768px) 50vw, 100vw"
       className="size-full object-cover"
     />
-    <figcaption className="absolute inset-x-4 bottom-4 sm:inset-x-6 sm:bottom-6">
-      <CaseTag>{tag}</CaseTag>
-    </figcaption>
+    {tag && (
+      <figcaption
+        className={classNames(
+          "absolute",
+          isTagTight
+            ? "inset-x-2 bottom-3.5"
+            : "inset-x-4 bottom-4 sm:inset-x-6 sm:bottom-6",
+        )}
+      >
+        <CaseTag isSmall={isTagTight}>{tag}</CaseTag>
+      </figcaption>
+    )}
   </figure>
 );
