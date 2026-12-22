@@ -18,5 +18,5 @@ sharing a change. Project rules are in [CLAUDE.md](CLAUDE.md).
 - `src/app`: routes, root layout, design tokens (`globals.css`)
 - `src/components/layout`: shared window, sidebar and top bar
 - `src/content/cases`: case study content
-- `src/fonts`: site and case fonts, with open licensing TODOs
+- `src/fonts`: site and case fonts, with notes on replaced fonts
 - `public/images/<page>`: images grouped by page

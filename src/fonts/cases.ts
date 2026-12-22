@@ -5,13 +5,11 @@
  * `preload: false` because next/font preloads every font declared in an
  * imported module, so one case would otherwise download the fonts of all cases.
  *
- * TODO(fonts): SF Pro (LunaFlow, Sono, CourtSpace) is not on Google Fonts.
- *   Check whether Apple's licence covers web use before adding any file. If it
- *   does, load it with next/font/local; if not, export those mockups as images
- *   or agree a substitute. Do not swap in a lookalike without approval.
- * TODO(fonts): Times New Roman (The Coat, headings) is not on Google Fonts.
- *   Decide: rely on the visitor's installed copy, license a web font, or
- *   approve a substitute.
+ * Decision: Inter (`font-sans`) replaces these fonts from the Figma file, so
+ * do not add them here:
+ * - SF Pro (LunaFlow, Sono, CourtSpace): not on Google Fonts, Apple licence
+ * - Times New Roman (The Coat, headings): not on Google Fonts
+ * - Syne (CourtSpace mockups)
  */
 import {
   Anton,
@@ -19,7 +17,6 @@ import {
   Montserrat,
   Mulish,
   Oswald,
-  Syne,
 } from "next/font/google";
 
 /** Sono */
@@ -35,13 +32,6 @@ export const oswald = Oswald({
   display: "swap",
   preload: false,
   variable: "--family-oswald",
-});
-
-/** CourtSpace */
-export const syne = Syne({
-  display: "swap",
-  preload: false,
-  variable: "--family-syne",
 });
 
 /** The Coat, Estateon, CourtSpace */
