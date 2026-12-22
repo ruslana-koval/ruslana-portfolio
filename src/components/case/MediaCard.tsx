@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { CaseTag } from "@/components/case/CaseTag";
+import { CoverVideo } from "@/components/ui/CoverVideo";
 import type { CaptionedImage } from "@/content/cases/types";
 import { classNames } from "@/lib/class-names";
 
@@ -15,7 +16,9 @@ type MediaCardProps = {
   className?: string;
 };
 
-/** Rounded picture with its caption in a glass tag. */
+const SIZES = "(min-width: 1280px) 480px, (min-width: 768px) 50vw, 100vw";
+
+/** Rounded picture or video with its caption in a glass tag. */
 export const MediaCard = ({
   image,
   tag,
@@ -23,32 +26,40 @@ export const MediaCard = ({
   isInset = false,
   isTagTight = false,
   className,
-}: MediaCardProps) => (
-  <figure
-    className={classNames(
-      "relative overflow-hidden bg-surface-subtle",
-      isInset ? "rounded-content" : "rounded-cover",
-      hasBorder && "border border-line",
-      className,
-    )}
-  >
-    <Image
-      {...image}
-      alt={image.alt}
-      sizes="(min-width: 1280px) 480px, (min-width: 768px) 50vw, 100vw"
-      className="size-full object-cover"
-    />
-    {tag && (
-      <figcaption
-        className={classNames(
-          "absolute",
-          isTagTight
-            ? "inset-x-2 bottom-3.5"
-            : "inset-x-4 bottom-4 sm:inset-x-6 sm:bottom-6",
-        )}
-      >
-        <CaseTag isSmall={isTagTight}>{tag}</CaseTag>
-      </figcaption>
-    )}
-  </figure>
-);
+}: MediaCardProps) => {
+  const { video, ...still } = image;
+
+  return (
+    <figure
+      className={classNames(
+        "relative overflow-hidden bg-surface-subtle",
+        isInset ? "rounded-content" : "rounded-cover",
+        hasBorder && "border border-line",
+        className,
+      )}
+    >
+      {video ? (
+        <CoverVideo video={video} image={still} sizes={SIZES} />
+      ) : (
+        <Image
+          {...still}
+          alt={still.alt}
+          sizes={SIZES}
+          className="size-full object-cover"
+        />
+      )}
+      {tag && (
+        <figcaption
+          className={classNames(
+            "absolute",
+            isTagTight
+              ? "inset-x-2 bottom-3.5"
+              : "inset-x-4 bottom-4 sm:inset-x-6 sm:bottom-6",
+          )}
+        >
+          <CaseTag isSmall={isTagTight}>{tag}</CaseTag>
+        </figcaption>
+      )}
+    </figure>
+  );
+};

@@ -4,10 +4,14 @@ import { CaseTag } from "@/components/case/CaseTag";
 import { SectionHeader } from "@/components/case/SectionHeader";
 import { SwatchRow } from "@/components/case/SwatchRow";
 import { TypefaceCards } from "@/components/case/TypefaceCards";
+import { CoverVideo } from "@/components/ui/CoverVideo";
 import { GlassCaption } from "@/components/ui/GlassCaption";
 import type { DesignSystemContent } from "@/content/cases/types";
 
 type DesignSystemSectionProps = DesignSystemContent;
+
+const LIBRARY_SIZES =
+  "(min-width: 1280px) 453px, (min-width: 768px) 50vw, 100vw";
 
 export const DesignSystemSection = ({
   intro,
@@ -22,13 +26,22 @@ export const DesignSystemSection = ({
       <SwatchRow swatches={swatches} />
     </div>
     <div className="grid gap-3 @2xl:grid-cols-[453fr_517fr]">
-      <figure className="relative overflow-hidden rounded-cover">
-        <Image
-          {...library.image}
-          alt={library.image.alt}
-          sizes="(min-width: 1280px) 453px, (min-width: 768px) 50vw, 100vw"
-          className="size-full object-cover"
-        />
+      <figure className="relative aspect-[453/513] overflow-hidden rounded-cover bg-surface-panel">
+        {library.image.video ? (
+          <CoverVideo
+            video={library.image.video}
+            image={library.image}
+            sizes={LIBRARY_SIZES}
+          />
+        ) : (
+          <Image
+            src={library.image.src}
+            alt={library.image.alt}
+            fill
+            sizes={LIBRARY_SIZES}
+            className="object-cover"
+          />
+        )}
         <figcaption className="absolute bottom-5 left-5">
           <GlassCaption>{library.caption}</GlassCaption>
         </figcaption>

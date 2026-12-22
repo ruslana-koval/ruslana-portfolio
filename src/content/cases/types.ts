@@ -1,5 +1,6 @@
 import type { CarouselLabels } from "@/components/ui/Carousel";
 import type { IconName } from "@/components/ui/Icon";
+import type { LoopVideoSource } from "@/content/media";
 import type { ProjectSlug } from "@/content/projects";
 
 export type CaseImage = {
@@ -9,6 +10,9 @@ export type CaseImage = {
   width: number;
   height: number;
 };
+
+/** Picture that can move. The parent sets the size and the crop. */
+export type CaseMedia = CaseImage & { video?: LoopVideoSource };
 
 export type CaseSectionId = "overview" | "research" | "testing" | "solution";
 
@@ -20,7 +24,7 @@ export type SectionIntro = {
 };
 
 export type CaptionedImage = {
-  image: CaseImage;
+  image: CaseMedia;
   tag: string;
 };
 
@@ -200,7 +204,7 @@ export type InterfaceContent = {
 
 /** One large picture with a glass caption. */
 export type FigureContent = {
-  image: CaseImage;
+  image: CaseMedia;
   caption: string;
 };
 
@@ -251,7 +255,7 @@ export type MobileContent = {
   intro: SectionIntro;
   /** Tall picture, wide picture, then two small ones. */
   tall: CaseImage;
-  wide: CaseImage;
+  wide: CaseMedia;
   small: CaptionedImage[];
 };
 
@@ -274,7 +278,7 @@ export type CaseStudy = {
   category: string;
   logo: CaseImage;
   nav: Array<{ id: CaseSectionId; label: string }>;
-  hero: { image: CaseImage; caption: string };
+  hero: { image: CaseMedia; caption: string };
   overview: OverviewContent;
   summary: SummaryContent;
   research: ResearchContent;

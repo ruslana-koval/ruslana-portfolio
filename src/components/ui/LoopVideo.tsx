@@ -1,0 +1,89 @@
+"use client";
+
+import { type CSSProperties, useEffect, useRef } from "react";
+
+type LoopVideoProps = {
+  src: string;
+  poster: string;
+  /** Description for screen readers. Without it the video is decorative. */
+  label?: string;
+  className?: string;
+  style?: CSSProperties;
+};
+
+const MOTION_OK = "(prefers-reduced-motion: no-preference)";
+
+/** Share of the video that must be on screen before it plays. */
+const VISIBLE_SHARE = 0.2;
+
+/**
+ * Silent looped video that plays only while it is on screen. With reduced
+ * motion the browser skips the source, so only the poster is shown.
+ */
+export const LoopVideo = ({
+  src,
+  poster,
+  label,
+  className,
+  style,
+}: LoopVideoProps) => {
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+
+    const motionQuery = window.matchMedia(MOTION_OK);
+    let isVisible = false;
+
+    const update = () => {
+      if (isVisible && motionQuery.matches) {
+        // Rejects when the browser blocks autoplay. The poster stays then.
+        video.play().catch(() => undefined);
+      } else {
+        video.pause();
+      }
+    };
+    const handleMotionChange = () => {
+      // Checks the source again: brings back the poster or the video.
+      video.load();
+      update();
+    };
+
+    // React does not write `muted` to the HTML, and autoplay depends on it.
+    video.muted = true;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        update();
+      },
+      { threshold: VISIBLE_SHARE },
+    );
+    observer.observe(video);
+    motionQuery.addEventListener("change", handleMotionChange);
+
+    return () => {
+      observer.disconnect();
+      motionQuery.removeEventListener("change", handleMotionChange);
+    };
+  }, []);
+
+  return (
+    <video
+      ref={ref}
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      poster={poster}
+      aria-label={label}
+      aria-hidden={label ? undefined : true}
+      className={className}
+      style={style}
+    >
+      <source src={src} type="video/mp4" media={MOTION_OK} />
+    </video>
+  );
+};

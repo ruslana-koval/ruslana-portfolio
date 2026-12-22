@@ -1,6 +1,7 @@
 import type { CaseStudy } from "@/content/cases/types";
 
 const IMAGES = "/images/lunaflow";
+const VIDEOS = "/videos/lunaflow";
 
 export const LUNAFLOW: CaseStudy = {
   slug: "lunaflow",
@@ -14,10 +15,14 @@ export const LUNAFLOW: CaseStudy = {
   ],
   hero: {
     image: {
-      src: `${IMAGES}/hero.jpg`,
+      src: `${VIDEOS}/hero-luna-dashboard-poster.jpg`,
       alt: "LunaFlow dashboard on a laptop: a greeting from Luna, courses in progress, tasks for the week and the student's profile.",
-      width: 2288,
-      height: 1520,
+      width: 1600,
+      height: 1176,
+      video: {
+        src: `${VIDEOS}/hero-luna-dashboard.mp4`,
+        poster: `${VIDEOS}/hero-luna-dashboard-poster.jpg`,
+      },
     },
     caption: "LunaFlow dashboard with Luna",
   },
@@ -90,10 +95,14 @@ export const LUNAFLOW: CaseStudy = {
     interviews: {
       board: {
         image: {
-          src: `${IMAGES}/interview-board.jpg`,
+          src: `${VIDEOS}/interview-board-poster.jpg`,
           alt: "Research board with interview goals, scripts and rows of colour-coded sticky notes with answers.",
-          width: 1200,
-          height: 1202,
+          width: 1280,
+          height: 804,
+          video: {
+            src: `${VIDEOS}/interview-board.mp4`,
+            poster: `${VIDEOS}/interview-board-poster.jpg`,
+          },
         },
         tag: "Interview board",
       },
@@ -515,10 +524,14 @@ export const LUNAFLOW: CaseStudy = {
     },
     wireframes: {
       image: {
-        src: `${IMAGES}/wireframes.jpg`,
+        src: `${VIDEOS}/wireframes-figma-make-poster.jpg`,
         alt: "First wireframes of the AI planner: connecting a calendar and analysing the schedule, with a black cat as the assistant.",
-        width: 1105,
-        height: 1080,
+        width: 1600,
+        height: 900,
+        video: {
+          src: `${VIDEOS}/wireframes-figma-make.mp4`,
+          poster: `${VIDEOS}/wireframes-figma-make-poster.jpg`,
+        },
       },
       tag: "Wireframes · Figma Make",
     },
@@ -907,6 +920,18 @@ export const LUNAFLOW: CaseStudy = {
       alt: "Two hands hold a laptop with the calendar connection screen of the AI planner. Luna stands on one of the palms.",
       width: 2268,
       height: 1276,
+      video: {
+        src: `${VIDEOS}/ai-planner-calendar.mp4`,
+        poster: `${VIDEOS}/ai-planner-calendar-poster.jpg`,
+        screen: {
+          x: 26.72,
+          y: 17.51,
+          width: 46.38,
+          height: 53.93,
+          radius: "1.6% 1.6% 0 0 / 2.5% 2.5% 0 0",
+          crop: { x: 0.47, y: 3.08, width: 98.77, height: 94.09 },
+        },
+      },
     },
     caption: "AI planner: connect a calendar",
   },
@@ -1045,10 +1070,14 @@ export const LUNAFLOW: CaseStudy = {
     ],
     library: {
       image: {
-        src: `${IMAGES}/design-library.jpg`,
+        src: `${VIDEOS}/library-tokens-components-poster.jpg`,
         alt: "The LunaFlow library in Figma: boards with foundations, components, icons and the mobile UI kit.",
-        width: 906,
-        height: 1026,
+        width: 1280,
+        height: 804,
+        video: {
+          src: `${VIDEOS}/library-tokens-components.mp4`,
+          poster: `${VIDEOS}/library-tokens-components-poster.jpg`,
+        },
       },
       caption: "Library: tokens and components",
       tag: "Library",
@@ -1072,10 +1101,14 @@ export const LUNAFLOW: CaseStudy = {
       height: 1302,
     },
     wide: {
-      src: `${IMAGES}/mobile-planned.jpg`,
+      src: `${VIDEOS}/tile-accent-poster.jpg`,
       alt: "Phone seen from the side: Luna says “All planned! Now let's take it one day at a time.”",
-      width: 966,
-      height: 634,
+      width: 1600,
+      height: 1190,
+      video: {
+        src: `${VIDEOS}/tile-accent.mp4`,
+        poster: `${VIDEOS}/tile-accent-poster.jpg`,
+      },
     },
     small: [
       {

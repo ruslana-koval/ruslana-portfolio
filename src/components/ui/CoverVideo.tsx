@@ -1,0 +1,79 @@
+import Image from "next/image";
+import type { CSSProperties } from "react";
+import { LoopVideo } from "@/components/ui/LoopVideo";
+import type { LoopVideoSource, Region } from "@/content/media";
+
+type CoverVideoProps = {
+  video: LoopVideoSource;
+  /** Still picture. Used when the video is only the screen of a device. */
+  image: { src: string; alt: string; width: number; height: number };
+  sizes: string;
+  loading?: "eager" | "lazy";
+};
+
+const FULL: Region = { x: 0, y: 0, width: 100, height: 100 };
+
+const toPercent = (value: number) => `${value}%`;
+
+const toBox = ({ x, y, width, height }: Region): CSSProperties => ({
+  left: toPercent(x),
+  top: toPercent(y),
+  width: toPercent(width),
+  height: toPercent(height),
+});
+
+/** Enlarges the video, so that only `crop` stays inside its box. */
+const toCroppedBox = ({ x, y, width, height }: Region) =>
+  toBox({
+    x: (-x / width) * 100,
+    y: (-y / height) * 100,
+    width: (100 / width) * 100,
+    height: (100 / height) * 100,
+  });
+
+/** Fills its positioned parent like `object-fit: cover`. */
+export const CoverVideo = ({ video, image, sizes, loading }: CoverVideoProps) => {
+  const { src, poster, screen } = video;
+
+  if (!screen) {
+    return (
+      <LoopVideo
+        src={src}
+        poster={poster}
+        label={image.alt || undefined}
+        className="absolute inset-0 size-full object-cover"
+      />
+    );
+  }
+
+  const ratio = image.width / image.height;
+
+  return (
+    <span className="absolute inset-0 block overflow-hidden [container-type:size]">
+      {/* Covers the parent as one piece, so the screen stays on the device. */}
+      <span
+        className="absolute top-1/2 left-1/2 block -translate-1/2"
+        style={{ width: `max(100cqw, ${100 * ratio}cqh)`, aspectRatio: ratio }}
+      >
+        <Image
+          src={image.src}
+          alt={image.alt}
+          fill
+          sizes={sizes}
+          loading={loading}
+        />
+        <span
+          className="absolute block overflow-hidden"
+          style={{ ...toBox(screen), borderRadius: screen.radius }}
+        >
+          <LoopVideo
+            src={src}
+            poster={poster}
+            className="absolute max-w-none object-fill"
+            style={toCroppedBox(screen.crop ?? FULL)}
+          />
+        </span>
+      </span>
+    </span>
+  );
+};

@@ -1,7 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
+import { CoverVideo } from "@/components/ui/CoverVideo";
 import { Icon } from "@/components/ui/Icon";
-import { getProjectCover, getProjectHref, type Project } from "@/content/projects";
+import {
+  COVER_SIZE,
+  getProjectCover,
+  getProjectHref,
+  type Project,
+} from "@/content/projects";
 
 type ProjectCardProps = {
   project: Project;
@@ -21,13 +27,21 @@ export const ProjectCard = ({
     href={getProjectHref(project)}
     className="group relative block h-80 overflow-clip rounded-cover bg-cover-backdrop transition-shadow duration-lift ease-out hover:shadow-hover"
   >
-    <Image
-      src={getProjectCover(project)}
-      alt=""
-      fill
-      sizes={imageSizes}
-      className="object-cover"
-    />
+    {project.coverVideo ? (
+      <CoverVideo
+        video={project.coverVideo}
+        image={{ src: getProjectCover(project), alt: "", ...COVER_SIZE }}
+        sizes={imageSizes}
+      />
+    ) : (
+      <Image
+        src={getProjectCover(project)}
+        alt=""
+        fill
+        sizes={imageSizes}
+        className="object-cover"
+      />
+    )}
     <span className="absolute top-4 right-4 flex size-11 items-center justify-center rounded-pill border border-glass-arrow bg-glass-arrow text-ink-inverse backdrop-blur-glass transition-colors duration-hover ease-out group-hover:bg-glass-caption">
       <Icon name="arrow-up-right-bold" className="size-4.5" />
     </span>
