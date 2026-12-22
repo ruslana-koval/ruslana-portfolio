@@ -17,8 +17,8 @@ export const PersonaDetails = ({
 }: PersonaDetailsProps) => (
   <div
     className={classNames(
-      "col-start-1 row-start-1 flex-col gap-3.5 transition-[opacity,visibility] duration-select ease-out starting:opacity-0",
-      isActive ? "flex" : "invisible opacity-0 @max-3xl:hidden @3xl:flex",
+      "col-start-1 row-start-1 flex-col gap-3.5 transition-[opacity,visibility,translate] duration-select ease-out starting:opacity-0 motion-safe:starting:translate-x-2",
+      isActive ? "flex" : "invisible opacity-0 motion-safe:translate-x-2 @max-3xl:hidden @3xl:flex",
     )}
   >
     <p className="text-body text-ink-muted">{context}</p>

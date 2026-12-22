@@ -83,7 +83,7 @@ export const Carousel = ({
         aria-label={label}
         tabIndex={0}
         className={classNames(
-          "scrollbar-hidden relative overflow-x-auto overscroll-x-contain select-none",
+          "scrollbar-hidden relative overflow-x-auto overflow-y-hidden overscroll-x-contain select-none",
           isDragging ? "cursor-grabbing" : "cursor-grab",
           isSnapPaused ? "snap-none" : "snap-x snap-mandatory",
           viewportClassName,

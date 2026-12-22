@@ -6,6 +6,7 @@ import {
   type MouseEvent,
   type PointerEvent,
 } from "react";
+import { prefersReducedMotion } from "@/lib/motion";
 
 // Below this distance a press is a click, not a drag.
 const DRAG_THRESHOLD_PX = 5;
@@ -21,9 +22,7 @@ type Direction = -1 | 1;
 type Drag = { startX: number; startScroll: number; isActive: boolean };
 
 const getScrollBehavior = (): ScrollBehavior =>
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ? "instant"
-    : "smooth";
+  prefersReducedMotion() ? "instant" : "smooth";
 
 const getMaxScroll = (viewport: HTMLElement) =>
   viewport.scrollWidth - viewport.clientWidth;

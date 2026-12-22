@@ -27,7 +27,7 @@ export const PersonaAvatars = ({
           aria-pressed={isActive}
           onClick={() => onSelect(index)}
           className={classNames(
-            "size-11 cursor-pointer overflow-hidden rounded-pill border-[2.5px] transition duration-select ease-out lg:size-10",
+            "size-11 cursor-pointer overflow-hidden rounded-pill border-[2.5px] transition duration-select ease-out motion-on:active:scale-98 lg:size-10",
             isActive
               ? "border-case-accent-ring"
               : "border-transparent opacity-55 hover:opacity-100 focus-visible:opacity-100 active:opacity-80",

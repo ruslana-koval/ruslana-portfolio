@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/ui/Reveal";
 import type { ChartColor, SurveyChartContent } from "@/content/cases/types";
 import { classNames } from "@/lib/class-names";
 
@@ -23,7 +24,7 @@ export const SurveyChart = ({
   const maxValue = Math.max(...answers.map(({ value }) => value));
 
   return (
-    <div className="flex h-full flex-col gap-3.5 rounded-content bg-surface-chart px-6 pt-5.5 pb-6 text-ink-inverse">
+    <Reveal className="flex h-full flex-col gap-3.5 rounded-content bg-surface-chart px-6 pt-5.5 pb-6 text-ink-inverse">
       <div className="flex flex-col gap-0.5">
         <h4 className="text-body-lg font-semibold">{question}</h4>
         {note && <p className="text-caption text-ink-tertiary">{note}</p>}
@@ -38,7 +39,8 @@ export const SurveyChart = ({
                 {unit}
               </span>
             </p>
-            <div
+            <Reveal
+              effect="fill"
               aria-hidden="true"
               className="h-2 overflow-hidden rounded-pill bg-chart-track"
             >
@@ -49,10 +51,10 @@ export const SurveyChart = ({
                 )}
                 style={{ width: `${(value / maxValue) * 100}%` }}
               />
-            </div>
+            </Reveal>
           </li>
         ))}
       </ul>
-    </div>
+    </Reveal>
   );
 };

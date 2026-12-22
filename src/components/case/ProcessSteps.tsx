@@ -1,3 +1,5 @@
+import { Reveal } from "@/components/ui/Reveal";
+
 type ProcessStepsProps = {
   steps: string[];
 };
@@ -6,7 +8,7 @@ const formatNumber = (index: number) => String(index + 1).padStart(2, "0");
 
 /** Numbered stages on a line: vertical on narrow screens, then horizontal. */
 export const ProcessSteps = ({ steps }: ProcessStepsProps) => (
-  <div className="rounded-cover border border-window bg-surface p-5 @xl:px-0 @xl:pb-8">
+  <Reveal className="rounded-cover border border-window bg-surface p-5 @xl:px-0 @xl:pb-8">
     <ol className="relative flex flex-col gap-5 @xl:flex-row @xl:gap-0">
       <li
         aria-hidden="true"
@@ -26,5 +28,5 @@ export const ProcessSteps = ({ steps }: ProcessStepsProps) => (
         </li>
       ))}
     </ol>
-  </div>
+  </Reveal>
 );

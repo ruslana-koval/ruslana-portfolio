@@ -1,11 +1,12 @@
 import { CaseTag } from "@/components/case/CaseTag";
 import { Icon } from "@/components/ui/Icon";
+import { Reveal } from "@/components/ui/Reveal";
 import type { InsightsContent } from "@/content/cases/types";
 
 type DecisionPanelProps = InsightsContent["decisions"];
 
 export const DecisionPanel = ({ tag, items }: DecisionPanelProps) => (
-  <div className="flex flex-col gap-6 rounded-content bg-ink p-6 pb-8 text-ink-inverse sm:p-7 sm:pb-8">
+  <Reveal className="flex flex-col gap-6 rounded-content bg-ink p-6 pb-8 text-ink-inverse sm:p-7 sm:pb-8">
     <CaseTag>{tag}</CaseTag>
     <ul className="grid gap-8 @2xl:grid-cols-3 @2xl:gap-7">
       {items.map(({ icon, label, title, text }) => (
@@ -21,5 +22,5 @@ export const DecisionPanel = ({ tag, items }: DecisionPanelProps) => (
         </li>
       ))}
     </ul>
-  </div>
+  </Reveal>
 );

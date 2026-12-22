@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import { CaseSection } from "@/components/case/CaseSection";
 import { ChangeCard } from "@/components/case/ChangeCard";
 import { SectionHeader } from "@/components/case/SectionHeader";
+import { Reveal } from "@/components/ui/Reveal";
 import type { SolutionContent } from "@/content/cases/types";
 
 type SolutionSectionProps = SolutionContent;
@@ -20,12 +21,12 @@ export const SolutionSection = ({
     <ul className="grid gap-3 @lg:grid-cols-2 @3xl:grid-flow-col @3xl:grid-cols-4 @3xl:grid-rows-[auto_auto]">
       {changes.map(({ topic, before, after }) => (
         <Fragment key={topic}>
-          <li>
+          <Reveal as="li">
             <ChangeCard topic={topic} label={labels.before} {...before} />
-          </li>
-          <li>
+          </Reveal>
+          <Reveal as="li">
             <ChangeCard topic={topic} label={labels.after} {...after} isAfter />
-          </li>
+          </Reveal>
         </Fragment>
       ))}
     </ul>

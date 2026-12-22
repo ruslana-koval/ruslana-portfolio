@@ -13,14 +13,15 @@ type CasePageProps = {
 
 /**
  * Template of every case: sticky header, hero and a column of sections.
- * `data-case` turns on the colours of the case (see globals.css).
+ * `data-case` turns on the colours of the case, `data-motion` the press motion
+ * of its controls (see globals.css).
  *
  * Sections use container queries (`@xl:`, `@3xl:`), because the space they get
  * also depends on whether the sidebar is open.
  */
 export const CasePage = ({ study, children }: CasePageProps) => (
   <ContentCard isFullBleed>
-    <article data-case={study.slug}>
+    <article data-case={study.slug} data-motion>
       <CaseHeader
         project={getProject(study.slug)}
         category={study.category}

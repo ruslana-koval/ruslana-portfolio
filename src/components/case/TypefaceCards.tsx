@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/ui/Reveal";
 import type { DesignSystemContent } from "@/content/cases/types";
 
 type TypefaceCardsProps = DesignSystemContent["typeface"];
@@ -18,7 +19,7 @@ export const TypefaceCards = ({
   specimen,
 }: TypefaceCardsProps) => (
   <div className="grid gap-3 @2xl:grid-cols-2">
-    <div className="@container rounded-cover bg-surface-panel text-ink-inverse">
+    <Reveal className="@container rounded-cover bg-surface-panel text-ink-inverse">
       <div className="flex h-full flex-col justify-between gap-10 px-[8cqw] pt-[14cqw] pb-[11cqw]">
         <div className="flex flex-col gap-2">
           <p className="text-body text-on-cover-meta">{eyebrow}</p>
@@ -47,9 +48,9 @@ export const TypefaceCards = ({
           ))}
         </div>
       </div>
-    </div>
+    </Reveal>
 
-    <div className="@container relative aspect-[485/610] overflow-hidden rounded-cover bg-chart-light">
+    <Reveal className="@container relative aspect-[485/610] overflow-hidden rounded-cover bg-chart-light">
       <p className="mt-[10cqw] mr-[7cqw] ml-[25cqw] text-body-sm leading-normal">
         {description}
       </p>
@@ -59,6 +60,6 @@ export const TypefaceCards = ({
       >
         {specimen}
       </p>
-    </div>
+    </Reveal>
   </div>
 );

@@ -1,6 +1,7 @@
 import { SplitHeader } from "@/components/case/SectionHeader";
 import { SurveyChart } from "@/components/case/SurveyChart";
 import { Carousel } from "@/components/ui/Carousel";
+import { CountUp } from "@/components/ui/CountUp";
 import type { ResearchContent } from "@/content/cases/types";
 
 type SurveyBlockProps = ResearchContent["survey"];
@@ -18,7 +19,9 @@ export const SurveyBlock = ({
       tag={tag}
       heading={
         <h3 className="flex flex-col gap-3">
-          <span className="text-stat">{value} </span>
+          <span className="text-stat">
+            <CountUp value={value} />{" "}
+          </span>
           <span className="text-body-lg text-ink-muted">{unit}</span>
         </h3>
       }

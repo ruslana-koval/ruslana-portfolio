@@ -32,7 +32,7 @@ export const Chip = ({ children, size = "md", href }: ChipProps) => {
       rel="noopener noreferrer"
       className={classNames(
         className,
-        "transition duration-hover ease-out hover:shadow-glass-thumb active:bg-surface-subtle active:duration-press max-lg:min-h-11",
+        "transition duration-hover ease-out hover:shadow-glass-thumb active:bg-surface-subtle active:duration-press motion-on:active:scale-98 max-lg:min-h-11",
       )}
     >
       {children}

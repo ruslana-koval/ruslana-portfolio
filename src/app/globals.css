@@ -12,6 +12,15 @@
 /* Real `disabled`, or `aria-disabled` for controls that keep a tooltip. */
 @custom-variant inactive (&:is(:disabled, [aria-disabled="true"]));
 
+/* Press motion works only inside `data-motion`, so it can go live per page. */
+@custom-variant motion-on {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-motion] & {
+      @slot;
+    }
+  }
+}
+
 /* `inline` so utilities resolve font variables set on nested case wrappers. */
 @theme inline {
   --font-sans: var(--family-inter), system-ui, sans-serif;
@@ -174,6 +183,10 @@
   --transition-duration-hover: 200ms;
   --transition-duration-lift: 250ms;
   --transition-duration-select: 280ms;
+  --transition-duration-reveal: 500ms;
+  --transition-duration-fill: 700ms;
+
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
 
   --animate-breathe: breathe 5s ease-in-out infinite;
 
@@ -430,6 +443,34 @@
     --tone-ink: #7a5a00;
     --tone-spark: #e0a800;
     --tone-horizon: #ffe58a;
+  }
+}
+
+/*
+ * Scroll reveal. `Reveal` sets `data-reveal` in the browser, so without
+ * JavaScript, in print and with reduced motion everything is simply visible.
+ */
+@layer components {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    [data-reveal-effect="rise"][data-reveal="hidden"] {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    [data-reveal-effect="rise"][data-reveal="shown"] {
+      transition: var(--transition-duration-reveal) var(--ease-calm)
+        var(--reveal-delay, 0ms);
+      transition-property: opacity, transform;
+    }
+
+    [data-reveal-effect="fill"][data-reveal="hidden"] > * {
+      transform: translateX(-100%);
+    }
+
+    [data-reveal-effect="fill"][data-reveal="shown"] > * {
+      transition: transform var(--transition-duration-fill) var(--ease-calm)
+        var(--reveal-delay, 0ms);
+    }
   }
 }
 

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { CaseTag } from "@/components/case/CaseTag";
 import { Spark } from "@/components/case/Spark";
+import { Reveal } from "@/components/ui/Reveal";
 import type { Finding, FindingLayout } from "@/content/cases/types";
 import { classNames } from "@/lib/class-names";
 
@@ -30,7 +31,8 @@ export const FindingCard = ({
   sparks = [],
   hasCornerSpark = false,
 }: FindingCardProps) => (
-  <li
+  <Reveal
+    as="li"
     data-tone={tone}
     className={classNames(
       "relative flex flex-col justify-between overflow-hidden rounded-cover bg-tone-surface",
@@ -70,5 +72,5 @@ export const FindingCard = ({
         <Spark key={className} className={className} />
       ))}
     </div>
-  </li>
+  </Reveal>
 );

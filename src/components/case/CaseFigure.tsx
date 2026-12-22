@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { CoverVideo } from "@/components/ui/CoverVideo";
 import { GlassCaption } from "@/components/ui/GlassCaption";
+import { Reveal } from "@/components/ui/Reveal";
 import type { FigureContent } from "@/content/cases/types";
 import { classNames } from "@/lib/class-names";
 
@@ -20,7 +21,8 @@ export const CaseFigure = ({
     : "(min-width: 1440px) 982px, 100vw";
 
   return (
-    <figure
+    <Reveal
+      as="figure"
       className={classNames(
         "relative overflow-hidden bg-surface-panel",
         video && "aspect-4/3 sm:aspect-video",
@@ -41,6 +43,6 @@ export const CaseFigure = ({
       <figcaption className="absolute bottom-4 left-4 sm:bottom-7 sm:left-7">
         <GlassCaption>{caption}</GlassCaption>
       </figcaption>
-    </figure>
+    </Reveal>
   );
 };

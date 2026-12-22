@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/ui/Reveal";
 import type { ResultsTableContent } from "@/content/cases/types";
 
 type ResultsTableProps = ResultsTableContent;
@@ -6,7 +7,7 @@ const CELL = "px-2 first:pl-5 last:pr-5";
 
 /** Scrolls sideways on narrow screens; the wrapper takes focus for that. */
 export const ResultsTable = ({ caption, columns, rows }: ResultsTableProps) => (
-  <div
+  <Reveal
     role="region"
     aria-label={caption}
     tabIndex={0}
@@ -52,5 +53,5 @@ export const ResultsTable = ({ caption, columns, rows }: ResultsTableProps) => (
         ))}
       </tbody>
     </table>
-  </div>
+  </Reveal>
 );

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { PersonaAvatars } from "@/components/case/PersonaAvatars";
 import { PersonaDetails } from "@/components/case/PersonaDetails";
 import { PersonaPhoto } from "@/components/case/PersonaPhoto";
+import { Reveal } from "@/components/ui/Reveal";
 import type { PersonasContent } from "@/content/cases/types";
 
 type PersonaSwitcherProps = PersonasContent;
@@ -27,7 +28,7 @@ export const PersonaSwitcher = ({
         {`${active.name}. ${active.role}`}
       </p>
 
-      <div className="flex w-full max-w-98 flex-col gap-4 @max-3xl:mx-auto">
+      <Reveal className="flex w-full max-w-98 flex-col gap-4 @max-3xl:mx-auto">
         <PersonaPhoto
           personas={personas}
           activeIndex={activeIndex}
@@ -39,9 +40,9 @@ export const PersonaSwitcher = ({
           hint={hint}
           onSelect={setActiveIndex}
         />
-      </div>
+      </Reveal>
 
-      <div className="grid">
+      <Reveal className="grid">
         {personas.map((persona) => (
           <PersonaDetails
             key={persona.id}
@@ -49,7 +50,7 @@ export const PersonaSwitcher = ({
             isActive={persona === active}
           />
         ))}
-      </div>
+      </Reveal>
     </div>
   );
 };

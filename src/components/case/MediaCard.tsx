@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { CaseTag } from "@/components/case/CaseTag";
 import { CoverVideo } from "@/components/ui/CoverVideo";
+import { Reveal } from "@/components/ui/Reveal";
 import type { CaptionedImage } from "@/content/cases/types";
 import { classNames } from "@/lib/class-names";
 
@@ -30,7 +31,9 @@ export const MediaCard = ({
   const { video, ...still } = image;
 
   return (
-    <figure
+    <Reveal
+      as="figure"
+      isStatic={isInset}
       className={classNames(
         "relative overflow-hidden bg-surface-subtle",
         isInset ? "rounded-content" : "rounded-cover",
@@ -60,6 +63,6 @@ export const MediaCard = ({
           <CaseTag isSmall={isTagTight}>{tag}</CaseTag>
         </figcaption>
       )}
-    </figure>
+    </Reveal>
   );
 };

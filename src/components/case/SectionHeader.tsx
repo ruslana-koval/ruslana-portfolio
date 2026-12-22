@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { CaseTag } from "@/components/case/CaseTag";
+import { Reveal } from "@/components/ui/Reveal";
 import type { SectionIntro } from "@/content/cases/types";
 
 type SplitHeaderProps = {
@@ -11,13 +12,13 @@ type SplitHeaderProps = {
 
 /** Tag and heading on the left, text on the right. */
 export const SplitHeader = ({ tag, heading, children }: SplitHeaderProps) => (
-  <div className="grid gap-6 @3xl:grid-cols-[19.75rem_minmax(0,33.75rem)] @3xl:justify-between">
+  <Reveal className="grid gap-6 @3xl:grid-cols-[19.75rem_minmax(0,33.75rem)] @3xl:justify-between">
     <div className="flex flex-col items-start gap-3">
       <CaseTag>{tag}</CaseTag>
       {heading}
     </div>
     <div className="flex flex-col gap-4 text-article">{children}</div>
-  </div>
+  </Reveal>
 );
 
 type SectionHeaderProps = SectionIntro;

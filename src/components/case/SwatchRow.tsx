@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/ui/Reveal";
 import type { DesignSystemContent } from "@/content/cases/types";
 import { classNames } from "@/lib/class-names";
 
@@ -9,7 +10,8 @@ type SwatchRowProps = {
 export const SwatchRow = ({ swatches }: SwatchRowProps) => (
   <ul className="flex flex-col gap-2 @2xl:flex-row @2xl:gap-0">
     {swatches.map(({ name, value, isDark }) => (
-      <li
+      <Reveal
+        as="li"
         key={name}
         style={{ backgroundColor: value }}
         className={classNames(
@@ -19,7 +21,7 @@ export const SwatchRow = ({ swatches }: SwatchRowProps) => (
       >
         <span className="whitespace-nowrap">{name}</span>
         <span>{value}</span>
-      </li>
+      </Reveal>
     ))}
   </ul>
 );

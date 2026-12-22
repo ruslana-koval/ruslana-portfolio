@@ -6,6 +6,7 @@ import { SwatchRow } from "@/components/case/SwatchRow";
 import { TypefaceCards } from "@/components/case/TypefaceCards";
 import { CoverVideo } from "@/components/ui/CoverVideo";
 import { GlassCaption } from "@/components/ui/GlassCaption";
+import { Reveal } from "@/components/ui/Reveal";
 import type { DesignSystemContent } from "@/content/cases/types";
 
 type DesignSystemSectionProps = DesignSystemContent;
@@ -26,7 +27,7 @@ export const DesignSystemSection = ({
       <SwatchRow swatches={swatches} />
     </div>
     <div className="grid gap-3 @2xl:grid-cols-[453fr_517fr]">
-      <figure className="relative aspect-[453/513] overflow-hidden rounded-cover bg-surface-panel">
+      <Reveal as="figure" className="relative aspect-[453/513] overflow-hidden rounded-cover bg-surface-panel">
         {library.image.video ? (
           <CoverVideo
             video={library.image.video}
@@ -45,8 +46,8 @@ export const DesignSystemSection = ({
         <figcaption className="absolute bottom-5 left-5">
           <GlassCaption>{library.caption}</GlassCaption>
         </figcaption>
-      </figure>
-      <div className="flex flex-col justify-between gap-16 rounded-cover bg-surface-panel p-6 text-ink-inverse sm:p-8">
+      </Reveal>
+      <Reveal className="flex flex-col justify-between gap-16 rounded-cover bg-surface-panel p-6 text-ink-inverse sm:p-8">
         <CaseTag>{library.tag}</CaseTag>
         <div className="flex flex-col gap-3">
           <h3 className="text-statement font-semibold">{library.title}</h3>
@@ -54,7 +55,7 @@ export const DesignSystemSection = ({
             {library.text}
           </p>
         </div>
-      </div>
+      </Reveal>
     </div>
   </CaseSection>
 );
