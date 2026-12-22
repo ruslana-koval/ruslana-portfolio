@@ -19,6 +19,8 @@ export type CaseSectionId =
   | "research"
   | "testing"
   | "solution"
+  | "mobile"
+  | "design-system"
   | "results";
 
 export type SectionIntro = {
@@ -419,5 +421,64 @@ export type CourtSpaceStudy = CaseStudy & {
   systemStates: { intro: PosterIntro; phones: PhoneShot[] };
   library: { intro: PosterIntro; figure: FigureContent };
   results: NumberedCardsContent;
+  otherProjects: OtherProjectsContent;
+};
+
+export type EditorialIntro = {
+  tag?: string;
+  title: string;
+  paragraphs: string[];
+};
+
+export type TextBlockContent = { title: string; paragraphs: string[] };
+
+export type StatementQuoteContent = { text: string; note?: string };
+
+export type ComparisonContent = {
+  intro: EditorialIntro;
+  cards: Array<{
+    image: CaptionedImage;
+    label: string;
+    text: string;
+    /** The new version takes the accent colour. */
+    isAfter?: boolean;
+  }>;
+};
+
+export type GuidelineSwatch = { name: string; value: string; isDark: boolean };
+
+export type GuidelineContent = {
+  eyebrow: string[];
+  typeface: {
+    tag: string;
+    specimen: string;
+    weights: Array<{ label: string; value: number }>;
+    size: string;
+    name: string;
+  };
+  note: { label: string; text: string };
+  /** Product card behind, promo card in front. */
+  cards: { back: CaseMedia; front: CaseMedia };
+  palette: { tag: string; swatches: GuidelineSwatch[] };
+};
+
+export type OutcomeContent = {
+  solution: TextBlockContent;
+  value: TextBlockContent & { image: CaseMedia };
+  closing: CaseMedia[];
+};
+
+export type TheCoatStudy = CaseStudy & {
+  overview: OverviewContent & { wordmark: CaseImage };
+  question: StatementQuoteContent;
+  about: TextBlockContent[];
+  comparison: ComparisonContent;
+  solution: StatementQuoteContent;
+  banner: FigureContent;
+  mobile: MosaicContent & { intro: EditorialIntro };
+  desktop: { intro: EditorialIntro; figure: FigureContent };
+  uiKit: { intro: EditorialIntro; figure: FigureContent };
+  designSystem: { intro: EditorialIntro; guideline: GuidelineContent };
+  outcome: OutcomeContent;
   otherProjects: OtherProjectsContent;
 };

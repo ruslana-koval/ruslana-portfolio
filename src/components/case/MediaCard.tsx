@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { CaseTag } from "@/components/case/CaseTag";
+import { CaseTag, type CaseTagVariant } from "@/components/case/CaseTag";
 import { CoverVideo } from "@/components/ui/CoverVideo";
 import { Reveal } from "@/components/ui/Reveal";
 import type { CaptionedImage } from "@/content/cases/types";
@@ -14,6 +14,7 @@ type MediaCardProps = {
   isInset?: boolean;
   /** Long tag on a narrow card. */
   isTagTight?: boolean;
+  tagVariant?: CaseTagVariant;
   className?: string;
 };
 
@@ -26,6 +27,7 @@ export const MediaCard = ({
   hasBorder = false,
   isInset = false,
   isTagTight = false,
+  tagVariant,
   className,
 }: MediaCardProps) => {
   const { video, ...still } = image;
@@ -60,7 +62,7 @@ export const MediaCard = ({
               : "inset-x-4 bottom-4 sm:inset-x-6 sm:bottom-6",
           )}
         >
-          <CaseTag isSmall={isTagTight}>{tag}</CaseTag>
+          <CaseTag isSmall={isTagTight} variant={tagVariant}>{tag}</CaseTag>
         </figcaption>
       )}
     </Reveal>

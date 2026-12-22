@@ -14,5 +14,11 @@ export type LoopVideoSource = {
     radius?: string;
     /** Visible part of the recording. Cuts off black bars. */
     crop?: Region;
+    /** CSS `clip-path` for a screen that is not a straight rectangle. */
+    clipPath?: string;
+    /** Picture of the screen shape, for a device that lies at an angle. */
+    mask?: string;
+    /** Clockwise turn of the recording inside the screen, in degrees. */
+    rotation?: number;
   };
 };

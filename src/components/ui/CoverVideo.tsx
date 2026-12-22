@@ -53,7 +53,11 @@ export const CoverVideo = ({ video, image, sizes, loading }: CoverVideoProps) =>
       {/* Covers the parent as one piece, so the screen stays on the device. */}
       <span
         className="absolute top-1/2 left-1/2 block -translate-1/2"
-        style={{ width: `max(100cqw, ${100 * ratio}cqh)`, aspectRatio: ratio }}
+        // The extra pixel hides a gap at the edge when sizes are rounded.
+        style={{
+          width: `calc(max(100cqw, ${100 * ratio}cqh) + 1px)`,
+          aspectRatio: ratio,
+        }}
       >
         <Image
           src={image.src}
@@ -64,13 +68,21 @@ export const CoverVideo = ({ video, image, sizes, loading }: CoverVideoProps) =>
         />
         <span
           className="absolute block overflow-hidden"
-          style={{ ...toBox(screen), borderRadius: screen.radius }}
+          style={{
+            ...toBox(screen),
+            borderRadius: screen.radius,
+            clipPath: screen.clipPath,
+            mask: screen.mask && `url("${screen.mask}") 0 0 / 100% 100%`,
+          }}
         >
           <LoopVideo
             src={src}
             poster={poster}
             className="absolute max-w-none object-fill"
-            style={toCroppedBox(screen.crop ?? FULL)}
+            style={{
+              ...toCroppedBox(screen.crop ?? FULL),
+              rotate: screen.rotation ? `${screen.rotation}deg` : undefined,
+            }}
           />
         </span>
       </span>

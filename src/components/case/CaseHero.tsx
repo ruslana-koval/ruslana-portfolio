@@ -17,7 +17,12 @@ export const CaseHero = ({ image, caption, poster }: CaseHeroProps) => (
     )}
   >
     {image.video ? (
-      <CoverVideo video={image.video} image={image} sizes={SIZES} />
+      <CoverVideo
+        video={image.video}
+        image={image}
+        sizes={SIZES}
+        loading="eager"
+      />
     ) : (
       <Image
         src={image.src}

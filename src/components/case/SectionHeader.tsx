@@ -5,7 +5,7 @@ import type { SectionIntro } from "@/content/cases/types";
 import { classNames } from "@/lib/class-names";
 
 type SplitHeaderProps = {
-  tag: string;
+  tag?: string;
   tagVariant?: CaseTagVariant;
   /** Heading block under the tag. */
   heading: ReactNode;
@@ -28,7 +28,7 @@ export const SplitHeader = ({
 }: SplitHeaderProps) => (
   <Reveal className={classNames("grid gap-6", className)}>
     <div className="flex flex-col items-start gap-3">
-      <CaseTag variant={tagVariant}>{tag}</CaseTag>
+      {tag && <CaseTag variant={tagVariant}>{tag}</CaseTag>}
       {heading}
     </div>
     <div className={classNames("flex flex-col gap-4", textClassName)}>

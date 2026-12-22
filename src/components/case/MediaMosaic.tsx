@@ -1,40 +1,65 @@
 import type { ReactNode } from "react";
+import type { CaseTagVariant } from "@/components/case/CaseTag";
 import { MediaCard } from "@/components/case/MediaCard";
 import type { MosaicContent } from "@/content/cases/types";
+import { classNames } from "@/lib/class-names";
 
 type MediaMosaicProps = MosaicContent & {
   /** Text over the tall picture. */
   children?: ReactNode;
   tallClassName?: string;
+  tagVariant?: CaseTagVariant;
 };
 
-/** Tall picture on the left; a wide one and two small ones on the right. */
+/**
+ * Tall picture on the left; a wide one and two small ones on the right. With
+ * a single small picture the right side is wider and the two are stacked.
+ */
 export const MediaMosaic = ({
   tall,
   wide,
   small,
   children,
   tallClassName = "aspect-[483/651]",
-}: MediaMosaicProps) => (
-  <div className="grid gap-4 @2xl:grid-cols-2">
-    <div className="relative">
-      <MediaCard image={tall} className={tallClassName} />
-      {children}
-    </div>
-    <div className="grid gap-4 @sm:grid-cols-2 @2xl:grid-rows-2">
-      <MediaCard
-        image={wide}
-        className="aspect-[483/317] @sm:col-span-2 @2xl:aspect-auto"
-      />
-      {small.map(({ image, tag }) => (
+  tagVariant,
+}: MediaMosaicProps) => {
+  const isStacked = small.length === 1;
+
+  return (
+    <div
+      className={classNames(
+        "grid gap-4",
+        isStacked ? "@2xl:grid-cols-[368fr_588fr]" : "@2xl:grid-cols-2",
+      )}
+    >
+      <div className="relative">
+        <MediaCard image={tall} className={tallClassName} />
+        {children}
+      </div>
+      <div
+        className={classNames(
+          "grid gap-4 @sm:grid-cols-2",
+          isStacked ? "@2xl:grid-rows-[369fr_311fr]" : "@2xl:grid-rows-2",
+        )}
+      >
         <MediaCard
-          key={image.src}
-          image={image}
-          tag={tag}
-          isTagTight
-          className="aspect-[233/317] @2xl:aspect-auto"
+          image={wide}
+          className="aspect-[483/317] @sm:col-span-2 @2xl:aspect-auto"
         />
-      ))}
+        {small.map(({ image, tag }) => (
+          <MediaCard
+            key={image.src}
+            image={image}
+            tag={tag}
+            isTagTight={!isStacked}
+            tagVariant={tagVariant}
+            className={classNames(
+              "@2xl:aspect-auto",
+              isStacked ? "aspect-[588/311] @sm:col-span-2" : "aspect-[233/317]",
+            )}
+          />
+        ))}
+      </div>
     </div>
-  </div>
-);
+  );
+};

@@ -20,6 +20,7 @@
   --font-oswald: var(--family-oswald), sans-serif;
   --font-mulish: var(--family-mulish), sans-serif;
   --font-montserrat: var(--family-montserrat), sans-serif;
+  --font-times: "Times New Roman", var(--family-tinos), Times, serif;
 
   /* Case colours: values are set per case in `[data-case]` below. */
   --color-case-accent: var(--case-accent);
@@ -27,6 +28,9 @@
   --color-case-accent-line: var(--case-accent-line);
   --color-case-accent-surface: var(--case-accent-surface);
   --color-case-accent-ring: var(--case-accent-ring);
+  --color-case-ink: var(--case-ink);
+  --color-case-board: var(--case-board);
+  --color-case-board-line: var(--case-board-line);
   --background-image-case-ember: linear-gradient(
     var(--case-ember-from),
     var(--case-ember-via) 45%,
@@ -248,6 +252,31 @@
   --text-impact-sm: 2.5rem;
   --text-impact-sm--line-height: 1.1;
   --text-impact-sm--font-weight: 700;
+
+  --text-editorial-lg: 3rem; /* The Coat headings, set in Times */
+  --text-editorial-lg--line-height: 1;
+  --text-editorial-lg--letter-spacing: -0.04em;
+  --text-editorial-lg--font-weight: 400;
+
+  --text-editorial: 2rem;
+  --text-editorial--line-height: 1;
+  --text-editorial--letter-spacing: -0.04em;
+  --text-editorial--font-weight: 400;
+
+  --text-editorial-sm: 1.25rem;
+  --text-editorial-sm--line-height: 1;
+  --text-editorial-sm--letter-spacing: -0.04em;
+  --text-editorial-sm--font-weight: 400;
+
+  --text-guide: 1.5625rem;
+  --text-guide--line-height: 1.35;
+  --text-guide--letter-spacing: -0.01em;
+  --text-guide--font-weight: 500;
+
+  --text-note: 1rem;
+  --text-note--line-height: 1.45;
+  --text-note--letter-spacing: -0.005em;
+  --text-note--font-weight: 500;
 
   --text-pull-quote: 4rem;
   --text-pull-quote--line-height: 1.18;
@@ -481,6 +510,20 @@
   --case-ember-from: #1f1f1f;
   --case-ember-via: #8c400d;
   --case-ember-to: #ff7300;
+}
+
+[data-case="the-coat"] {
+  --case-accent: #7190ae;
+  --case-accent-soft: #a5b8cb;
+  --case-ink: #646566;
+  --case-board: #eaeaea;
+  --case-board-line: #cfcfcf;
+}
+
+/* Case with sharp edges: the shared pictures and cards lose their radius. */
+[data-corners="square"] {
+  --radius-cover: 0;
+  --radius-content: 0;
 }
 
 /*

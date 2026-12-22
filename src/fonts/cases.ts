@@ -8,8 +8,10 @@
  * Decision: Inter (`font-sans`) replaces these fonts from the Figma file, so
  * do not add them here:
  * - SF Pro (LunaFlow, Sono, CourtSpace): not on Google Fonts, Apple licence
- * - Times New Roman (The Coat, headings): not on Google Fonts
  * - Syne (CourtSpace mockups)
+ *
+ * Times New Roman (The Coat, headings) comes from the visitor's system. Tinos
+ * has the same letter widths and loads only where the system font is missing.
  */
 import {
   Anton,
@@ -17,6 +19,7 @@ import {
   Montserrat,
   Mulish,
   Oswald,
+  Tinos,
 } from "next/font/google";
 
 /** Sono */
@@ -39,6 +42,14 @@ export const mulish = Mulish({
   display: "swap",
   preload: false,
   variable: "--family-mulish",
+});
+
+/** The Coat, stands in for Times New Roman */
+export const tinos = Tinos({
+  weight: "400",
+  display: "swap",
+  preload: false,
+  variable: "--family-tinos",
 });
 
 /** Estateon */
