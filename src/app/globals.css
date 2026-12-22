@@ -440,8 +440,8 @@
     font-family: var(--font-sans);
   }
 
-  /* The case nav scrolls to its sections. */
-  html:has([data-case]) {
+  /* For the case nav and the "Back to top" link in the footer. */
+  html {
     scroll-behavior: smooth;
   }
 

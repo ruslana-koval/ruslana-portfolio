@@ -5,15 +5,17 @@ const LINKEDIN_URL = "https://www.linkedin.com/in/ruslana-koval/";
 
 export const PROFILE = {
   name: "Ruslana",
+  fullName: "Ruslana Koval",
   role: "Product designer, Irpin",
   status: "Open to projects",
-  city: "Irpin",
   location: "Irpin, Ukraine",
   // "Europe/Kyiv" is the newer name, but older browsers only know this one.
   timeZone: "Europe/Kiev",
   email: EMAIL,
   recommendationsUrl: `${LINKEDIN_URL}details/recommendations/`,
 } as const;
+
+export const SOCIAL = { linkedinUrl: LINKEDIN_URL } as const;
 
 export type NavAccent = "blue" | "orange" | "green" | "indigo";
 

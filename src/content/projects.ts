@@ -10,7 +10,7 @@ export type Project = {
   title: string;
   /** Category and year: sidebar line and the tag on Home covers. */
   sidebarMeta: string;
-  /** Mono line on the "See more" card. */
+  /** Mono line on the "See more" card: type / year. */
   cardMeta: string;
   description: string;
 };
@@ -20,36 +20,36 @@ export const PROJECTS: Project[] = [
     slug: "lunaflow",
     title: "LunaFlow",
     sidebarMeta: "SaaS · EdTech, 2026",
-    cardMeta: "SaaS · EdTech · ’26",
+    cardMeta: "SaaS / EdTech / 2026",
     description: "A learning platform with Luna, an AI planner.",
   },
   {
     slug: "courtspace",
     title: "CourtSpace",
     sidebarMeta: "Mobile app, 2025",
-    cardMeta: "Mobile app · ’25",
-    description: "Tennis court, coach and equipment booking.",
+    cardMeta: "Mobile app / 2025",
+    description: "Tennis court, coach and equipment booking",
   },
   {
     slug: "estateon",
     title: "Estateon",
     sidebarMeta: "SaaS, 2025",
-    cardMeta: "SaaS · ’25",
-    description: "A platform for real estate investors and managers.",
+    cardMeta: "SaaS / 2025",
+    description: "Real estate management SaaS",
   },
   {
     slug: "the-coat",
     title: "The Coat",
     sidebarMeta: "E-commerce, 2025",
-    cardMeta: "E-commerce · ’25",
-    description: "A clothing marketplace turned into a styling consultation.",
+    cardMeta: "E-commerce / 2025",
+    description: "From marketplace to masterpiece",
   },
   {
     slug: "sono",
     title: "Sono",
     sidebarMeta: "Mobile app, 2025",
-    cardMeta: "Mobile app · ’25",
-    description: "Music streaming that picks music to match your mood.",
+    cardMeta: "Mobile app / 2025",
+    description: "Mood-based music streaming",
   },
 ];
 
@@ -62,5 +62,6 @@ export const getProject = (slug: ProjectSlug): Project => {
 export const getProjectHref = ({ slug }: Project) => `/work/${slug}`;
 export const getProjectThumbnail = ({ slug }: Project) =>
   `/images/${slug}/thumbnail.jpg`;
+/** The same picture is on the Home and the "See more" cards. */
 export const getProjectCover = ({ slug }: Project) =>
-  `/images/${slug}/cover.jpg`;
+  `/images/home/${slug}-cover.jpg`;

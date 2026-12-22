@@ -262,17 +262,10 @@ export type ToolsContent = {
 };
 
 export type OtherProjectsContent = {
-  eyebrow: string;
+  tag: string;
   title: string;
   /** Case studies on this site. The first one is the next case. */
   slugs: ProjectSlug[];
-  /** Work without a case page yet, shown as cards without a link. */
-  unlinked: Array<{
-    title: string;
-    cardMeta: string;
-    description: string;
-    cover: string;
-  }>;
 };
 
 export type CaseStudy = {

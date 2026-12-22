@@ -16,7 +16,7 @@ import { Chip } from "@/components/ui/Chip";
 import { GlassCaption } from "@/components/ui/GlassCaption";
 import { IconButton } from "@/components/ui/IconButton";
 import { ProjectCard } from "@/components/ui/ProjectCard";
-import { getProjectCover, PROJECTS } from "@/content/projects";
+import { PROJECTS } from "@/content/projects";
 import { RECOMMENDATIONS, WORK } from "@/content/home";
 import { NAV_ENTRIES } from "@/content/site";
 import { jetbrainsMono } from "@/fonts/cases";
@@ -26,7 +26,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const LARGE_CARD_COUNT = 2;
 const ICON_BUTTON_VARIANTS = ["glass", "plain", "primary"] as const;
 
 // Links to the current page, so trying the states never leaves the playground.
@@ -101,7 +100,7 @@ export default function PlaygroundPage() {
       <PlaygroundSection title="Glass caption">
         <div className="relative h-91 max-w-118 overflow-clip rounded-card border border-line shadow-rest">
           <Image
-            src={getProjectCover(secondProject)}
+            src="/images/courtspace/cover.jpg"
             alt="CourtSpace app on a phone, coach profile screen"
             fill
             sizes="(min-width: 640px) 472px, 100vw"
@@ -115,20 +114,13 @@ export default function PlaygroundPage() {
 
       <PlaygroundSection
         title="Project cards"
-        note="The “See more” block at the end of each case: two large cards, then three small ones."
+        note="The “See more” block at the end of each case: every other project, two per row."
       >
         <div
-          className={`${jetbrainsMono.variable} grid gap-3 md:grid-cols-2 xl:grid-cols-6`}
+          className={`${jetbrainsMono.variable} grid gap-3 md:grid-cols-2`}
         >
-          {PROJECTS.map((project, index) => (
-            <div
-              key={project.slug}
-              className={
-                index < LARGE_CARD_COUNT ? "xl:col-span-3" : "xl:col-span-2"
-              }
-            >
-              <ProjectCard project={project} />
-            </div>
+          {PROJECTS.map((project) => (
+            <ProjectCard key={project.slug} project={project} />
           ))}
         </div>
       </PlaygroundSection>

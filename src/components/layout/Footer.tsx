@@ -1,19 +1,39 @@
-import Link from "next/link";
-import { PROFILE } from "@/content/site";
+import { PROFILE, SOCIAL } from "@/content/site";
+import { classNames } from "@/lib/class-names";
+
+const COPYRIGHT_YEAR = 2026;
 
 const LINK =
-  "rounded-glyph underline-offset-4 hover:underline max-lg:inline-flex max-lg:min-h-11 max-lg:items-center";
+  "inline-flex items-center gap-1 rounded-glyph underline-offset-4 hover:text-ink hover:underline max-lg:min-h-11";
 
+/** Same footer on every page. It is rendered by `ContentCard`. */
 export const Footer = () => (
-  <footer className="flex flex-col gap-x-6 border-t border-line pt-4 text-body text-ink-secondary sm:flex-row sm:flex-wrap sm:items-center sm:justify-between lg:pt-7">
+  <footer className="flex flex-col gap-x-6 gap-y-1 border-t border-line pt-5 text-body text-ink-secondary md:flex-row md:flex-wrap md:items-center md:justify-between lg:pt-7">
     <p>
-      {PROFILE.name}, {PROFILE.city}.{" "}
-      <a href={`mailto:${PROFILE.email}`} className={LINK}>
-        {PROFILE.email}
-      </a>
+      © {COPYRIGHT_YEAR} {PROFILE.fullName} · {PROFILE.location}
     </p>
-    <Link href="/" className={`${LINK} font-semibold text-ink`}>
-      Back to the start page
-    </Link>
+    <ul className="flex flex-wrap items-center gap-x-6">
+      <li>
+        <a href={`mailto:${PROFILE.email}`} className={LINK}>
+          {PROFILE.email}
+        </a>
+      </li>
+      <li>
+        <a
+          href={SOCIAL.linkedinUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={LINK}
+        >
+          LinkedIn <span aria-hidden="true">↗</span>
+        </a>
+      </li>
+      <li>
+        {/* Browsers scroll "#top" to the start of the page without a target. */}
+        <a href="#top" className={classNames(LINK, "font-semibold")}>
+          Back to top <span aria-hidden="true">↑</span>
+        </a>
+      </li>
+    </ul>
   </footer>
 );

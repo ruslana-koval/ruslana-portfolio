@@ -1143,16 +1143,8 @@ export const LUNAFLOW: CaseStudy = {
   },
 
   otherProjects: {
-    eyebrow: "Other projects",
+    tag: "Other projects",
     title: "See more",
-    slugs: ["courtspace", "sono", "estateon", "the-coat"],
-    unlinked: [
-      {
-        title: "SonexAI",
-        cardMeta: "Landing page · ’25",
-        description: "A landing page for an AI audio platform.",
-        cover: `${IMAGES}/sonexai-cover.jpg`,
-      },
-    ],
+    slugs: ["courtspace", "the-coat", "sono", "estateon"],
   },
 };
