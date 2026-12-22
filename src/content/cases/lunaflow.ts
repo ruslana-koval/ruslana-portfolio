@@ -393,8 +393,35 @@ export const LUNAFLOW: CaseStudy = {
       tag: "MVP priorities",
       title: "User stories",
       text: "After interviews with the stakeholder and students, I wrote user stories and sorted them by epic and priority: Must, Should and Nice to have. That showed what the MVP can't work without and what can wait.",
-      // Figma has only the label so far; the list appears once items are added.
-      stories: { label: "6 of 80+ stories", items: [] },
+      stories: {
+        label: "6 of 80+ stories",
+        items: [
+          {
+            tag: "Start",
+            text: "As a student, I want a clear “Continue” or “Start course” button, so I always know what to do next.",
+          },
+          {
+            tag: "Materials",
+            text: "As a student, I want simple, structured access to all lectures, files and tasks, so I don’t waste time searching.",
+          },
+          {
+            tag: "Calendar",
+            text: "As a student, I want lessons and homework added to my calendar automatically, so I see my schedule day by day.",
+          },
+          {
+            tag: "Deadlines",
+            text: "As a student, I want a calendar and a task list with deadlines, so I can plan my time.",
+          },
+          {
+            tag: "Progress",
+            text: "As a student, I want to see progress for each course and overall, so I feel in control.",
+          },
+          {
+            tag: "AI coach",
+            text: "As a learner, I want an AI coach that sees my workload and progress and suggests next steps.",
+          },
+        ],
+      },
       board: {
         image: {
           src: `${IMAGES}/user-stories-board.jpg`,
