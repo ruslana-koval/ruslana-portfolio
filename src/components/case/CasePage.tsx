@@ -9,6 +9,9 @@ import { classNames } from "@/lib/class-names";
 type CasePageProps = {
   study: CaseStudy;
   children: ReactNode;
+  isDark?: boolean;
+  /** Font variables of the case. */
+  className?: string;
 };
 
 /**
@@ -18,9 +21,14 @@ type CasePageProps = {
  * Sections use container queries (`@xl:`, `@3xl:`), because the space they get
  * also depends on whether the sidebar is open.
  */
-export const CasePage = ({ study, children }: CasePageProps) => (
-  <ContentCard isFullBleed>
-    <article data-case={study.slug}>
+export const CasePage = ({
+  study,
+  children,
+  isDark = false,
+  className,
+}: CasePageProps) => (
+  <ContentCard isFullBleed isDark={isDark}>
+    <article data-case={study.slug} className={className}>
       <CaseHeader
         project={getProject(study.slug)}
         category={study.category}
@@ -28,7 +36,11 @@ export const CasePage = ({ study, children }: CasePageProps) => (
         nav={study.nav}
       />
       <CaseHero {...study.hero} />
-      <div className={classNames(SIDE_PADDING, "pt-10 sm:pt-16")}>
+      {/* The header stays light: it is glass over the page. */}
+      <div
+        data-scheme={isDark ? "dark" : undefined}
+        className={classNames(SIDE_PADDING, "pt-10 sm:pt-16")}
+      >
         <div className="@container flex flex-col gap-18 lg:gap-26">
           {children}
         </div>

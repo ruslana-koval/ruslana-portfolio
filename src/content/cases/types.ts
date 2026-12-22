@@ -14,7 +14,12 @@ export type CaseImage = {
 /** Picture that can move. The parent sets the size and the crop. */
 export type CaseMedia = CaseImage & { video?: LoopVideoSource };
 
-export type CaseSectionId = "overview" | "research" | "testing" | "solution";
+export type CaseSectionId =
+  | "overview"
+  | "research"
+  | "testing"
+  | "solution"
+  | "results";
 
 export type SectionIntro = {
   tag: string;
@@ -27,6 +32,11 @@ export type CaptionedImage = {
   image: CaseMedia;
   tag: string;
 };
+
+/** Piece of a sentence. A picture sits in the line like a word. */
+export type RichTextPart =
+  | { text: string; tone?: "accent" | "faded" }
+  | { image: CaseImage };
 
 export type OverviewContent = {
   tag: string;
@@ -202,11 +212,13 @@ export type InterfaceContent = {
   screens: Array<CaptionedImage & { title: string; text: string }>;
 };
 
-/** One large picture with a glass caption. */
+/** One large picture, with a glass caption if there is something to add. */
 export type FigureContent = {
   image: CaseMedia;
-  caption: string;
+  caption?: string;
 };
+
+export type CaptionedFigureContent = FigureContent & { caption: string };
 
 export type CharacterState = {
   id: string;
@@ -248,16 +260,21 @@ export type DesignSystemContent = {
     specimen: string;
   };
   swatches: Array<{ name: string; value: string; isDark: boolean }>;
-  library: FigureContent & { tag: string; title: string; text: string };
+  library: CaptionedFigureContent & {
+    tag: string;
+    title: string;
+    text: string;
+  };
 };
 
-export type MobileContent = {
-  intro: SectionIntro;
-  /** Tall picture, wide picture, then two small ones. */
-  tall: CaseImage;
+/** Tall picture, wide picture, then two small ones. */
+export type MosaicContent = {
+  tall: CaseMedia;
   wide: CaseMedia;
-  small: CaptionedImage[];
+  small: Array<{ image: CaseMedia; tag?: string }>;
 };
+
+export type MobileContent = MosaicContent & { intro: SectionIntro };
 
 export type ToolsContent = {
   tag: string;
@@ -272,13 +289,26 @@ export type OtherProjectsContent = {
   slugs: ProjectSlug[];
 };
 
+/** Text and a device drawn over the hero picture. */
+export type HeroPosterContent = {
+  wordmark: string;
+  device: CaseImage;
+  title: string;
+  meta: string;
+};
+
+/** What the case template needs. Every case adds its own sections. */
 export type CaseStudy = {
   slug: ProjectSlug;
   /** Short category shown next to the name in the sticky header. */
   category: string;
-  logo: CaseImage;
+  logo?: CaseImage;
   nav: Array<{ id: CaseSectionId; label: string }>;
-  hero: { image: CaseMedia; caption: string };
+  hero: { image: CaseMedia; caption: string; poster?: HeroPosterContent };
+};
+
+export type LunaFlowStudy = CaseStudy & {
+  logo: CaseImage;
   overview: OverviewContent;
   summary: SummaryContent;
   research: ResearchContent;
@@ -293,5 +323,89 @@ export type CaseStudy = {
   designSystem: DesignSystemContent;
   mobile: MobileContent;
   tools: ToolsContent;
+  otherProjects: OtherProjectsContent;
+};
+
+/** Two-tone heading: the second line takes the accent colour. */
+export type PosterIntro = {
+  tag: string;
+  title: string;
+  titleAccent: string;
+  paragraphs: string[];
+};
+
+export type StatementContent = {
+  background: CaseImage;
+  logo: CaseImage;
+  parts: RichTextPart[];
+};
+
+export type StoryContent = {
+  tag: string;
+  text: string;
+  /** One string per line. */
+  title: string[];
+  image: CaseImage;
+};
+
+export type NumberedCard = { title: string; text: string };
+
+export type ChatAuditContent = {
+  tag: string;
+  /** One list of parts per line. */
+  quote: RichTextPart[][];
+  chats: { images: CaseImage[]; source: string; date: string };
+  method: { tag: string; text: string };
+  stages: { label: string; items: NumberedCard[] };
+  stats: Array<{ value: string; caption: string }>;
+  market: PosterIntro;
+};
+
+export type SolutionTableContent = {
+  caption: string;
+  columns: { problem: string; solution: string; screen: string };
+  rows: Array<{ problem: string; solution: string; screen: string }>;
+};
+
+export type NumberedCardsContent = { intro: PosterIntro; cards: NumberedCard[] };
+
+export type PhoneShot = { image: CaseImage; label?: string; caption: string };
+
+export type KeyDecisionContent = {
+  intro: PosterIntro;
+  phones: PhoneShot[];
+  takeaway: { tag: string; text: string };
+};
+
+export type FlowStep = {
+  title: string;
+  text: string;
+  image: CaseImage;
+  /** Decorative line to the next step. */
+  arrow?: CaseImage;
+};
+
+export type BookingFlowContent = {
+  intro: PosterIntro;
+  steps: FlowStep[];
+  payment: { image: CaseImage; tag: string; paragraphs: string[] };
+};
+
+export type CourtSpaceStudy = CaseStudy & {
+  overview: OverviewContent & { wordmark: CaseImage };
+  statement: StatementContent;
+  story: StoryContent;
+  research: ChatAuditContent;
+  mosaic: MosaicContent & { title: string[] };
+  showcase: FigureContent;
+  solution: { intro: PosterIntro; table: SolutionTableContent };
+  club: NumberedCardsContent;
+  priorities: NumberedCardsContent;
+  keyDecision: KeyDecisionContent;
+  flow: BookingFlowContent;
+  iteration: { intro: PosterIntro; figure: FigureContent };
+  systemStates: { intro: PosterIntro; phones: PhoneShot[] };
+  library: { intro: PosterIntro; figure: FigureContent };
+  results: NumberedCardsContent;
   otherProjects: OtherProjectsContent;
 };

@@ -27,6 +27,11 @@
   --color-case-accent-line: var(--case-accent-line);
   --color-case-accent-surface: var(--case-accent-surface);
   --color-case-accent-ring: var(--case-accent-ring);
+  --background-image-case-ember: linear-gradient(
+    var(--case-ember-from),
+    var(--case-ember-via) 45%,
+    var(--case-ember-to)
+  );
   --shadow-case-accent: 0 8px 18px -6px var(--case-accent-shadow);
   --shadow-case-tile: 0 14px 30px -12px var(--case-tile-shadow);
   --shadow-case-glow: 0 30px 60px -30px var(--case-glow);
@@ -51,7 +56,10 @@
   --color-surface-subtle: #f5f5f7;
   --color-surface-muted: #e4e4e7;
   --color-surface-placeholder: #dcdce0;
+  --color-surface-night: #0d0d0d; /* page of a dark case */
   --color-line: #e5e5ea; /* border/default */
+  --color-line-night: #2c2c2c;
+  --color-line-faint: rgb(255 255 255 / 0.12);
 
   /* Text */
   --color-ink: #1d1d1f; /* text/primary */
@@ -60,6 +68,7 @@
   --color-ink-secondary: #6e6e73;
   --color-ink-tertiary: #a1a1a6; /* 2.6:1 on white: decorative text only */
   --color-ink-inverse: #ffffff;
+  --color-ink-faded: #6e6e6e; /* large text on dark pages only */
 
   /* Primary button states */
   --color-ink-hover: #2c2c2e; /* brand/ink-hover */
@@ -187,6 +196,13 @@
     }
   }
 
+  /* Darkens pictures under text */
+  --color-scrim: rgb(0 0 0 / 0.68);
+  --background-image-scrim-bottom: linear-gradient(
+    rgb(12 12 12 / 0),
+    rgb(12 12 12 / 0.6)
+  );
+
   /* Gradients. Sheens sit on top of a fill; the rim is a 1px border. */
   --background-image-backdrop: linear-gradient(
     rgb(171 194 218),
@@ -220,6 +236,28 @@
   );
 
   /* Type scale: each text-* utility sets size, line height, tracking, weight */
+  --text-impact-lg: 5.375rem; /* Poster headings, set in Oswald */
+  --text-impact-lg--line-height: 1.1;
+  --text-impact-lg--font-weight: 700;
+
+  --text-impact: 4rem;
+  --text-impact--line-height: 1.1;
+  --text-impact--font-weight: 700;
+
+  --text-impact-sm: 2.5rem;
+  --text-impact-sm--line-height: 1.1;
+  --text-impact-sm--font-weight: 700;
+
+  --text-pull-quote: 4rem;
+  --text-pull-quote--line-height: 1.18;
+  --text-pull-quote--letter-spacing: -0.035em;
+  --text-pull-quote--font-weight: 500;
+
+  --text-headline: 3.25rem;
+  --text-headline--line-height: 1.18;
+  --text-headline--letter-spacing: -0.02em;
+  --text-headline--font-weight: 600;
+
   --text-display-2xl: 4rem;
   --text-display-2xl--line-height: 1.05;
   --text-display-2xl--letter-spacing: -0.025em;
@@ -435,6 +473,28 @@
     --tone-spark: #e0a800;
     --tone-horizon: #ffe58a;
   }
+}
+
+[data-case="courtspace"] {
+  --case-accent: #ff7400;
+  --case-ember-from: #1f1f1f;
+  --case-ember-via: #8c400d;
+  --case-ember-to: #ff7300;
+}
+
+/*
+ * Dark part of a page. The same utilities give light text on dark surfaces, so
+ * components do not need dark variants.
+ */
+[data-scheme="dark"] {
+  --color-surface: var(--color-surface-night);
+  --color-surface-subtle: #161616;
+  --color-ink: #ffffff;
+  --color-ink-body: #a1a1a1;
+  --color-ink-muted: #9a9a9a;
+  --color-ink-secondary: #a1a1a6;
+
+  color: var(--color-ink);
 }
 
 /*

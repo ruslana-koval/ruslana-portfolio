@@ -1,9 +1,9 @@
-import type { CaseStudy } from "@/content/cases/types";
+import type { LunaFlowStudy } from "@/content/cases/types";
 
 const IMAGES = "/images/lunaflow";
 const VIDEOS = "/videos/lunaflow";
 
-export const LUNAFLOW: CaseStudy = {
+export const LUNAFLOW: LunaFlowStudy = {
   slug: "lunaflow",
   category: "Ed Platform",
   logo: { src: `${IMAGES}/logo.svg`, alt: "", width: 56, height: 56 },

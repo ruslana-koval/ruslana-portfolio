@@ -1,11 +1,17 @@
 import Image from "next/image";
 import { CaseSection } from "@/components/case/CaseSection";
-import { CaseTag } from "@/components/case/CaseTag";
+import { CaseTag, type CaseTagVariant } from "@/components/case/CaseTag";
 import { Reveal } from "@/components/ui/Reveal";
 import type { CaseImage, OverviewContent } from "@/content/cases/types";
+import { classNames } from "@/lib/class-names";
 
 type OverviewSectionProps = OverviewContent & {
-  logo: CaseImage;
+  logo?: CaseImage;
+  /** Name of the product as a picture. Replaces the logo and the title. */
+  wordmark?: CaseImage;
+  tagVariant?: CaseTagVariant;
+  /** Font of the text, when it differs from the rest of the site. */
+  textClassName?: string;
 };
 
 export const OverviewSection = ({
@@ -14,20 +20,36 @@ export const OverviewSection = ({
   paragraphs,
   facts,
   logo,
+  wordmark,
+  tagVariant,
+  textClassName,
 }: OverviewSectionProps) => (
   <CaseSection id="overview">
     <div className="grid gap-10 @3xl:grid-cols-2 @3xl:gap-12">
       <Reveal className="flex flex-col items-start gap-3">
-        <CaseTag>{tag}</CaseTag>
-        <div className="flex items-center gap-4">
-          <Image
-            {...logo}
-            alt={logo.alt}
-            className="size-11 sm:size-14"
-          />
-          <h1 className="text-display sm:text-display-xl">{title}</h1>
-        </div>
-        <div className="flex flex-col gap-4 text-article">
+        <CaseTag variant={tagVariant}>{tag}</CaseTag>
+        {wordmark ? (
+          <h1>
+            <Image {...wordmark} alt={title} />
+          </h1>
+        ) : (
+          <div className="flex items-center gap-4">
+            {logo && (
+              <Image
+                {...logo}
+                alt={logo.alt}
+                className="size-11 sm:size-14"
+              />
+            )}
+            <h1 className="text-display sm:text-display-xl">{title}</h1>
+          </div>
+        )}
+        <div
+          className={classNames(
+            "flex flex-col gap-4 text-article",
+            textClassName,
+          )}
+        >
           {paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
@@ -42,7 +64,7 @@ export const OverviewSection = ({
               className="flex flex-col gap-1.5 py-3 first:pt-0 last:pb-0"
             >
               <dt className="text-body-sm text-ink-muted">{label}</dt>
-              <dd className="text-list">{value}</dd>
+              <dd className={classNames("text-list", textClassName)}>{value}</dd>
             </div>
           ))}
         </dl>

@@ -7,7 +7,7 @@ import { getProjectHref, PROJECTS, type Project } from "@/content/projects";
 type CaseHeaderProps = {
   project: Project;
   category: string;
-  logo: CaseImage;
+  logo?: CaseImage;
   nav: CaseStudy["nav"];
 };
 
@@ -38,7 +38,9 @@ export const CaseHeader = ({
         <div className="glass-rim rounded-pill bg-glass bg-sheen shadow-glass-panel backdrop-blur-glass not-supports-backdrop-filter:bg-surface">
           <div className="grid items-center gap-3 p-1.5 md:grid-cols-[1fr_auto_1fr] md:pr-3 md:pl-5">
             <p className="hidden items-center gap-1.5 text-body md:flex">
-              <Image {...logo} alt={logo.alt} className="size-6.25" />
+              {logo && (
+                <Image {...logo} alt={logo.alt} className="size-6.25" />
+              )}
               <span className="font-semibold">{project.title}</span>
               <span className="font-medium max-xl:hidden">{category}</span>
             </p>
