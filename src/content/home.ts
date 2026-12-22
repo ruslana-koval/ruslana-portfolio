@@ -78,11 +78,15 @@ export const RECOMMENDATIONS: {
   title: string;
   seeAllLabel: string;
   readFullLabel: string;
+  previousLabel: string;
+  nextLabel: string;
   items: Recommendation[];
 } = {
   title: "Recommendations",
   seeAllLabel: "See all recommendations on LinkedIn",
   readFullLabel: "Read full version on LinkedIn",
+  previousLabel: "Previous recommendation",
+  nextLabel: "Next recommendation",
   items: [
     {
       name: "Alesia Boiko",

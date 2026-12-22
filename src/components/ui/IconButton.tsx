@@ -16,10 +16,10 @@ type IconButtonProps = Omit<
 
 const VARIANTS: Record<IconButtonVariant, string> = {
   glass:
-    "glass-rim bg-glass bg-sheen text-ink shadow-glass-control backdrop-blur-control hover:bg-glass-thick hover:bg-sheen-thick hover:shadow-hover active:bg-state-pressed active:bg-none active:shadow-glass-track disabled:bg-glass-track disabled:before:hidden",
+    "glass-rim bg-glass bg-sheen text-ink shadow-glass-control backdrop-blur-control hover:bg-glass-thick hover:bg-sheen-thick hover:shadow-hover active:bg-state-pressed active:bg-none active:shadow-glass-track inactive:bg-glass-track inactive:before:hidden",
   plain: "text-ink hover:bg-state-hover active:bg-state-pressed",
   primary:
-    "bg-ink bg-sheen-ink text-ink-inverse shadow-button hover:bg-ink-hover hover:bg-sheen-ink-hover hover:shadow-button-hover active:bg-ink-pressed active:bg-none active:shadow-button-pressed disabled:bg-state-disabled",
+    "bg-ink bg-sheen-ink text-ink-inverse shadow-button hover:bg-ink-hover hover:bg-sheen-ink-hover hover:shadow-button-hover active:bg-ink-pressed active:bg-none active:shadow-button-pressed inactive:bg-state-disabled",
 };
 
 export const IconButton = ({
@@ -35,7 +35,7 @@ export const IconButton = ({
     type={type}
     aria-label={label}
     className={classNames(
-      "flex size-11 shrink-0 items-center justify-center rounded-pill transition duration-hover ease-out active:duration-press disabled:pointer-events-none disabled:bg-none disabled:text-ink-tertiary disabled:shadow-none lg:size-8",
+      "flex size-11 shrink-0 items-center justify-center rounded-pill transition duration-hover ease-out active:duration-press inactive:pointer-events-none inactive:bg-none inactive:text-ink-tertiary inactive:shadow-none lg:size-8",
       VARIANTS[variant],
       className,
     )}
