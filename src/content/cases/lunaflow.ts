@@ -444,10 +444,10 @@ export const LUNAFLOW: CaseStudy = {
         source: "Survey + interviews",
       },
       {
-        value: "54%",
-        lead: "Keep tasks in their heads.",
+        value: "46%",
+        lead: "Plan their study time in their heads.",
         text: "The problem isn't the content, it's the scattering.",
-        source: "Survey · 34 of 63",
+        source: "Survey · planning question",
       },
       {
         value: "4",
@@ -469,7 +469,7 @@ export const LUNAFLOW: CaseStudy = {
           icon: "list",
           label: "Decision 01",
           title: "One daily plan instead of five apps",
-          text: "Answers the 54% and the 4 places.",
+          text: "Answers the 46% and the 4 places.",
         },
         {
           icon: "calendar-check",
