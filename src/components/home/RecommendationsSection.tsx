@@ -21,11 +21,11 @@ export const RecommendationsSection = () => (
       </a>
     </div>
     {/* `relative` keeps the cards' sr-only text inside the scrolling row. */}
-    <ul className="scrollbar-hidden relative flex snap-x gap-4 overflow-x-auto xl:grid xl:grid-cols-3">
+    <ul className="scrollbar-hidden relative flex snap-x gap-4 overflow-x-auto xl:grid xl:grid-cols-2">
       {RECOMMENDATIONS.items.map((recommendation) => (
         <li
           key={recommendation.name}
-          className="w-[85%] max-w-91 shrink-0 snap-start xl:w-auto"
+          className="w-[85%] max-w-91 shrink-0 snap-start xl:w-auto xl:max-w-none"
         >
           <RecommendationCard recommendation={recommendation} />
         </li>

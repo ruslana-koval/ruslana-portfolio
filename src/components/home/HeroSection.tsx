@@ -19,7 +19,7 @@ export const HeroSection = () => (
         <p className="text-body-sm text-ink-secondary">{PROFILE.role}</p>
       </div>
     </div>
-    <h1 className="max-w-160 text-display max-sm:text-pretty">{HERO.title}</h1>
+    <h1 className="max-w-160 text-display-sm text-pretty md:text-display">{HERO.title}</h1>
     <div className="flex flex-wrap gap-2.5">
       <Button href={`mailto:${PROFILE.email}`}>{HERO.contactLabel}</Button>
       <DownloadCvButton />

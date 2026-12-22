@@ -177,6 +177,11 @@
   --text-display--letter-spacing: -0.03em;
   --text-display--font-weight: 600;
 
+  --text-display-sm: 2.125rem; /* Display below 768px; not in Figma */
+  --text-display-sm--line-height: 1.12;
+  --text-display-sm--letter-spacing: -0.03em;
+  --text-display-sm--font-weight: 600;
+
   --text-h2: 1.75rem;
   --text-h2--line-height: 1.2;
   --text-h2--letter-spacing: -0.025em;

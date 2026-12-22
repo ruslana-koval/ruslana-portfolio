@@ -111,5 +111,17 @@ Ruslana was not only a skilled designer but also an excellent team player. She a
 
 I have no hesitation in recommending Ruslana as a UI/UX designer. Her dedication, expertise, and collaborative approach make her a valuable asset to any project. I look forward to the opportunity to work with her again in the future.`,
     },
+    {
+      name: "Alina Ponurenko",
+      role: "Product Designer",
+      avatar: "/images/home/alina-ponurenko.jpg",
+      text: `I supported Ruslana throughout the 1st step program as a course curator, and honestly, reviewing her work was always a pleasure.
+
+She has a great eye for visual design, brings creativity to every task, and always goes a little beyond what’s expected of her. What I really appreciate about Ruslana is that she thinks through her design decisions, is open to feedback, and isn’t afraid to experiment and explore new ideas, even beyond the scope of the assignment.
+
+She’s responsible, reliable, respects deadlines, and genuinely cares about the quality of her work. I really enjoyed watching her grow as a designer.
+
+I genuinely think any team that hires Ruslana as a UX/UI Designer is hitting the jackpot!`,
+    },
   ],
 };

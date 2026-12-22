@@ -38,6 +38,7 @@ const SHADOWS = [
 
 const TYPE_STYLES = [
   { name: "display", className: "text-display" },
+  { name: "display-sm", className: "text-display-sm" },
   { name: "h2", className: "text-h2" },
   { name: "h3", className: "text-h3" },
   { name: "lead", className: "text-lead" },
