@@ -138,6 +138,7 @@
   --radius-glyph: 0.375rem;
   --radius-thumbnail: 0.4375rem;
   --radius-avatar: 0.5rem;
+  --radius-photo: 0.875rem;
   --radius-content: 1.75rem; /* one radius for all pages; Figma mixes 16px and 28px */
   --radius-shell: 1.5rem;
   --radius-cover-panel: 1.75rem;
@@ -169,6 +170,7 @@
   --shadow-arrow: 0 4px 12px rgb(0 0 0 / 0.25);
   --shadow-step: 0 8px 20px -12px rgb(0 0 0 / 0.12);
   --shadow-snippet: 0 8px 24px rgb(26 26 51 / 0.08);
+  --shadow-photo: 0 10px 24px rgb(0 0 0 / 0.14);
   --shadow-overlay: -1px 2px 11.4px rgb(0 0 0 / 0.25);
   --shadow-swatch: -6px 0 18px rgb(0 0 0 / 0.16);
   --shadow-window: 0 24px 60px rgb(0 0 0 / 0.35);
@@ -178,6 +180,11 @@
   --blur-control: 4px;
   --blur-caption: 10px;
   --blur-cover: 12px;
+
+  /* Photos that sit further back in the About cloud */
+  --blur-depth-near: 0.75px;
+  --blur-depth-middle: 1.5px;
+  --blur-depth-far: 2px;
 
   /* Motion, from the Figma guidelines frame */
   --transition-duration-press: 120ms;
@@ -238,6 +245,7 @@
   --blur-glow-lg: 100px;
 
   --tracking-caps: 0.08em;
+  --leading-row: 1.45; /* About: list rows and the text in the cloud */
 
   /* Type scale: each text-* utility sets size, line height, tracking, weight */
   --text-impact-lg: 5.375rem; /* Poster headings, set in Oswald */
@@ -276,6 +284,11 @@
   --text-note--line-height: 1.45;
   --text-note--letter-spacing: -0.005em;
   --text-note--font-weight: 500;
+
+  --text-cloud: 5.5rem;
+  --text-cloud--line-height: 0.92;
+  --text-cloud--letter-spacing: -0.04em;
+  --text-cloud--font-weight: 600;
 
   --text-pull-quote: 4rem;
   --text-pull-quote--line-height: 1.18;

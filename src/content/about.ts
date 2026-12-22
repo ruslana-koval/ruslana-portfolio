@@ -1,0 +1,160 @@
+import { PROFILE } from "@/content/site";
+
+export const ABOUT_INTRO = {
+  eyebrow: "About",
+  name: PROFILE.fullName,
+  bio: "I’m a product designer with a background in graphic design. I work on SaaS, web and mobile products: research, user flows, UI and design systems, with AI-assisted workflows in Figma.",
+  // Figma also has "See my history". The History page is hidden for v1.
+  contactLabel: "Get in touch",
+  portrait: "/images/about/portrait.jpg",
+  portraitAlt:
+    "Ruslana in glasses and a striped T-shirt, sitting in a green armchair in front of bookshelves",
+};
+
+export const SERVICES = {
+  title: "What I do",
+  /** Read down the first column, then down the second. */
+  columns: [
+    ["Product design", "UX research", "User flows & prototyping"],
+    ["UI design", "Design systems & tokens", "Accessibility (WCAG)"],
+  ],
+};
+
+export const SKILLS = {
+  title: "Skills",
+  items: [
+    "Design systems",
+    "Design tokens",
+    "Components",
+    "Auto layout",
+    "Responsive UI",
+    "Typography",
+    "Accessibility",
+    "User flows",
+    "Prototyping",
+    "Vector illustration",
+  ],
+};
+
+export const TOOLS = {
+  title: "Tools",
+  items: [
+    "Figma",
+    "FigJam",
+    "Figma Make",
+    "Figma Sites",
+    "Maze",
+    "Notion",
+    "ChatGPT",
+    "Claude",
+    "Adobe Firefly",
+    "Photoshop",
+    "Illustrator",
+  ],
+};
+
+export const EDUCATION = {
+  title: "Education",
+  items: [
+    {
+      year: "2025",
+      name: "UI/UX Design po-lyudsky",
+      description:
+        "Design systems, tokens, responsive UI and accessibility. UI for mobile apps, responsive websites, a VR interface and SaaS platforms.",
+    },
+    {
+      year: "2024",
+      name: "UI/UX Design Practicum, Andrew Mamontov",
+      description:
+        "Components, variables and prototyping. UI for a landing page, a dashboard and a mobile app, and moving a site to Framer.",
+    },
+    {
+      year: "2023",
+      name: "UI/UX, GoIT IT School",
+      description:
+        "UX research, wireframing, user flows and adaptive design. Course projects: a café website redesign, a lost-pet finder web service (team project) and a landing page.",
+    },
+    {
+      year: "2019",
+      name: "Lviv National Academy of Arts",
+      description: "Fashion design",
+    },
+    {
+      year: "2017",
+      name: "Cherkasy State Business College",
+      description: "Graphic design",
+    },
+  ],
+};
+
+export const LANGUAGES = {
+  title: "Languages",
+  items: [
+    { name: "Ukrainian", level: "Native" },
+    {
+      name: "English",
+      level: "Pre-intermediate speaking, intermediate reading and writing",
+    },
+  ],
+};
+
+/** How far back a tile is: further tiles are more faded and blurred. */
+export type PhotoDepth = "front" | "near" | "middle" | "far";
+
+export type CloudPhoto = {
+  /** File in /public/images/about/. `null` hides the tile. */
+  file: string | null;
+  /** What the photo shows. Fill it in together with `file`. */
+  alt: string;
+  /** Place and size in the Figma cloud, in pixels. */
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  depth: PhotoDepth;
+  /** Tilt in degrees. Hover straightens it. */
+  rotation: number;
+};
+
+export const BEYOND_WORK = {
+  title: "Beyond work",
+  text: "I’ll always pick an hour’s walk over a taxi and the mountains over the sea. I recharge with travel, live concerts and tennis, keep a gym routine three times a week, and come home to a collection of cute mugs, a fluffy cat and a growing pile of books for my future library.",
+  chips: ["Mountains > sea", "Tennis", "Concerts", "Cat & books"],
+};
+
+/*
+ * TODO: photos 04–15. Drop a file into /public/images/about/, then set `file`
+ * (for example "photo-04.jpg") and `alt` here. The tile appears by itself.
+ */
+export const CLOUD_PHOTOS: CloudPhoto[] = [
+  // 01
+  { file: "photo-01.jpg", alt: "Home desk under wall shelves full of books", x: 96, y: 40, width: 120, height: 150, depth: "front", rotation: -3 },
+  // 02
+  { file: "photo-02.jpg", alt: "Tennis racket and balls on a bench by the net", x: 250, y: 10, width: 110, height: 80, depth: "near", rotation: 2 },
+  // 03
+  { file: "photo-03.jpg", alt: "Ruslana in a red checked shirt in front of a concert stage", x: 420, y: 0, width: 96, height: 124, depth: "middle", rotation: -2 },
+  // 04
+  { file: null, alt: "", x: 560, y: 30, width: 140, height: 96, depth: "front", rotation: 2 },
+  // 05
+  { file: null, alt: "", x: 740, y: 60, width: 110, height: 140, depth: "near", rotation: 3 },
+  // 06
+  { file: null, alt: "", x: 860, y: 200, width: 90, height: 70, depth: "middle", rotation: -2 },
+  // 07
+  { file: null, alt: "", x: 34, y: 220, width: 96, height: 80, depth: "near", rotation: 2 },
+  // 08
+  { file: null, alt: "", x: 150, y: 300, width: 130, height: 170, depth: "far", rotation: -2 },
+  // 09
+  { file: null, alt: "", x: 330, y: 420, width: 110, height: 80, depth: "far", rotation: 2 },
+  // 10
+  { file: null, alt: "", x: 600, y: 440, width: 100, height: 130, depth: "far", rotation: -3 },
+  // 11
+  { file: null, alt: "", x: 760, y: 330, width: 150, height: 104, depth: "front", rotation: 3 },
+  // 12
+  { file: null, alt: "", x: 480, y: 540, width: 120, height: 90, depth: "front", rotation: -2 },
+  // 13
+  { file: null, alt: "", x: 260, y: 560, width: 90, height: 110, depth: "near", rotation: 3 },
+  // 14
+  { file: null, alt: "", x: 700, y: 560, width: 96, height: 72, depth: "middle", rotation: 2 },
+  // 15
+  { file: null, alt: "", x: 20, y: 470, width: 84, height: 110, depth: "middle", rotation: -3 },
+];

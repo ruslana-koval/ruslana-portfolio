@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { classNames } from "@/lib/class-names";
 
-type ChipSize = "sm" | "md";
+type ChipSize = "sm" | "compact" | "md";
 
 type ChipProps = {
   children: ReactNode;
@@ -15,6 +15,7 @@ const BASE =
 
 const SIZES: Record<ChipSize, string> = {
   sm: "bg-surface px-3 py-1.5 text-body-sm font-semibold", // Project Chip
+  compact: "bg-surface px-3.5 py-1.5 text-body", // About photo cloud
   md: "px-3.5 py-2 text-body-lg", // Client Chip
 };
 
