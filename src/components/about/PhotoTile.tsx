@@ -19,7 +19,7 @@ const DEPTHS: Record<PhotoDepth, string> = {
 
 /** Lifts and straightens on hover. The parent is the `group` and stays put. */
 export const PhotoTile = ({ photo }: PhotoTileProps) => {
-  const { file, alt, width, height, depth, rotation } = photo;
+  const { file, alt, width, height, depth, rotation, focusY = 50 } = photo;
 
   return (
     <div
@@ -40,6 +40,7 @@ export const PhotoTile = ({ photo }: PhotoTileProps) => {
         fill
         sizes="(min-width: 1280px) 160px, 33vw"
         className="object-cover"
+        style={{ objectPosition: `50% ${focusY}%` }}
       />
     </div>
   );

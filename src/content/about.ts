@@ -114,6 +114,8 @@ export type CloudPhoto = {
   depth: PhotoDepth;
   /** Tilt in degrees. Hover straightens it. */
   rotation: number;
+  /** Visible part of a cropped photo: 0 is the top, 100 the bottom. */
+  focusY?: number;
 };
 
 export const BEYOND_WORK = {
@@ -123,8 +125,8 @@ export const BEYOND_WORK = {
 };
 
 /*
- * TODO: photos 04–15. Drop a file into /public/images/about/, then set `file`
- * (for example "photo-04.jpg") and `alt` here. The tile appears by itself.
+ * TODO: photo 09. Drop a file into /public/images/about/, then set `file`
+ * (for example "photo-09.jpg") and `alt` here. The tile appears by itself.
  */
 export const CLOUD_PHOTOS: CloudPhoto[] = [
   // 01
@@ -134,27 +136,27 @@ export const CLOUD_PHOTOS: CloudPhoto[] = [
   // 03
   { file: "photo-03.jpg", alt: "Ruslana in a red checked shirt in front of a concert stage", x: 420, y: 0, width: 96, height: 124, depth: "middle", rotation: -2 },
   // 04
-  { file: null, alt: "", x: 560, y: 30, width: 140, height: 96, depth: "front", rotation: 2 },
+  { file: "photo-04.jpg", alt: "Pink yoga mat with weights, a cushion and a water bottle", x: 560, y: 30, width: 140, height: 96, depth: "front", rotation: 2, focusY: 75 },
   // 05
-  { file: null, alt: "", x: 740, y: 60, width: 110, height: 140, depth: "near", rotation: 3 },
+  { file: "photo-05.jpg", alt: "Grey cat lying on a bed next to a bookshelf", x: 740, y: 60, width: 110, height: 140, depth: "near", rotation: 3 },
   // 06
-  { file: null, alt: "", x: 860, y: 200, width: 90, height: 70, depth: "middle", rotation: -2 },
+  { file: "photo-06.jpg", alt: "Gondolas on a canal in Venice", x: 860, y: 200, width: 90, height: 70, depth: "middle", rotation: -2 },
   // 07
-  { file: null, alt: "", x: 34, y: 220, width: 96, height: 80, depth: "near", rotation: 2 },
+  { file: "photo-07.jpg", alt: "Garden with cacti and a sun umbrella below a rocky mountain", x: 34, y: 220, width: 96, height: 80, depth: "near", rotation: 2 },
   // 08
-  { file: null, alt: "", x: 150, y: 300, width: 130, height: 170, depth: "far", rotation: -2 },
+  { file: "photo-08.jpg", alt: "Ruslana in front of the Fountain of Neptune in Florence", x: 150, y: 300, width: 130, height: 170, depth: "far", rotation: -2 },
   // 09
   { file: null, alt: "", x: 330, y: 420, width: 110, height: 80, depth: "far", rotation: 2 },
   // 10
-  { file: null, alt: "", x: 600, y: 440, width: 100, height: 130, depth: "far", rotation: -3 },
+  { file: "photo-10.jpg", alt: "Grey cat in a hoodie by a Christmas tree", x: 600, y: 440, width: 100, height: 130, depth: "far", rotation: -3 },
   // 11
-  { file: null, alt: "", x: 760, y: 330, width: 150, height: 104, depth: "front", rotation: 3 },
+  { file: "photo-11.jpg", alt: "Seafood pasta and a glass of beer on a restaurant table", x: 760, y: 330, width: 150, height: 104, depth: "front", rotation: 3, focusY: 100 },
   // 12
-  { file: null, alt: "", x: 480, y: 540, width: 120, height: 90, depth: "front", rotation: -2 },
+  { file: "photo-12.jpg", alt: "Ruslana under the lights of a big Christmas tree at night", x: 480, y: 540, width: 120, height: 90, depth: "front", rotation: -2 },
   // 13
-  { file: null, alt: "", x: 260, y: 560, width: 90, height: 110, depth: "near", rotation: 3 },
+  { file: "photo-13.jpg", alt: "Ruslana posing with the Leaning Tower of Pisa", x: 260, y: 560, width: 90, height: 110, depth: "near", rotation: 3 },
   // 14
-  { file: null, alt: "", x: 700, y: 560, width: 96, height: 72, depth: "middle", rotation: 2 },
+  { file: "photo-14.jpg", alt: "Handmade mugs with painted faces", x: 700, y: 560, width: 96, height: 72, depth: "middle", rotation: 2, focusY: 87 },
   // 15
-  { file: null, alt: "", x: 20, y: 470, width: 84, height: 110, depth: "middle", rotation: -3 },
+  { file: "photo-15.jpg", alt: "Clouds over forested mountains", x: 20, y: 470, width: 84, height: 110, depth: "middle", rotation: -3 },
 ];
