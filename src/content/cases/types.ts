@@ -1,3 +1,4 @@
+import type { CarouselLabels } from "@/components/ui/Carousel";
 import type { IconName } from "@/components/ui/Icon";
 import type { ProjectSlug } from "@/content/projects";
 
@@ -48,7 +49,9 @@ export type ChartColor =
 export type SurveyChartContent = {
   question: string;
   note?: string;
-  answers: Array<{ label: string; count: number; color: ChartColor }>;
+  /** Shown after every value. Without it the values are numbers of people. */
+  unit?: "%";
+  answers: Array<{ label: string; value: number; color: ChartColor }>;
 };
 
 export type PersonaListTone = "pain" | "goal" | "neutral" | "accent";
@@ -85,6 +88,7 @@ export type ResearchContent = {
     value: string;
     unit: string;
     text: string;
+    carousel: CarouselLabels;
     charts: SurveyChartContent[];
   };
   personas: PersonasContent;

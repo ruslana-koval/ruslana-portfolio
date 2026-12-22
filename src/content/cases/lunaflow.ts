@@ -106,6 +106,11 @@ export const LUNAFLOW: CaseStudy = {
       value: "63",
       unit: "respondents",
       text: "The survey checked the interview findings on a larger sample: when people study, how they track tasks and how many courses they take at once. These answers set the MVP priorities.",
+      carousel: {
+        label: "Survey results",
+        previousLabel: "Previous chart",
+        nextLabel: "Next chart",
+      },
       charts: [
         {
           question: "When do you study?",
@@ -113,17 +118,17 @@ export const LUNAFLOW: CaseStudy = {
           answers: [
             {
               label: "Evenings after work or classes",
-              count: 42,
+              value: 42,
               color: "coral",
             },
-            { label: "Weekends", count: 38, color: "purple" },
-            { label: "During the day", count: 29, color: "light" },
+            { label: "Weekends", value: 38, color: "purple" },
+            { label: "During the day", value: 29, color: "light" },
             {
               label: "Mornings before work or classes",
-              count: 18,
+              value: 18,
               color: "orange",
             },
-            { label: "No answer", count: 2, color: "muted" },
+            { label: "No answer", value: 2, color: "muted" },
           ],
         },
         {
@@ -131,16 +136,16 @@ export const LUNAFLOW: CaseStudy = {
           answers: [
             {
               label: "Flexible: I plan my own time",
-              count: 26,
+              value: 26,
               color: "light",
             },
             {
               label: "Constant chaos: circumstances decide",
-              count: 19,
+              value: 19,
               color: "coral",
             },
-            { label: "Fixed: work or classes", count: 16, color: "yellow" },
-            { label: "No answer", count: 2, color: "muted" },
+            { label: "Fixed: work or classes", value: 16, color: "yellow" },
+            { label: "No answer", value: 2, color: "muted" },
           ],
         },
         {
@@ -148,24 +153,35 @@ export const LUNAFLOW: CaseStudy = {
           answers: [
             {
               label: "I plan ahead and know when I’ll sit down",
-              count: 34,
+              value: 34,
               color: "purple",
             },
             {
               label: "Spontaneously, when I get time",
-              count: 27,
+              value: 27,
               color: "light",
             },
-            { label: "No answer", count: 2, color: "muted" },
+            { label: "No answer", value: 2, color: "muted" },
           ],
         },
         {
           question: "How many courses at once?",
           answers: [
-            { label: "One at a time", count: 34, color: "blue" },
-            { label: "Two", count: 22, color: "yellow" },
-            { label: "Three or more", count: 5, color: "coral" },
-            { label: "No answer", count: 2, color: "muted" },
+            { label: "One at a time", value: 34, color: "blue" },
+            { label: "Two", value: 22, color: "yellow" },
+            { label: "Three or more", value: 5, color: "coral" },
+            { label: "No answer", value: 2, color: "muted" },
+          ],
+        },
+        {
+          question: "Where do you plan your study time?",
+          unit: "%",
+          answers: [
+            { label: "In my head", value: 46, color: "coral" },
+            { label: "Notebook", value: 20, color: "purple" },
+            { label: "Calendar", value: 20, color: "light" },
+            { label: "Notion", value: 7, color: "blue" },
+            { label: "Other", value: 7, color: "muted" },
           ],
         },
       ],
@@ -447,7 +463,7 @@ export const LUNAFLOW: CaseStudy = {
         value: "46%",
         lead: "Plan their study time in their heads.",
         text: "The problem isn't the content, it's the scattering.",
-        source: "Survey · planning question",
+        source: "Survey · planning tools",
       },
       {
         value: "4",

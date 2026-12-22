@@ -14,21 +14,29 @@ const BAR_COLORS: Record<ChartColor, string> = {
 };
 
 /** Horizontal bars. The most popular answer fills the whole track. */
-export const SurveyChart = ({ question, note, answers }: SurveyChartProps) => {
-  const maxCount = Math.max(...answers.map(({ count }) => count));
+export const SurveyChart = ({
+  question,
+  note,
+  unit,
+  answers,
+}: SurveyChartProps) => {
+  const maxValue = Math.max(...answers.map(({ value }) => value));
 
   return (
-    <div className="flex flex-col gap-3.5 rounded-content bg-surface-chart px-6 pt-5.5 pb-6 text-ink-inverse">
+    <div className="flex h-full flex-col gap-3.5 rounded-content bg-surface-chart px-6 pt-5.5 pb-6 text-ink-inverse">
       <div className="flex flex-col gap-0.5">
         <h4 className="text-body-lg font-semibold">{question}</h4>
         {note && <p className="text-caption text-ink-tertiary">{note}</p>}
       </div>
       <ul className="flex flex-col gap-3.5">
-        {answers.map(({ label, count, color }) => (
+        {answers.map(({ label, value, color }) => (
           <li key={label} className="flex flex-col gap-1.5">
             <p className="flex justify-between gap-4 text-body-sm">
               <span className="text-chart-label">{label}</span>
-              <span className="font-semibold">{count}</span>
+              <span className="font-semibold">
+                {value}
+                {unit}
+              </span>
             </p>
             <div
               aria-hidden="true"
@@ -39,7 +47,7 @@ export const SurveyChart = ({ question, note, answers }: SurveyChartProps) => {
                   "h-full rounded-pill",
                   BAR_COLORS[color],
                 )}
-                style={{ width: `${(count / maxCount) * 100}%` }}
+                style={{ width: `${(value / maxValue) * 100}%` }}
               />
             </div>
           </li>
