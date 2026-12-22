@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Chip } from "@/components/ui/Chip";
+import { Reveal } from "@/components/ui/Reveal";
 import { RECOMMENDATIONS, type Recommendation } from "@/content/home";
 import { PROFILE } from "@/content/site";
 
@@ -10,7 +11,7 @@ type RecommendationCardProps = {
 export const RecommendationCard = ({
   recommendation: { name, role, avatar, text },
 }: RecommendationCardProps) => (
-  <figure className="flex h-full min-h-59.5 flex-col gap-6 rounded-panel bg-surface-subtle px-6.25 pt-6 pb-6.25">
+  <Reveal as="figure" className="flex h-full min-h-59.5 flex-col gap-6 rounded-panel bg-surface-subtle px-6.25 pt-6 pb-6.25">
     <blockquote className="line-clamp-3 text-quote">
       {text}
     </blockquote>
@@ -33,5 +34,5 @@ export const RecommendationCard = ({
         <span className="sr-only">, by {name}</span>
       </Chip>
     </figcaption>
-  </figure>
+  </Reveal>
 );

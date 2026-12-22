@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { WorkCard } from "@/components/home/WorkCard";
+import { Reveal } from "@/components/ui/Reveal";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { WORK, type WorkFilter } from "@/content/home";
 
@@ -17,7 +18,7 @@ export const WorkSection = () => {
 
   return (
     <section aria-labelledby="work-title" className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <Reveal className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1.5">
           <h2 id="work-title" className="text-h2">
             {WORK.title}
@@ -30,15 +31,15 @@ export const WorkSection = () => {
           value={filter}
           onChange={setFilter}
         />
-      </div>
+      </Reveal>
       <p role="status" className="sr-only">
         {visibleItems.length} projects shown
       </p>
       <ul className="grid gap-x-6 gap-y-8 md:grid-cols-2">
         {visibleItems.map((item, index) => (
-          <li key={item.slug}>
+          <Reveal as="li" key={item.slug}>
             <WorkCard item={item} isEager={index < EAGER_COVER_COUNT} />
-          </li>
+          </Reveal>
         ))}
       </ul>
     </section>

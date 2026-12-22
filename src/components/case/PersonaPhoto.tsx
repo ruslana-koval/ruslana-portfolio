@@ -30,7 +30,7 @@ export const PersonaPhoto = ({
         type="button"
         aria-label={`Show next persona: ${personas[nextIndex].name}`}
         onClick={() => onSelect(nextIndex)}
-        className="absolute top-7 right-5 bottom-0 left-0 cursor-pointer overflow-hidden rounded-4xl bg-surface-panel text-left transition duration-press ease-out motion-on:active:scale-98"
+        className="absolute top-7 right-5 bottom-0 left-0 cursor-pointer overflow-hidden rounded-4xl bg-surface-panel text-left transition duration-press ease-out motion-safe:active:scale-98"
       >
         {personas.map(({ id, label, name, role, photo }, index) => (
           <span

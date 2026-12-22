@@ -28,7 +28,7 @@ export const getIconButtonClasses = (
   className?: string,
 ) =>
   classNames(
-    "flex size-11 shrink-0 items-center justify-center rounded-pill transition duration-hover ease-out active:duration-press motion-on:active:scale-98 inactive:pointer-events-none inactive:bg-none inactive:text-ink-tertiary inactive:shadow-none lg:size-8",
+    "flex size-11 shrink-0 items-center justify-center rounded-pill transition duration-hover ease-out active:duration-press motion-safe:active:scale-98 inactive:pointer-events-none inactive:bg-none inactive:text-ink-tertiary inactive:shadow-none lg:size-8",
     VARIANTS[variant],
     className,
   );

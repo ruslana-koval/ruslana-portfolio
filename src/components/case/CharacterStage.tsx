@@ -43,7 +43,7 @@ export const CharacterStage = ({ label, states }: CharacterStageProps) => {
               aria-pressed={isActive}
               onClick={() => setActiveId(id)}
               className={classNames(
-                "flex size-11 cursor-pointer items-center justify-center rounded-pill transition duration-select ease-out motion-on:active:scale-98 sm:size-12",
+                "flex size-11 cursor-pointer items-center justify-center rounded-pill transition duration-select ease-out motion-safe:active:scale-98 sm:size-12",
                 isActive
                   ? "scale-108 bg-surface text-case-accent shadow-case-glow"
                   : "text-ink hover:bg-glass active:bg-glass-thick",

@@ -17,7 +17,7 @@ const ACCENTS: Record<NavAccent, string> = {
 };
 
 const ROW =
-  "flex h-11 w-full items-center gap-2.5 rounded-control pr-3 pl-2.25 text-body transition duration-select ease-out lg:h-9";
+  "flex h-11 w-full items-center gap-2.5 rounded-control pr-3 pl-2.25 text-body transition duration-select ease-out motion-safe:active:scale-98 lg:h-9";
 
 export const NavItem = ({ entry, isActive = false }: NavItemProps) => {
   const { label, href, icon, accent, isExternal } = entry;

@@ -2,12 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { CoverVideo } from "@/components/ui/CoverVideo";
 import { Icon } from "@/components/ui/Icon";
+import { CARD_LIFT, COVER_ZOOM } from "@/components/ui/card-motion";
 import {
   COVER_SIZE,
   getProjectCover,
   getProjectHref,
   type Project,
 } from "@/content/projects";
+import { classNames } from "@/lib/class-names";
 
 type ProjectCardProps = {
   project: Project;
@@ -27,10 +29,11 @@ export const ProjectCard = ({
     href={getProjectHref(project)}
     className="group relative block h-80 rounded-cover"
   >
-    {/* The link itself stays put, so the card cannot slip from the pointer. */}
-    <span className="absolute inset-0 rounded-cover transition-transform duration-lift ease-calm before:absolute before:inset-0 before:rounded-cover before:opacity-0 before:shadow-hover before:transition-opacity before:duration-lift group-hover:before:opacity-100 motion-safe:group-hover:-translate-y-1">
+    <span
+      className={classNames("absolute inset-0 rounded-cover", CARD_LIFT)}
+    >
       <span className="absolute inset-0 overflow-clip rounded-cover bg-cover-backdrop">
-        <span className="absolute inset-0 transition-transform duration-lift ease-calm motion-safe:group-hover:scale-103">
+        <span className={classNames("absolute inset-0", COVER_ZOOM)}>
           {project.coverVideo ? (
             <CoverVideo
               video={project.coverVideo}

@@ -4,7 +4,7 @@ import { classNames } from "@/lib/class-names";
 const COPYRIGHT_YEAR = 2026;
 
 const LINK =
-  "inline-flex items-center gap-1 rounded-glyph underline-offset-4 hover:text-ink hover:underline max-lg:min-h-11";
+  "inline-flex items-center gap-1 rounded-glyph underline-offset-4 transition-colors duration-hover ease-out hover:text-ink hover:underline max-lg:min-h-11";
 
 /** Same footer on every page. It is rendered by `ContentCard`. */
 export const Footer = () => (

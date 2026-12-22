@@ -79,7 +79,7 @@ export const ResumeCard = ({ href }: ResumeCardProps) => {
       download
       className={classNames(
         CARD,
-        "group/resume glass-rim bg-glass-thick bg-sheen-thick shadow-rest",
+        "group/resume glass-rim bg-glass-thick bg-sheen-thick shadow-rest transition-transform duration-press ease-out motion-safe:active:scale-98",
       )}
     >
       {content}

@@ -18,7 +18,7 @@ export const ProjectRow = ({ project, isActive = false }: ProjectRowProps) => (
     href={getProjectHref(project)}
     aria-current={isActive ? "page" : undefined}
     className={classNames(
-      "flex h-11 items-center gap-2.5 rounded-control px-1.5 transition duration-select ease-out",
+      "flex h-11 items-center gap-2.5 rounded-control px-1.5 transition duration-select ease-out motion-safe:active:scale-98",
       isActive ? ACTIVE_LENS : IDLE_ROW,
     )}
   >

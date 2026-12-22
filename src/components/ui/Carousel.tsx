@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { IconButton } from "@/components/ui/IconButton";
+import { Reveal } from "@/components/ui/Reveal";
 import { classNames } from "@/lib/class-names";
 import { useCarousel } from "@/lib/use-carousel";
 
@@ -47,7 +48,7 @@ export const Carousel = ({
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+      <Reveal className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         {heading}
         <div
           className={classNames(
@@ -74,7 +75,7 @@ export const Carousel = ({
             />
           </div>
         </div>
-      </div>
+      </Reveal>
       {/* `relative` is needed by `useCarousel` and keeps the cards' sr-only
           text inside the row. */}
       <div
