@@ -29,3 +29,10 @@ Figma file key: `ffVpNI8eNlNSo9nQEF9fUR`, page "done".
 - Do not add dependencies without explaining why. Allowed by default: `framer-motion` (animations), `clsx`.
 - Run `npm run lint` and `npm run build` before summarising any change.
 - Never commit secrets. Do not push to `main` without being asked once the project is set up.
+
+## Working style
+
+- Final replies: max 8 lines — what changed, validation result, open questions. Don't restate the task, don't paste code or diffs unless asked.
+- Read Figma only for the node named in the task, not whole pages.
+- Don't re-explore the repo each task: read CLAUDE.md and only the relevant files.
+- Validate with lint + build. Run the dev server or take screenshots only when building a new page from Figma.
