@@ -9,10 +9,12 @@ import {
   type MouseEvent,
 } from "react";
 import { useRouter } from "next/navigation";
+import { useOpenCv } from "@/components/cv/CvViewerProvider";
 import { SearchOption } from "@/components/search/SearchOption";
 import { Icon } from "@/components/ui/Icon";
 import { IconButton } from "@/components/ui/IconButton";
 import type { SearchGroup, SearchItem } from "@/content/search";
+import { RESUME } from "@/content/site";
 import { readRecentIds, saveRecentId } from "@/lib/recent-searches";
 import { searchItems, toResult, type ResultGroup } from "@/lib/search-items";
 
@@ -55,6 +57,7 @@ type SearchPaletteProps = {
  */
 export const SearchPalette = ({ index, onClose }: SearchPaletteProps) => {
   const router = useRouter();
+  const openCv = useOpenCv();
   const baseId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState("");
@@ -91,7 +94,10 @@ export const SearchPalette = ({ index, onClose }: SearchPaletteProps) => {
     }
 
     close();
-    if (target.type === "download") {
+    if (target.type === "cv") {
+      if (openCv) openCv();
+      else router.push(RESUME.pageHref);
+    } else if (target.type === "download") {
       clickLink(target.href, { download: "" });
     } else if (target.type === "external") {
       clickLink(target.href, { target: "_blank", rel: "noopener noreferrer" });

@@ -14,7 +14,9 @@ export type SearchTarget =
   | { type: "link"; href: string }
   | { type: "external"; href: string }
   | { type: "download"; href: string }
-  | { type: "copy"; text: string };
+  | { type: "copy"; text: string }
+  /** The CV over the current page. */
+  | { type: "cv" };
 
 export type SearchItem = {
   /** Stays the same between visits, because recent items are stored by it. */
@@ -106,6 +108,13 @@ const getExperimentItems = (): SearchItem[] =>
   }));
 
 const getActions = (): SearchItem[] => [
+  {
+    id: "action:open-cv",
+    title: "Open CV",
+    keywords: [RESUME.title],
+    icon: "file-text",
+    target: { type: "cv" },
+  },
   {
     id: "action:download-cv",
     title: "Download CV",
