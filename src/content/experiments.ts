@@ -80,15 +80,6 @@ export const EXPERIMENTS_PAGE = {
   closeLabel: "Close",
 };
 
-export const EXPERIMENT_FILTERS: { value: ExperimentFilter; label: string }[] =
-  [
-    { value: "all", label: "All" },
-    ...(Object.keys(FILTER_TAGS) as FilterTag[]).map((value) => ({
-      value,
-      label: FILTER_TAGS[value],
-    })),
-  ];
-
 const EXPERIMENTS: Experiment[] = [
   {
     slug: "pottery-wheel",
@@ -162,12 +153,21 @@ const EXPERIMENTS: Experiment[] = [
   },
 ];
 
-/** Unknown or missing `?tag=` values show everything. */
-export const parseExperimentFilter = (tag: string | null): ExperimentFilter =>
-  EXPERIMENT_FILTERS.find(({ value }) => value === tag)?.value ?? "all";
-
 export const getExperiments = (filter: ExperimentFilter) =>
   EXPERIMENTS.filter(
     ({ draft, tags }) =>
       !draft && (filter === "all" || tags.includes(FILTER_TAGS[filter])),
   );
+
+/** A filter without experiments stays hidden until the first one has its tag. */
+export const EXPERIMENT_FILTERS: { value: ExperimentFilter; label: string }[] =
+  [
+    { value: "all", label: "All" },
+    ...(Object.keys(FILTER_TAGS) as FilterTag[])
+      .filter((value) => getExperiments(value).length > 0)
+      .map((value) => ({ value, label: FILTER_TAGS[value] })),
+  ];
+
+/** Unknown, missing or empty `?tag=` values show everything. */
+export const parseExperimentFilter = (tag: string | null): ExperimentFilter =>
+  EXPERIMENT_FILTERS.find(({ value }) => value === tag)?.value ?? "all";
