@@ -24,6 +24,7 @@ export const TestingSection = ({
           key={heatmap.tag}
           {...heatmap}
           isTagCaption
+          isTagAlwaysVisible
           className="aspect-[474/405]"
         />
       ))}

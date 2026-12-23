@@ -11,6 +11,8 @@ type CaseTagProps = {
   isSmall?: boolean;
   /** Smallest size, for the name of a screen on its picture. */
   isCaption?: boolean;
+  /** Only for `glass`: stays on a picture that is unclear without it. */
+  isAlwaysVisible?: boolean;
   /** Only for `mono`. */
   isLarge?: boolean;
   /**
@@ -32,6 +34,7 @@ export const CaseTag = ({
   children,
   isSmall = false,
   isCaption = false,
+  isAlwaysVisible = false,
   isLarge = false,
   variant = "glass",
   isInherited = false,
@@ -93,7 +96,7 @@ export const CaseTag = ({
       <span
         className={classNames(
           ACTIVE_LENS,
-          MEDIA_CAPTION,
+          !isAlwaysVisible && MEDIA_CAPTION,
           "max-w-full rounded-pill px-3.75 py-2 text-ink-body backdrop-blur-control",
           isCaption && "text-caption font-medium",
           !isCaption && (isSmall ? "text-body-sm" : "text-body"),

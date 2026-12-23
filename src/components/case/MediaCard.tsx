@@ -16,6 +16,8 @@ type MediaCardProps = {
   isTagTight?: boolean;
   /** Smallest tag, for the name of a screen. */
   isTagCaption?: boolean;
+  /** For a picture that is unclear without its tag, like a heatmap. */
+  isTagAlwaysVisible?: boolean;
   tagVariant?: CaseTagVariant;
   className?: string;
 };
@@ -30,6 +32,7 @@ export const MediaCard = ({
   isInset = false,
   isTagTight = false,
   isTagCaption = false,
+  isTagAlwaysVisible = false,
   tagVariant,
   className,
 }: MediaCardProps) => {
@@ -68,6 +71,7 @@ export const MediaCard = ({
           <CaseTag
             isSmall={isTagTight}
             isCaption={isTagCaption}
+            isAlwaysVisible={isTagAlwaysVisible}
             variant={tagVariant}
           >
             {tag}
