@@ -8,7 +8,6 @@ import { ResumeCard } from "@/components/layout/sidebar/ResumeCard";
 import { SettingsButton } from "@/components/layout/sidebar/SettingsButton";
 import { SiteNav } from "@/components/layout/sidebar/SiteNav";
 import { WindowControls } from "@/components/layout/sidebar/WindowControls";
-import { RESUME } from "@/content/site";
 import { useSlidingLens } from "@/lib/use-sliding-lens";
 
 type SidebarProps = {
@@ -44,7 +43,7 @@ export const Sidebar = ({
         </div>
         <div className="flex flex-col gap-2.5 pt-3.5">
           <SettingsButton />
-          <ResumeCard href={RESUME.href} />
+          <ResumeCard />
         </div>
         {children}
       </div>

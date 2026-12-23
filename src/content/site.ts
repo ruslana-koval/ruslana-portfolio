@@ -54,8 +54,6 @@ export const NAV_ENTRIES: NavEntry[] = [
 
 export const RESUME = {
   title: "Resume",
-  meta: "PDF · 2.7 MB",
-  // TODO: add public/resume.pdf, set this to "/resume.pdf" and check the size
-  // in `meta`. `null` keeps the item disabled.
-  href: null as string | null,
-};
+  meta: "PDF · 0.9 MB",
+  href: "/Ruslana-Koval-Product-Designer-CV.pdf",
+} as const;

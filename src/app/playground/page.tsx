@@ -139,8 +139,7 @@ export default function PlaygroundPage() {
             <ProjectRow project={firstProject} isActive />
             <ProjectRow project={secondProject} />
             <SettingsButton />
-            <ResumeCard href={null} />
-            <ResumeCard href={DEMO_HREF} />
+            <ResumeCard />
           </div>
         </div>
       </PlaygroundSection>
