@@ -1,6 +1,6 @@
 import { HistoryButtons } from "@/components/layout/HistoryButtons";
 import { LocalTime } from "@/components/layout/LocalTime";
-import { SearchField } from "@/components/layout/SearchField";
+import { SearchTrigger } from "@/components/search/SearchTrigger";
 import { IconButton } from "@/components/ui/IconButton";
 import { classNames } from "@/lib/class-names";
 
@@ -37,7 +37,7 @@ export const TopBar = ({
       />
       <HistoryButtons className="hidden md:flex" />
     </div>
-    <SearchField />
+    <SearchTrigger />
     <LocalTime className="hidden shrink-0 pr-3.5 md:flex" />
   </header>
 );

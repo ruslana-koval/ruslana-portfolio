@@ -13,6 +13,7 @@ import {
   type Experiment,
   type ExperimentFilter,
 } from "@/content/experiments";
+import { classNames } from "@/lib/class-names";
 import { useGridTransition } from "@/lib/use-grid-transition";
 
 // The first row can be on screen before scrolling.
@@ -58,8 +59,12 @@ export const ExperimentsGallery = ({
             <Reveal
               as="li"
               key={experiment.slug}
+              id={experiment.slug}
               data-grid-item={experiment.slug}
-              className={experiment.size === "large" ? "md:col-span-2" : undefined}
+              className={classNames(
+                "scroll-mt-4",
+                experiment.size === "large" && "md:col-span-2",
+              )}
             >
               <ExperimentCard
                 experiment={experiment}

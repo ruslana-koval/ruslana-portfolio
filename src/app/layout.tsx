@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AppShell } from "@/components/layout/AppShell";
+import { getSearchIndex } from "@/content/search";
 import { inter } from "@/fonts/site";
 import "./globals.css";
 
@@ -17,7 +18,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} antialiased`}
     >
       <body>
-        <AppShell>{children}</AppShell>
+        <AppShell searchIndex={getSearchIndex()}>{children}</AppShell>
       </body>
     </html>
   );

@@ -7,6 +7,8 @@ import { AppWindow } from "@/components/layout/AppWindow";
 import { MenuDrawer } from "@/components/layout/MenuDrawer";
 import { Sidebar } from "@/components/layout/sidebar/Sidebar";
 import { TopBar } from "@/components/layout/TopBar";
+import { SearchProvider } from "@/components/search/SearchProvider";
+import type { SearchGroup } from "@/content/search";
 import { classNames } from "@/lib/class-names";
 import { useRouteFade } from "@/lib/use-route-fade";
 
@@ -14,11 +16,12 @@ const SHOW_SIDEBAR_ID = "show-sidebar";
 const HIDE_SIDEBAR_ID = "hide-sidebar";
 
 type AppShellProps = {
+  searchIndex: SearchGroup[];
   children: ReactNode;
 };
 
 /** Window, sidebar and top bar around every page. */
-export const AppShell = ({ children }: AppShellProps) => {
+export const AppShell = ({ searchIndex, children }: AppShellProps) => {
   const [isSidebarVisible, setIsSidebarVisible] = useState(true);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const contentRef = useRouteFade<HTMLDivElement>();
@@ -33,35 +36,37 @@ export const AppShell = ({ children }: AppShellProps) => {
 
   return (
     <CvViewerProvider>
-      <AppWindow>
-        <aside
-          aria-label="Sidebar"
-          className={classNames(
-            "sticky top-7.5 hidden max-h-[calc(100dvh-3.125rem)] w-sidebar shrink-0 self-start",
-            isSidebarVisible && "lg:flex",
-          )}
-        >
-          <Sidebar
-            toggleId={HIDE_SIDEBAR_ID}
-            toggleLabel="Hide sidebar"
-            onToggle={() => toggleSidebar(false)}
-          />
-        </aside>
+      <SearchProvider index={searchIndex}>
+        <AppWindow>
+          <aside
+            aria-label="Sidebar"
+            className={classNames(
+              "sticky top-7.5 hidden max-h-[calc(100dvh-3.125rem)] w-sidebar shrink-0 self-start",
+              isSidebarVisible && "lg:flex",
+            )}
+          >
+            <Sidebar
+              toggleId={HIDE_SIDEBAR_ID}
+              toggleLabel="Hide sidebar"
+              onToggle={() => toggleSidebar(false)}
+            />
+          </aside>
 
-        <MenuDrawer isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
+          <MenuDrawer isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
 
-        <div className="flex min-w-0 flex-1 flex-col gap-2.5">
-          <TopBar
-            isSidebarVisible={isSidebarVisible}
-            showSidebarId={SHOW_SIDEBAR_ID}
-            onShowSidebar={() => toggleSidebar(true)}
-            onOpenMenu={() => setIsMenuOpen(true)}
-          />
-          <div ref={contentRef} className="flex flex-1 flex-col">
-            {children}
+          <div className="flex min-w-0 flex-1 flex-col gap-2.5">
+            <TopBar
+              isSidebarVisible={isSidebarVisible}
+              showSidebarId={SHOW_SIDEBAR_ID}
+              onShowSidebar={() => toggleSidebar(true)}
+              onOpenMenu={() => setIsMenuOpen(true)}
+            />
+            <div ref={contentRef} className="flex flex-1 flex-col">
+              {children}
+            </div>
           </div>
-        </div>
-      </AppWindow>
+        </AppWindow>
+      </SearchProvider>
     </CvViewerProvider>
   );
 };
