@@ -4,7 +4,8 @@ import { type CSSProperties, useEffect, useRef } from "react";
 
 type LoopVideoProps = {
   src: string;
-  poster: string;
+  /** Without it the first frame of the video stands in. */
+  poster?: string;
   /** Description for screen readers. Without it the video is decorative. */
   label?: string;
   className?: string;
@@ -19,7 +20,8 @@ const VISIBLE_SHARE = 0.2;
 /**
  * Silent looped video that plays only while it is on screen. There is no
  * `autoPlay`, because it makes the browser download every video at once.
- * With reduced motion the browser skips the source and shows the poster.
+ * With reduced motion the browser skips the source and shows the poster. A
+ * video without a poster still loads then, but stays on its first frame.
  */
 export const LoopVideo = ({
   src,
@@ -83,7 +85,7 @@ export const LoopVideo = ({
       className={className}
       style={style}
     >
-      <source src={src} type="video/mp4" media={MOTION_OK} />
+      <source src={src} type="video/mp4" media={poster && MOTION_OK} />
     </video>
   );
 };

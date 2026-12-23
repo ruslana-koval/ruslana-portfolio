@@ -6,7 +6,7 @@ import { SteadyLabel } from "@/components/ui/SteadyLabel";
 import { classNames } from "@/lib/class-names";
 import { useSlidingLens } from "@/lib/use-sliding-lens";
 
-type SegmentedControlVariant = "glass" | "accent";
+type SegmentedControlVariant = "glass" | "plain" | "accent";
 
 const VARIANTS: Record<
   SegmentedControlVariant,
@@ -19,12 +19,17 @@ const VARIANTS: Record<
   }
 > = {
   glass: {
-    group: "bg-glass-track p-0.75 shadow-glass-track",
+    group: "gap-0.5 bg-glass-track p-0.75 shadow-glass-track",
     option: "px-3.75 text-body",
     idle: IDLE_ROW,
   },
+  plain: {
+    group: "flex-wrap gap-1 sm:gap-2",
+    option: "px-3.5 text-body",
+    idle: classNames(IDLE_ROW, "text-ink-secondary"),
+  },
   accent: {
-    group: "border border-line-faint bg-glass-poster p-1 max-sm:max-w-full max-sm:flex-wrap max-sm:justify-center max-sm:rounded-3xl",
+    group: "gap-0.5 border border-line-faint bg-glass-poster p-1 max-sm:max-w-full max-sm:flex-wrap max-sm:justify-center max-sm:rounded-3xl",
     option: "px-1.75 text-body-sm sm:px-4.5 sm:text-body",
     lens: "bg-case-accent",
     selected: "text-ink-inverse",
@@ -38,7 +43,7 @@ type SegmentedControlProps<Value extends string> = {
   options: ReadonlyArray<{ value: Value; label: string }>;
   value: Value;
   onChange: (value: Value) => void;
-  /** `accent` is for dark panels inside a case. */
+  /** `plain` has no track. `accent` is for dark panels inside a case. */
   variant?: SegmentedControlVariant;
 };
 
@@ -59,7 +64,7 @@ export const SegmentedControl = <Value extends string>({
       role="group"
       aria-label={label}
       className={classNames(
-        "isolate inline-flex gap-0.5 rounded-pill",
+        "isolate inline-flex rounded-pill",
         look.group,
       )}
     >

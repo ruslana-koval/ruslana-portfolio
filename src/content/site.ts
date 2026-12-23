@@ -17,7 +17,7 @@ export const PROFILE = {
 
 export const SOCIAL = { linkedinUrl: LINKEDIN_URL } as const;
 
-export type NavAccent = "blue" | "orange" | "green" | "indigo";
+export type NavAccent = "blue" | "orange" | "red" | "green" | "indigo";
 
 export type NavEntry = {
   label: string;
@@ -27,10 +27,16 @@ export type NavEntry = {
   isExternal?: boolean;
 };
 
-// History and Journal are in Figma but hidden for v1.
+// History is in Figma but hidden for v1. Experiments replaced Journal.
 export const NAV_ENTRIES: NavEntry[] = [
   { label: "Work", href: "/", icon: "nav-work", accent: "blue" },
   { label: "About", href: "/about", icon: "nav-about", accent: "orange" },
+  {
+    label: "Experiments",
+    href: "/experiments",
+    icon: "nav-experiments",
+    accent: "red",
+  },
   {
     label: "Contact",
     href: `mailto:${EMAIL}`,
