@@ -51,7 +51,8 @@ export const ExperimentsGallery = ({
       <div>
         <ul
           ref={gridRef}
-          className="relative grid gap-3 md:grid-cols-2 xl:grid-cols-3"
+          // Dense: a later small card fills the gap beside a wide one.
+          className="relative grid grid-flow-dense gap-3 md:grid-cols-2 xl:grid-cols-3"
         >
           {experiments.map((experiment, index) => (
             <Reveal

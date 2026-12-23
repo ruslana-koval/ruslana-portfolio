@@ -16,7 +16,8 @@
  *    },
  *
  * `draft: true` keeps an entry off the page. A video can also have a `poster`,
- * a picture that shows until it plays.
+ * a picture that shows until it plays. A vertical phone clip for the opened
+ * experiment goes into `secondMedia`, next to a 16:10 `media`.
  */
 
 /** Tags of the filters. The filter value is also the `?tag=` in the URL. */
@@ -56,6 +57,8 @@ export type Experiment = {
   tags: ExperimentTag[];
   year: number;
   media: ExperimentMedia;
+  /** Vertical 9:16 clip next to the main media, only in the opened experiment. */
+  secondMedia?: ExperimentMedia & { caption: string };
   links?: { demo?: string; github?: string };
   size: "large" | "tall" | "normal";
   draft?: boolean;
@@ -87,6 +90,30 @@ export const EXPERIMENT_FILTERS: { value: ExperimentFilter; label: string }[] =
   ];
 
 const EXPERIMENTS: Experiment[] = [
+  {
+    slug: "pottery-wheel",
+    title: "Pottery wheel",
+    text: "A web app where you shape a clay vase with your hands in front of the webcam, pick a glaze, fire it in the kiln and put it on your shelf. Started in Figma Make, finished and deployed on Vercel.",
+    tags: ["Vibe coding", "UI"],
+    year: 2026,
+    media: {
+      type: "video",
+      src: "/experiments/pottery-wheel.mp4",
+      poster: "/experiments/pottery-wheel-poster.jpg",
+      alt: "A clay vase on a pottery wheel changes shape as a hand moves in the webcam view.",
+      fit: "cover",
+    },
+    secondMedia: {
+      type: "video",
+      src: "/experiments/pottery-wheel-hands.mp4",
+      poster: "/experiments/pottery-wheel-hands-poster.jpg",
+      alt: "A person raises a hand in front of a laptop to shape the vase on its screen.",
+      fit: "cover",
+      caption: "Hand tracking in real life",
+    },
+    links: { demo: "https://goncharne-kolo.vercel.app" },
+    size: "large",
+  },
   {
     slug: "lunaflow-dashboard",
     title: "LunaFlow dashboard fly-over",
@@ -132,16 +159,6 @@ const EXPERIMENTS: Experiment[] = [
       fit: "cover",
     },
     size: "normal",
-  },
-  {
-    slug: "first-coded-experiment",
-    title: "Placeholder: first coded experiment",
-    text: "Replace with a demo from the vibe coding course.",
-    tags: ["Vibe coding"],
-    year: 2026,
-    media: { type: "video", src: "/experiments/first-coded-experiment.mp4" },
-    size: "normal",
-    draft: true,
   },
   {
     slug: "clip-from-work",
