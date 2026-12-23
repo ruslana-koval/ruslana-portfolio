@@ -124,7 +124,7 @@ export const BEYOND_WORK = {
   title: "Beyond work",
   text: "I will always choose an hour-long walk over a taxi, and the mountains over the sea. I draw energy from travel and live concerts; I attend Pilates three times a week, and at home, a collection of cute mugs, a fluffy cat, and a growing stack of books for my future library await me.",
   closePhotoLabel: "Close",
-  chips: ["Mountains > sea", "Tennis", "Concerts", "Cat & books"],
+  chips: ["Mountains > sea", "Pilates", "Concerts", "Cat & books"],
 };
 
 /*
