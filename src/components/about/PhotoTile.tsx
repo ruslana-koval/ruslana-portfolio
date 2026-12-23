@@ -1,47 +1,47 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, MouseEvent } from "react";
 import Image from "next/image";
-import type { CloudPhoto, PhotoDepth } from "@/content/about";
-import { classNames } from "@/lib/class-names";
+import type { VisiblePhoto } from "@/content/about";
 
 type PhotoTileProps = {
-  photo: CloudPhoto & { file: string };
+  photo: VisiblePhoto;
+  onOpen: (event: MouseEvent<HTMLButtonElement>) => void;
 };
 
-const IMAGE_FOLDER = "/images/about";
+export const PHOTO_FOLDER = "/images/about";
 
-// Depth only makes sense in the cloud, so phones get plain sharp photos.
-const DEPTHS: Record<PhotoDepth, string> = {
-  front: "shadow-photo",
-  near: "@3xl:opacity-85 @3xl:blur-depth-near",
-  middle: "@3xl:opacity-60 @3xl:blur-depth-middle",
-  far: "@3xl:opacity-35 @3xl:blur-depth-far",
-};
-
-/** Lifts and straightens on hover. The parent is the `group` and stays put. */
-export const PhotoTile = ({ photo }: PhotoTileProps) => {
-  const { file, alt, width, height, depth, rotation, focusY = 50 } = photo;
+/**
+ * Opens the photo. Lifts and straightens on hover; the button itself stays
+ * put. The parent is a `group/photo` and sets the place in the cloud.
+ */
+export const PhotoTile = ({ photo, onOpen }: PhotoTileProps) => {
+  const { file, alt, width, height, rotation, focusY = 50 } = photo;
 
   return (
-    <div
-      className={classNames(
-        "relative rotate-(--tilt) overflow-hidden rounded-photo transition-[translate,rotate] duration-lift ease-calm motion-safe:group-hover:-translate-y-1.5 motion-safe:group-hover:rotate-0",
-        DEPTHS[depth],
-      )}
-      style={
-        {
-          aspectRatio: `${width} / ${height}`,
-          "--tilt": `${rotation}deg`,
-        } as CSSProperties
-      }
+    <button
+      type="button"
+      aria-haspopup="dialog"
+      onClick={onOpen}
+      className="group/tile block w-full cursor-pointer rounded-photo @3xl:translate-x-(--shift-x) @3xl:translate-y-(--shift-y) @3xl:opacity-(--fade) @3xl:blur-(--soften) @3xl:hover:opacity-100 @3xl:hover:blur-none @3xl:focus-visible:opacity-100 @3xl:focus-visible:blur-none"
     >
-      <Image
-        src={`${IMAGE_FOLDER}/${file}`}
-        alt={alt}
-        fill
-        sizes="(min-width: 1280px) 160px, 33vw"
-        className="object-cover"
-        style={{ objectPosition: `50% ${focusY}%` }}
-      />
-    </div>
+      <span
+        className="relative block rotate-(--tilt) overflow-hidden rounded-photo transition-[translate,rotate,box-shadow] duration-lift ease-calm group-data-front/photo:shadow-photo motion-safe:group-hover/tile:-translate-y-1.5 motion-safe:group-hover/tile:rotate-0"
+        style={
+          {
+            aspectRatio: `${width} / ${height}`,
+            "--tilt": `${rotation}deg`,
+          } as CSSProperties
+        }
+      >
+        <Image
+          src={`${PHOTO_FOLDER}/${file}`}
+          alt={alt}
+          fill
+          sizes="(min-width: 1280px) 160px, 33vw"
+          className="object-cover"
+          style={{ objectPosition: `50% ${focusY}%` }}
+          draggable={false}
+        />
+      </span>
+    </button>
   );
 };

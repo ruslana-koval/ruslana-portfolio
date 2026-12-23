@@ -181,11 +181,6 @@
   --blur-caption: 10px;
   --blur-cover: 12px;
 
-  /* Photos that sit further back in the About cloud */
-  --blur-depth-near: 0.75px;
-  --blur-depth-middle: 1.5px;
-  --blur-depth-far: 2px;
-
   /* Motion, from the Figma guidelines frame */
   --transition-duration-press: 120ms;
   --transition-duration-hover: 200ms;
