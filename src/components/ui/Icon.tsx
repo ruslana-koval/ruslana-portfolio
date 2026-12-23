@@ -6,6 +6,7 @@ export type IconName =
   | "calendar-check"
   | "chevron-left"
   | "chevron-right"
+  | "close"
   | "download"
   | "file-text"
   | "heart"

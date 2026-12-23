@@ -55,5 +55,16 @@ export const NAV_ENTRIES: NavEntry[] = [
 export const RESUME = {
   title: "Resume",
   meta: "PDF · 0.9 MB",
+  /** The file. `pageHref` shows it on the site. */
   href: "/Ruslana-Koval-Product-Designer-CV.pdf",
+  pageHref: "/cv",
+  preview: {
+    src: "/cv-preview.webp",
+    alt: "CV of Ruslana Koval, product designer",
+    width: 1653,
+    height: 2339,
+  },
+  downloadLabel: "Download PDF",
+  newTabLabel: "Open in new tab",
+  closeLabel: "Close resume",
 } as const;

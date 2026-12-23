@@ -1,7 +1,8 @@
 import Image from "next/image";
-import { Button } from "@/components/ui/Button";
+import { CvLink } from "@/components/cv/CvLink";
+import { Button, getButtonClasses } from "@/components/ui/Button";
 import { HERO } from "@/content/home";
-import { PROFILE, RESUME } from "@/content/site";
+import { PROFILE } from "@/content/site";
 
 export const HeroSection = () => (
   <section className="flex flex-col items-start gap-6">
@@ -21,9 +22,9 @@ export const HeroSection = () => (
     <h1 className="max-w-160 text-display-sm text-pretty md:text-display">{HERO.title}</h1>
     <div className="flex flex-wrap gap-2.5">
       <Button href={`mailto:${PROFILE.email}`}>{HERO.contactLabel}</Button>
-      <Button variant="secondary" href={RESUME.href} prefetch={false} download>
+      <CvLink className={getButtonClasses("secondary")}>
         {HERO.resumeLabel}
-      </Button>
+      </CvLink>
     </div>
   </section>
 );

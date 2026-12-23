@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
+import { CvViewerProvider } from "@/components/cv/CvViewerProvider";
 import { AppWindow } from "@/components/layout/AppWindow";
 import { MenuDrawer } from "@/components/layout/MenuDrawer";
 import { Sidebar } from "@/components/layout/sidebar/Sidebar";
@@ -31,34 +32,36 @@ export const AppShell = ({ children }: AppShellProps) => {
   };
 
   return (
-    <AppWindow>
-      <aside
-        aria-label="Sidebar"
-        className={classNames(
-          "sticky top-7.5 hidden max-h-[calc(100dvh-3.125rem)] w-sidebar shrink-0 self-start",
-          isSidebarVisible && "lg:flex",
-        )}
-      >
-        <Sidebar
-          toggleId={HIDE_SIDEBAR_ID}
-          toggleLabel="Hide sidebar"
-          onToggle={() => toggleSidebar(false)}
-        />
-      </aside>
+    <CvViewerProvider>
+      <AppWindow>
+        <aside
+          aria-label="Sidebar"
+          className={classNames(
+            "sticky top-7.5 hidden max-h-[calc(100dvh-3.125rem)] w-sidebar shrink-0 self-start",
+            isSidebarVisible && "lg:flex",
+          )}
+        >
+          <Sidebar
+            toggleId={HIDE_SIDEBAR_ID}
+            toggleLabel="Hide sidebar"
+            onToggle={() => toggleSidebar(false)}
+          />
+        </aside>
 
-      <MenuDrawer isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
+        <MenuDrawer isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
 
-      <div className="flex min-w-0 flex-1 flex-col gap-2.5">
-        <TopBar
-          isSidebarVisible={isSidebarVisible}
-          showSidebarId={SHOW_SIDEBAR_ID}
-          onShowSidebar={() => toggleSidebar(true)}
-          onOpenMenu={() => setIsMenuOpen(true)}
-        />
-        <div ref={contentRef} className="flex flex-1 flex-col">
-          {children}
+        <div className="flex min-w-0 flex-1 flex-col gap-2.5">
+          <TopBar
+            isSidebarVisible={isSidebarVisible}
+            showSidebarId={SHOW_SIDEBAR_ID}
+            onShowSidebar={() => toggleSidebar(true)}
+            onOpenMenu={() => setIsMenuOpen(true)}
+          />
+          <div ref={contentRef} className="flex flex-1 flex-col">
+            {children}
+          </div>
         </div>
-      </div>
-    </AppWindow>
+      </AppWindow>
+    </CvViewerProvider>
   );
 };

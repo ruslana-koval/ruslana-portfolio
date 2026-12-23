@@ -26,13 +26,17 @@ const VARIANTS: Record<ButtonVariant, string> = {
     "glass-rim bg-glass bg-sheen text-ink shadow-glass-control backdrop-blur-control hover:bg-glass-thick hover:bg-sheen-thick hover:shadow-hover active:bg-state-pressed active:bg-none active:shadow-glass-track inactive:bg-glass-track inactive:before:bg-none inactive:before:bg-glass-edge",
 };
 
+/** Also used by links with their own behaviour, so they look the same. */
+export const getButtonClasses = (variant: ButtonVariant, className?: string) =>
+  classNames(BASE, VARIANTS[variant], className);
+
 /** Renders a link when `href` is set, otherwise a button. */
 export const Button = ({
   variant = "primary",
   className,
   ...props
 }: ButtonProps) => {
-  const classes = classNames(BASE, VARIANTS[variant], className);
+  const classes = getButtonClasses(variant, className);
 
   if (props.href !== undefined) {
     return <Link {...props} className={classes} />;
