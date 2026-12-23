@@ -94,7 +94,7 @@ export const CaseTag = ({
           className={classNames(
             "rounded-tag border border-current font-mulish text-badge font-bold tracking-wider uppercase",
             isSmall ? "px-3 py-1" : "px-3.5 py-2",
-            !isInherited && "text-case-accent",
+            !isInherited && "text-case-accent-text",
           )}
         >
           {children}

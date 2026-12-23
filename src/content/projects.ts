@@ -15,6 +15,8 @@ export type Project = {
   /** Mono line on the "See more" card: type / year. */
   cardMeta: string;
   description: string;
+  /** Longer text for search results and shared links. */
+  searchDescription: string;
   /** Plays on the cover. Without it the cover is a still picture. */
   coverVideo?: LoopVideoSource;
 };
@@ -31,6 +33,8 @@ export const PROJECTS: Project[] = [
     sidebarMeta: "SaaS · EdTech, 2026",
     cardMeta: "SaaS / EdTech / 2026",
     description: "A learning platform with Luna, an AI planner.",
+    searchDescription:
+      "LunaFlow case study: an online learning platform with Luna, an AI planner that helps students build a realistic study plan. From research to web and mobile UI.",
   },
   {
     slug: "courtspace",
@@ -38,6 +42,8 @@ export const PROJECTS: Project[] = [
     sidebarMeta: "Mobile app, 2025",
     cardMeta: "Mobile app / 2025",
     description: "Tennis court, coach and equipment booking",
+    searchDescription:
+      "CourtSpace case study: a mobile app concept for booking a tennis court, a coach and equipment in one place instead of through Telegram.",
     coverVideo: {
       src: `${CARD_VIDEOS}/courtspace.mp4`,
       poster: `${CARD_VIDEOS}/courtspace-poster.jpg`,
@@ -56,6 +62,8 @@ export const PROJECTS: Project[] = [
     sidebarMeta: "SaaS, 2025",
     cardMeta: "SaaS / 2025",
     description: "Real estate management SaaS",
+    searchDescription:
+      "Estateon case study: a SaaS concept for property management companies that keeps buildings, contracts, investors and income in one web app.",
   },
   {
     slug: "the-coat",
@@ -63,6 +71,8 @@ export const PROJECTS: Project[] = [
     sidebarMeta: "E-commerce, 2025",
     cardMeta: "E-commerce / 2025",
     description: "From marketplace to masterpiece",
+    searchDescription:
+      "The Coat case study: an unofficial redesign concept for a Ukrainian clothing store that sells complete styled looks instead of single items.",
     coverVideo: {
       src: `${CARD_VIDEOS}/the-coat.mp4`,
       poster: `${CARD_VIDEOS}/the-coat-poster.jpg`,
@@ -81,6 +91,8 @@ export const PROJECTS: Project[] = [
     sidebarMeta: "Mobile app, 2025",
     cardMeta: "Mobile app / 2025",
     description: "Mood-based music streaming",
+    searchDescription:
+      "Sono case study: an iOS music streaming concept where the feed adapts to your mood. Visual style, UI kit and a clickable prototype.",
     coverVideo: {
       src: `${CARD_VIDEOS}/sono.mp4`,
       poster: `${CARD_VIDEOS}/sono-poster.jpg`,

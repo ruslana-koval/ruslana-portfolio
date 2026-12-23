@@ -37,7 +37,7 @@ export const LocalTime = ({ className }: LocalTimeProps) => {
   return (
     <p
       className={classNames(
-        "flex items-center gap-2.5 text-label-caps whitespace-nowrap text-ink-secondary uppercase",
+        "flex items-center gap-2.5 text-label-caps whitespace-nowrap text-ink-muted uppercase",
         className,
       )}
     >

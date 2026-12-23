@@ -17,7 +17,11 @@ export const WorkSection = () => {
   );
 
   return (
-    <section aria-labelledby="work-title" className="flex flex-col gap-6">
+    <section
+      id="work"
+      aria-labelledby="work-title"
+      className="flex scroll-mt-6 flex-col gap-6"
+    >
       <Reveal className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1.5">
           <h2 id="work-title" className="text-h2">

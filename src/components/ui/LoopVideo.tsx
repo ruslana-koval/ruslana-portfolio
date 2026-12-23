@@ -17,9 +17,13 @@ const MOTION_OK = "(prefers-reduced-motion: no-preference)";
 /** Share of the video that must be on screen before it plays. */
 const VISIBLE_SHARE = 0.2;
 
+/** How far below or above the screen a video starts to load. */
+const LOAD_MARGIN = "50% 0px";
+
 /**
  * Silent looped video that plays only while it is on screen. There is no
- * `autoPlay`, because it makes the browser download every video at once.
+ * `autoPlay`, because it makes the browser download every video at once. Even
+ * the metadata waits until the video is close to the screen.
  * With reduced motion the browser skips the source and shows the poster. A
  * video without a poster still loads then, but stays on its first frame.
  */
@@ -64,10 +68,21 @@ export const LoopVideo = ({
       { threshold: VISIBLE_SHARE },
     );
     observer.observe(video);
+
+    const loadObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        video.preload = "metadata";
+        loadObserver.disconnect();
+      },
+      { rootMargin: LOAD_MARGIN },
+    );
+    loadObserver.observe(video);
     motionQuery.addEventListener("change", handleMotionChange);
 
     return () => {
       observer.disconnect();
+      loadObserver.disconnect();
       motionQuery.removeEventListener("change", handleMotionChange);
     };
   }, []);
@@ -78,7 +93,7 @@ export const LoopVideo = ({
       muted
       loop
       playsInline
-      preload="metadata"
+      preload="none"
       poster={poster}
       aria-label={label}
       aria-hidden={label ? undefined : true}

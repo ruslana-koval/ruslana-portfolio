@@ -12,7 +12,7 @@ import type { DesignSystemContent } from "@/content/cases/types";
 type DesignSystemSectionProps = DesignSystemContent;
 
 const LIBRARY_SIZES =
-  "(min-width: 1280px) 453px, (min-width: 768px) 50vw, 100vw";
+  "(min-width: 1080px) 453px, (min-width: 1024px) 65vw, (min-width: 810px) 50vw, 100vw";
 
 export const DesignSystemSection = ({
   intro,

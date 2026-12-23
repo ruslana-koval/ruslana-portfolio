@@ -4,7 +4,7 @@ import { useState, type CSSProperties, type ReactNode } from "react";
 import { PhotoLightbox } from "@/components/about/PhotoLightbox";
 import { PhotoTile } from "@/components/about/PhotoTile";
 import { Reveal } from "@/components/ui/Reveal";
-import { CLOUD_PHOTOS, type CloudPhoto, type VisiblePhoto } from "@/content/about";
+import { CLOUD_PHOTOS, type CloudPhoto } from "@/content/about";
 import { CLOUD_WIDTH, placeOnSphere } from "@/lib/photo-sphere";
 import { usePhotoSphere } from "@/lib/use-photo-sphere";
 
@@ -12,10 +12,6 @@ type PhotoCloudProps = {
   /** Text in the middle of the cloud. */
   children: ReactNode;
 };
-
-const VISIBLE_PHOTOS = CLOUD_PHOTOS.filter(
-  (photo): photo is VisiblePhoto => photo.file !== null,
-);
 
 const getRestPlace = (photo: CloudPhoto) => placeOnSphere(photo, 0, 0);
 
@@ -35,9 +31,9 @@ const getStyle = (photo: CloudPhoto) => {
 
 /** Photos turn around the text; on narrow screens they are a grid below it. */
 export const PhotoCloud = ({ children }: PhotoCloudProps) => {
-  const { rootRef, listRef } = usePhotoSphere(VISIBLE_PHOTOS);
+  const { rootRef, listRef } = usePhotoSphere(CLOUD_PHOTOS);
   const [opened, setOpened] = useState<{
-    photo: VisiblePhoto;
+    photo: CloudPhoto;
     origin: DOMRect;
   } | null>(null);
 
@@ -51,7 +47,7 @@ export const PhotoCloud = ({ children }: PhotoCloudProps) => {
         ref={listRef}
         className="grid grid-cols-3 items-center gap-4 @3xl:contents"
       >
-        {VISIBLE_PHOTOS.map((photo) => (
+        {CLOUD_PHOTOS.map((photo) => (
           <Reveal
             as="li"
             key={photo.file}

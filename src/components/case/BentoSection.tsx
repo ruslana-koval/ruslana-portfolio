@@ -60,10 +60,10 @@ export const BentoSection = ({
       </div>
       <div className="flex flex-col gap-4">
         <BentoTile className="aspect-[641/309]">
-          <MediaCard image={dock} className="size-full" />
+          <MediaCard isWide image={dock} className="size-full" />
         </BentoTile>
         <BentoTile className="aspect-[641/316]">
-          <MediaCard image={wallpaper} className="size-full" />
+          <MediaCard isWide image={wallpaper} className="size-full" />
         </BentoTile>
       </div>
     </div>

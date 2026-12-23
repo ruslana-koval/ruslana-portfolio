@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { CaseFigure } from "@/components/case/CaseFigure";
 import { CasePage } from "@/components/case/CasePage";
 import { ComparisonSection } from "@/components/case/ComparisonSection";
@@ -11,16 +10,18 @@ import { OverviewSection } from "@/components/case/OverviewSection";
 import { StatementQuote } from "@/components/case/StatementQuote";
 import { TextRows } from "@/components/case/TextRows";
 import { THE_COAT } from "@/content/cases/the-coat";
-import { getProject } from "@/content/projects";
+import { getProject, getProjectHref } from "@/content/projects";
 import { mulish, tinos } from "@/fonts/cases";
 import { classNames } from "@/lib/class-names";
+import { getPageMetadata } from "@/lib/page-metadata";
 
-const { title, description } = getProject(THE_COAT.slug);
+const project = getProject(THE_COAT.slug);
 
-export const metadata: Metadata = {
-  title: `${title} — Ruslana, Product Designer`,
-  description,
-};
+export const metadata = getPageMetadata({
+  title: `${project.title} — Ruslana, Product Designer`,
+  description: project.searchDescription,
+  path: getProjectHref(project),
+});
 
 const FONTS = classNames(mulish.variable, tinos.variable);
 

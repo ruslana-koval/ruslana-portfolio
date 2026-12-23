@@ -12,7 +12,7 @@ export const StatementQuote = ({ text, note, id }: StatementQuoteProps) => (
         {text}
       </h2>
       {note && (
-        <p className="font-mulish text-body-lg leading-relaxed font-medium text-case-accent">
+        <p className="font-mulish text-body-lg leading-relaxed font-medium text-case-accent-text">
           {note}
         </p>
       )}

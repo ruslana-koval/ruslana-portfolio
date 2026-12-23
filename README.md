@@ -13,6 +13,11 @@ npm run dev
 Open http://localhost:3000. Run `npm run lint` and `npm run build` before
 sharing a change. Project rules are in [CLAUDE.md](CLAUDE.md).
 
+## Deploy
+
+Set `SITE_URL` to the public address (see `.env.example`). Canonical links, the
+sitemap, robots.txt and the share image use it.
+
 ## Structure
 
 - `src/app`: routes, root layout, design tokens (`globals.css`)

@@ -4,13 +4,13 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { PHOTO_FOLDER } from "@/components/about/PhotoTile";
 import { Button } from "@/components/ui/Button";
-import { BEYOND_WORK, type VisiblePhoto } from "@/content/about";
+import { BEYOND_WORK, type CloudPhoto } from "@/content/about";
 import { EASE_CALM, prefersReducedMotion } from "@/lib/motion";
 
 const GROW_MS = 450;
 
 type PhotoLightboxProps = {
-  photo: VisiblePhoto;
+  photo: CloudPhoto;
   /** Where the tile was on screen. The photo grows out of it. */
   origin: DOMRect;
   onClose: () => void;
@@ -32,7 +32,7 @@ export const PhotoLightbox = ({
 
     dialog.showModal();
 
-    if (!prefersReducedMotion()) {
+    const grow = () => {
       const end = image.getBoundingClientRect();
       const x = origin.x + origin.width / 2 - (end.x + end.width / 2);
       const y = origin.y + origin.height / 2 - (end.y + end.height / 2);
@@ -41,9 +41,18 @@ export const PhotoLightbox = ({
         [{ transform: from }, { transform: "none" }],
         { duration: GROW_MS, easing: EASE_CALM },
       );
+    };
+
+    // The photo has no size until it is loaded.
+    if (!prefersReducedMotion()) {
+      if (image.complete) grow();
+      else image.addEventListener("load", grow, { once: true });
     }
 
-    return () => dialog.close();
+    return () => {
+      image.removeEventListener("load", grow);
+      dialog.close();
+    };
   }, [origin]);
 
   return (

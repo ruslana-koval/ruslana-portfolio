@@ -43,7 +43,7 @@ export const SearchTrigger = () => {
         </span>
         <kbd
           aria-hidden="true"
-          className="hidden rounded-tile bg-glass-track px-1.5 py-0.5 font-sans text-caption text-ink-secondary lg:block"
+          className="hidden rounded-tile bg-glass-track px-1.5 py-0.5 font-sans text-caption text-ink-muted lg:block"
         >
           {hint}
         </kbd>

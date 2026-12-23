@@ -7,7 +7,7 @@ import { classNames } from "@/lib/class-names";
 
 type HeroIntroProps = HeroIntroContent;
 
-const SIZES = "(min-width: 1440px) 1086px, 100vw";
+const SIZES = "(min-width: 1440px) 1086px, (min-width: 640px) 100vw, 150vw";
 
 /** Places on the picture where the notes do not cover the device. */
 const NOTE_POSITIONS: Record<HeroNote["position"], string> = {
@@ -40,7 +40,7 @@ export const HeroIntro = ({
       <dl className="flex justify-between gap-4 px-2 @3xl:px-0">
         {meta.map(({ label, value }) => (
           <div key={label} className="flex flex-col gap-1">
-            <dt className="text-caption text-on-cover-meta">{label}</dt>
+            <dt className="text-caption text-on-cover">{label}</dt>
             <dd className="text-body leading-tight font-medium">{value}</dd>
           </div>
         ))}

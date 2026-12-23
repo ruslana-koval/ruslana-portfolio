@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { CasePage } from "@/components/case/CasePage";
 import { FeatureCardsSection } from "@/components/case/FeatureCardsSection";
 import { MediaTextSection } from "@/components/case/MediaTextSection";
@@ -7,16 +6,18 @@ import { OverviewSection } from "@/components/case/OverviewSection";
 import { TopicFigureSection } from "@/components/case/TopicFigureSection";
 import { TopicsSection } from "@/components/case/TopicsSection";
 import { ESTATEON } from "@/content/cases/estateon";
-import { getProject } from "@/content/projects";
+import { getProject, getProjectHref } from "@/content/projects";
 import { montserrat, mulish } from "@/fonts/cases";
 import { classNames } from "@/lib/class-names";
+import { getPageMetadata } from "@/lib/page-metadata";
 
-const { title, description } = getProject(ESTATEON.slug);
+const project = getProject(ESTATEON.slug);
 
-export const metadata: Metadata = {
-  title: `${title} — Ruslana, Product Designer`,
-  description,
-};
+export const metadata = getPageMetadata({
+  title: `${project.title} — Ruslana, Product Designer`,
+  description: project.searchDescription,
+  path: getProjectHref(project),
+});
 
 const FONTS = classNames(montserrat.variable, mulish.variable);
 

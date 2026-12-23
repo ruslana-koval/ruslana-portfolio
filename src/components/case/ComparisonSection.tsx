@@ -28,7 +28,7 @@ export const ComparisonSection = ({ intro, cards }: ComparisonSectionProps) => (
             <h3
               className={classNames(
                 "font-mulish text-badge font-bold tracking-wider uppercase",
-                isAfter ? "text-case-accent" : "text-ink-secondary",
+                isAfter ? "text-case-accent-text" : "text-ink-secondary",
               )}
             >
               {label}

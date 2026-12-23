@@ -102,9 +102,9 @@ export const LANGUAGES = {
 export type PhotoDepth = "front" | "near" | "middle" | "far";
 
 export type CloudPhoto = {
-  /** File in /public/images/about/. `null` hides the tile. */
-  file: string | null;
-  /** What the photo shows. Fill it in together with `file`. */
+  /** File in /public/images/about/. */
+  file: string;
+  /** What the photo shows. */
   alt: string;
   /** Place and size in the Figma cloud, in pixels. */
   x: number;
@@ -118,8 +118,6 @@ export type CloudPhoto = {
   focusY?: number;
 };
 
-export type VisiblePhoto = CloudPhoto & { file: string };
-
 export const BEYOND_WORK = {
   title: "Beyond work",
   text: "I will always choose an hour-long walk over a taxi, and the mountains over the sea. I draw energy from travel and live concerts; I attend Pilates three times a week, and at home, a collection of cute mugs, a fluffy cat, and a growing stack of books for my future library await me.",
@@ -127,10 +125,6 @@ export const BEYOND_WORK = {
   chips: ["Mountains > sea", "Pilates", "Concerts", "Cat & books"],
 };
 
-/*
- * TODO: photo 09. Drop a file into /public/images/about/, then set `file`
- * (for example "photo-09.jpg") and `alt` here. The tile appears by itself.
- */
 export const CLOUD_PHOTOS: CloudPhoto[] = [
   // 01
   { file: "photo-01.jpg", alt: "Home desk under wall shelves full of books", x: 96, y: 40, width: 120, height: 150, depth: "front", rotation: -3 },
@@ -148,8 +142,6 @@ export const CLOUD_PHOTOS: CloudPhoto[] = [
   { file: "photo-07.jpg", alt: "Garden with cacti and a sun umbrella below a rocky mountain", x: 34, y: 220, width: 96, height: 80, depth: "near", rotation: 2 },
   // 08
   { file: "photo-08.jpg", alt: "Ruslana in front of the Fountain of Neptune in Florence", x: 150, y: 300, width: 130, height: 170, depth: "far", rotation: -2 },
-  // 09
-  { file: null, alt: "", x: 330, y: 420, width: 110, height: 80, depth: "far", rotation: 2 },
   // 10
   { file: "photo-10.jpg", alt: "Grey cat in a hoodie by a Christmas tree", x: 600, y: 440, width: 100, height: 130, depth: "far", rotation: -3 },
   // 11

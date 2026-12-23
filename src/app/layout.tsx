@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { AppShell } from "@/components/layout/AppShell";
 import { getSearchIndex } from "@/content/search";
+// Only the small list of case fonts; a file loads when a case uses it. Links to
+// the cases preload this list, and the browser warns if the page ignores it.
+import "@/fonts/cases";
 import { inter } from "@/fonts/site";
+import { SITE_URL } from "@/lib/site-url";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Ruslana — Product Designer",
-  description: "Portfolio of Ruslana, a product designer.",
+  metadataBase: new URL(SITE_URL),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ExperimentsGallery } from "@/components/experiments/ExperimentsGallery";
 import { FilteredExperiments } from "@/components/experiments/FilteredExperiments";
 import { ContentCard } from "@/components/layout/ContentCard";
 import { EXPERIMENTS_PAGE } from "@/content/experiments";
+import { getPageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata = getPageMetadata({
   title: "Experiments — Ruslana, Product Designer",
   description: EXPERIMENTS_PAGE.intro,
-};
+  path: "/experiments",
+});
 
 export default function ExperimentsPage() {
   const { eyebrow, titleLines, intro } = EXPERIMENTS_PAGE;

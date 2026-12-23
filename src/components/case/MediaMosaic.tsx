@@ -43,6 +43,7 @@ export const MediaMosaic = ({
         )}
       >
         <MediaCard
+          isWide
           image={wide}
           className="aspect-[483/317] @sm:col-span-2 @2xl:aspect-auto"
         />
@@ -50,6 +51,7 @@ export const MediaMosaic = ({
           <MediaCard
             key={image.src}
             image={image}
+            isWide={isStacked}
             tag={tag}
             isTagTight={!isStacked}
             tagVariant={tagVariant}

@@ -11,7 +11,8 @@ type CaseHeroProps = {
   poster?: HeroPosterContent;
 };
 
-const SIZES = "(min-width: 1440px) 1144px, 100vw";
+// On phones the frame is a square, so a wide picture runs past its sides.
+const SIZES = "(min-width: 1440px) 1144px, (min-width: 640px) 100vw, 150vw";
 
 export const CaseHero = ({ image, caption, poster }: CaseHeroProps) => (
   <figure

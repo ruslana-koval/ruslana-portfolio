@@ -293,10 +293,10 @@ export const THE_COAT: TheCoatStudy = {
         tag: "Palette",
         swatches: [
           { name: "Text", value: "#646566", isDark: true },
-          { name: "Accent", value: "#A5B8CB", isDark: true },
+          { name: "Accent", value: "#A5B8CB", isDark: false },
           { name: "White", value: "#FFFFFF", isDark: false },
           { name: "Surface", value: "#EAEAEA", isDark: false },
-          { name: "Deep blue", value: "#7190AE", isDark: true },
+          { name: "Deep blue", value: "#7190AE", isDark: false },
         ],
       },
     },

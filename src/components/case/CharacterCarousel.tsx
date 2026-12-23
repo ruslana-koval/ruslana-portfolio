@@ -94,7 +94,7 @@ export const CharacterCarousel = ({
           })}
         </div>
 
-        <div className="mt-6 flex items-center justify-center gap-4">
+        <div className="mt-6 flex items-center justify-center max-md:-mx-1 md:gap-4">
           <IconButton
             icon="chevron-left"
             label={previousLabel}
@@ -102,7 +102,7 @@ export const CharacterCarousel = ({
             onClick={() => move(-1)}
             className={classNames(ARROW, "z-20 md:left-[calc(50%-10.75rem)]")}
           />
-          <div className="flex">
+          <div className="flex min-w-0">
             {states.map(({ id, title }, index) => {
               const isActive = index === activeIndex;
 
@@ -113,7 +113,7 @@ export const CharacterCarousel = ({
                   aria-label={title}
                   aria-current={isActive}
                   onClick={() => goToIndex(index)}
-                  className="flex h-11 min-w-6 cursor-pointer items-center justify-center rounded-pill px-0.75 md:h-6 md:min-w-0"
+                  className="flex h-11 w-11 min-w-6 cursor-pointer items-center justify-center rounded-pill px-0.75 lg:h-6 lg:w-auto lg:min-w-0"
                 >
                   <span
                     className={classNames(

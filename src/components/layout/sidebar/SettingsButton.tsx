@@ -4,7 +4,7 @@ import { useId } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { Tooltip } from "@/components/ui/Tooltip";
 
-/** TODO: open the settings popover (Figma node 23:1449) once it is in scope. */
+/** Not active yet. The popover is in Figma, node 23:1449. */
 export const SettingsButton = () => {
   const tooltipId = useId();
 

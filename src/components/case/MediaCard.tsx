@@ -19,10 +19,18 @@ type MediaCardProps = {
   /** For a picture that is unclear without its tag, like a heatmap. */
   isTagAlwaysVisible?: boolean;
   tagVariant?: CaseTagVariant;
+  /** Wider than half of the page: loads a larger picture. */
+  isWide?: boolean;
   className?: string;
 };
 
-const SIZES = "(min-width: 1280px) 480px, (min-width: 768px) 50vw, 100vw";
+/*
+ * Two columns on wide screens. Around 1024px the sidebar takes its place, so
+ * the cards stand one under another there, as on phones.
+ */
+const COLUMN_SIZES =
+  "(min-width: 1080px) 480px, (min-width: 1024px) 65vw, (min-width: 810px) 50vw, 100vw";
+const WIDE_SIZES = "(min-width: 1080px) 640px, 100vw";
 
 /** Rounded picture or video with its caption in a glass tag. */
 export const MediaCard = ({
@@ -34,8 +42,10 @@ export const MediaCard = ({
   isTagCaption = false,
   isTagAlwaysVisible = false,
   tagVariant,
+  isWide = false,
   className,
 }: MediaCardProps) => {
+  const sizes = isWide ? WIDE_SIZES : COLUMN_SIZES;
   const { video, ...still } = image;
 
   return (
@@ -50,12 +60,12 @@ export const MediaCard = ({
       )}
     >
       {video ? (
-        <CoverVideo video={video} image={still} sizes={SIZES} />
+        <CoverVideo video={video} image={still} sizes={sizes} />
       ) : (
         <Image
           {...still}
           alt={still.alt}
-          sizes={SIZES}
+          sizes={sizes}
           className="size-full object-cover"
         />
       )}

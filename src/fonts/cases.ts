@@ -1,6 +1,6 @@
 /**
  * Fonts used only inside case studies. Import what a case needs in that case's
- * route, never in the root layout, and put its `.variable` on the case wrapper.
+ * route and put its `.variable` on the case wrapper, never on the root layout.
  *
  * `preload: false` because next/font preloads every font declared in an
  * imported module, so one case would otherwise download the fonts of all cases.

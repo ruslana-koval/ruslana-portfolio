@@ -160,16 +160,6 @@ const EXPERIMENTS: Experiment[] = [
     },
     size: "normal",
   },
-  {
-    slug: "clip-from-work",
-    title: "Placeholder: clip from work",
-    text: "Replace with a short clip you can show publicly.",
-    tags: ["Work"],
-    year: 2026,
-    media: { type: "video", src: "/experiments/clip-from-work.mp4" },
-    size: "normal",
-    draft: true,
-  },
 ];
 
 /** Unknown or missing `?tag=` values show everything. */

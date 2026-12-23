@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { BookingFlowSection } from "@/components/case/BookingFlowSection";
 import { CasePage } from "@/components/case/CasePage";
 import { ChatAuditSection } from "@/components/case/ChatAuditSection";
@@ -13,16 +12,18 @@ import { StatementPanel } from "@/components/case/StatementPanel";
 import { StoryPanel } from "@/components/case/StoryPanel";
 import { SystemStatesSection } from "@/components/case/SystemStatesSection";
 import { COURTSPACE } from "@/content/cases/courtspace";
-import { getProject } from "@/content/projects";
+import { getProject, getProjectHref } from "@/content/projects";
 import { jetbrainsMono, mulish, oswald } from "@/fonts/cases";
 import { classNames } from "@/lib/class-names";
+import { getPageMetadata } from "@/lib/page-metadata";
 
-const { title, description } = getProject(COURTSPACE.slug);
+const project = getProject(COURTSPACE.slug);
 
-export const metadata: Metadata = {
-  title: `${title} — Ruslana, Product Designer`,
-  description,
-};
+export const metadata = getPageMetadata({
+  title: `${project.title} — Ruslana, Product Designer`,
+  description: project.searchDescription,
+  path: getProjectHref(project),
+});
 
 const FONTS = classNames(
   jetbrainsMono.variable,

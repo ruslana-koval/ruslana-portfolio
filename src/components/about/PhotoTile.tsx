@@ -1,9 +1,9 @@
 import type { CSSProperties, MouseEvent } from "react";
 import Image from "next/image";
-import type { VisiblePhoto } from "@/content/about";
+import type { CloudPhoto } from "@/content/about";
 
 type PhotoTileProps = {
-  photo: VisiblePhoto;
+  photo: CloudPhoto;
   onOpen: (event: MouseEvent<HTMLButtonElement>) => void;
 };
 

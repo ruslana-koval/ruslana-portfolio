@@ -18,12 +18,12 @@ export const OutcomeSection = ({
   <CaseSection className="gap-14 @3xl:gap-33">
     <TextBlock {...solution} className="max-w-118 @3xl:ml-40" />
     <div className={classNames(FULL_BLEED, "grid @2xl:grid-cols-2")}>
-      <MediaCard image={image} className={TILE} />
+      <MediaCard isWide image={image} className={TILE} />
       <div className="flex items-center justify-center px-5 py-14 sm:px-10">
         <TextBlock {...value} className="max-w-109" />
       </div>
       {closing.map((picture) => (
-        <MediaCard key={picture.src} image={picture} className={TILE} />
+        <MediaCard key={picture.src} isWide image={picture} className={TILE} />
       ))}
     </div>
   </CaseSection>

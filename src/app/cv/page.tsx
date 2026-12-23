@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
 import { CvActions } from "@/components/cv/CvActions";
 import { CvDocument } from "@/components/cv/CvDocument";
 import { ContentCard } from "@/components/layout/ContentCard";
 import { PROFILE, RESUME } from "@/content/site";
+import { getPageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata = getPageMetadata({
   title: "Resume — Ruslana, Product Designer",
   description: `CV of ${PROFILE.fullName}, product designer.`,
-};
+  path: "/cv",
+});
 
 export default function CvPage() {
   return (

@@ -24,6 +24,7 @@
 
   /* Case colours: values are set per case in `[data-case]` below. */
   --color-case-accent: var(--case-accent);
+  --color-case-accent-text: var(--case-accent-text, var(--case-accent));
   --color-case-accent-soft: var(--case-accent-soft);
   --color-case-accent-line: var(--case-accent-line);
   --color-case-accent-surface: var(--case-accent-surface);
@@ -65,7 +66,7 @@
   --color-ink: #1d1d1f; /* text/primary */
   --color-ink-body: #3d3d40; /* case tags, lists */
   --color-ink-muted: #5f5f64; /* case labels, captions */
-  --color-ink-secondary: #6e6e73;
+  --color-ink-secondary: #69696e; /* #6e6e73 in Figma: just under AA on tinted cards */
   --color-ink-tertiary: #a1a1a6; /* 2.6:1 on white: decorative text only */
   --color-ink-inverse: #ffffff;
   --color-ink-faded: #6e6e6e; /* large text on dark pages only */
@@ -78,7 +79,7 @@
   --color-state-hover: rgb(0 0 0 / 0.04);
   --color-state-pressed: rgb(0 0 0 / 0.08);
   --color-state-disabled: rgb(118 118 128 / 0.16); /* state/disabled-fill */
-  --color-focus-ring: rgb(10 132 255 / 0.45);
+  --color-focus-ring: #0a84ff; /* solid: 3:1 on white and on the window */
 
   /* Status */
   --color-success: #18733a; /* status/success-fg */
@@ -117,12 +118,12 @@
 
   /* Dark glass over images: raw values in Figma, no variables */
   --color-glass-caption: rgb(10 10 10 / 0.42);
-  --color-glass-cover: rgb(10 10 10 / 0.38);
+  --color-glass-cover: rgb(10 10 10 / 0.66); /* 0.38 in Figma: too light for text over light covers */
   --color-glass-dark-rim: rgb(255 255 255 / 0.16);
   --color-glass-arrow: rgb(255 255 255 / 0.2);
   --color-glass-poster: rgb(255 255 255 / 0.08);
   --color-cover-backdrop: #171717;
-  --color-on-cover-meta: rgb(255 255 255 / 0.7);
+  --color-on-cover-meta: rgb(255 255 255 / 0.78); /* 0.7 in Figma: under AA on light covers */
   --color-on-cover: rgb(255 255 255 / 0.85);
 
   /* Radii */
@@ -539,6 +540,7 @@
 
 [data-case="the-coat"] {
   --case-accent: #7190ae;
+  --case-accent-text: #4c6a88; /* accent for small text, 4.5:1 on the board */
   --case-accent-soft: #a5b8cb;
   --case-ink: #646566;
   --case-board: #eaeaea;
@@ -547,6 +549,7 @@
 
 [data-case="estateon"] {
   --case-accent: #7190ae;
+  --case-accent-text: #4c6a88; /* accent for small text, 4.5:1 on the board */
   --case-ink: #000000;
   --case-board: #f9f9f9;
 }
@@ -555,7 +558,7 @@
   --case-accent: #f5a026;
   --case-ember: #e8590c;
   --color-line-faint: rgb(255 255 255 / 0.08);
-  --color-ink-faded: rgb(255 255 255 / 0.42);
+  --color-ink-faded: rgb(255 255 255 / 0.5);
 }
 
 /* Slightly smaller radius for the large cards of a case. */

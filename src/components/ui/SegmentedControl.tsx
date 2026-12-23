@@ -83,7 +83,7 @@ export const SegmentedControl = <Value extends string>({
               aria-pressed={isSelected}
               onClick={() => onChange(option.value)}
               className={classNames(
-                "h-11 rounded-pill transition duration-select ease-out motion-safe:active:scale-98 lg:h-9",
+                "h-11 rounded-pill max-lg:min-w-11 transition duration-select ease-out motion-safe:active:scale-98 lg:h-9",
                 look.option,
                 isSelected
                   ? classNames(look.selected, "font-semibold")

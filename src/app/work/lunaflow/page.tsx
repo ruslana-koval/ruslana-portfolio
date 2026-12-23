@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { CaseFigure } from "@/components/case/CaseFigure";
 import { CasePage } from "@/components/case/CasePage";
 import { CharacterSection } from "@/components/case/CharacterSection";
@@ -15,14 +14,16 @@ import { SummarySection } from "@/components/case/SummarySection";
 import { TestingSection } from "@/components/case/TestingSection";
 import { ToolsSection } from "@/components/case/ToolsSection";
 import { LUNAFLOW } from "@/content/cases/lunaflow";
-import { getProject } from "@/content/projects";
+import { getProject, getProjectHref } from "@/content/projects";
+import { getPageMetadata } from "@/lib/page-metadata";
 
-const { title, description } = getProject(LUNAFLOW.slug);
+const project = getProject(LUNAFLOW.slug);
 
-export const metadata: Metadata = {
-  title: `${title} — Ruslana, Product Designer`,
-  description,
-};
+export const metadata = getPageMetadata({
+  title: `${project.title} — Ruslana, Product Designer`,
+  description: project.searchDescription,
+  path: getProjectHref(project),
+});
 
 export default function LunaFlowPage() {
   return (
