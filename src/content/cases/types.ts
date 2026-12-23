@@ -113,11 +113,6 @@ export type ResearchContent = {
     tag: string;
     title: string;
     text: string;
-    /** A few stories from the board as real text. */
-    stories: {
-      label: string;
-      items: Array<{ tag: string; text: string }>;
-    };
     board: CaptionedImage;
   };
 };
