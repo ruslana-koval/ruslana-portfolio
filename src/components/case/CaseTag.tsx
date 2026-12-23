@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { GlassCaption } from "@/components/ui/GlassCaption";
 import { ACTIVE_LENS } from "@/components/ui/active-lens";
+import { MEDIA_CAPTION } from "@/components/ui/media-caption";
 import { classNames } from "@/lib/class-names";
 
 export type CaseTagVariant = "glass" | "dark" | "mono" | "plain" | "outline";
@@ -23,7 +24,10 @@ type CaseTagProps = {
   className?: string;
 };
 
-/** Topic of a section or a card, in a glass pill by default. Not interactive. */
+/**
+ * Topic of a section or a card, in a glass pill by default. Not interactive.
+ * On a picture the pill shows only while the picture is hovered or focused.
+ */
 export const CaseTag = ({
   children,
   isSmall = false,
@@ -89,6 +93,7 @@ export const CaseTag = ({
       <span
         className={classNames(
           ACTIVE_LENS,
+          MEDIA_CAPTION,
           "max-w-full rounded-pill px-3.75 py-2 text-ink-body backdrop-blur-control",
           isCaption && "text-caption font-medium",
           !isCaption && (isSmall ? "text-body-sm" : "text-body"),
