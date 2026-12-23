@@ -21,6 +21,7 @@ export type CaseSectionId =
   | "solution"
   | "mobile"
   | "design-system"
+  | "landing"
   | "results"
   | "idea"
   | "ui-kit"
@@ -446,6 +447,14 @@ export type EditorialIntro = {
 
 export type TextBlockContent = { title: string; paragraphs: string[] };
 
+/** Paragraph that opens with its topic in bold. */
+export type LabelledParagraph = { label: string; text: string };
+
+export type TopicContent = {
+  title: string;
+  paragraphs: Array<string | LabelledParagraph>;
+};
+
 export type StatementQuoteContent = { text: string; note?: string };
 
 export type ComparisonContent = {
@@ -550,5 +559,34 @@ export type SonoStudy = CaseStudy & {
     cards: GlowCardContent[];
     nextSteps: { title: string; items: NumberedCard[] };
   };
+  otherProjects: OtherProjectsContent;
+};
+
+export type FeatureCardContent = TopicContent & {
+  image: CaseMedia;
+  /**
+   * `wide` puts the picture next to the text and takes the whole row.
+   * `bleed` runs the picture to the edges of the card.
+   */
+  layout: "wide" | "bleed" | "inset";
+};
+
+export type TopicFigureContent = { intro: TopicContent; figure: FigureContent };
+
+export type MediaTextContent = TopicContent & {
+  image: CaseImage;
+  isImageFirst?: boolean;
+};
+
+export type EstateonStudy = CaseStudy & {
+  logo: CaseImage;
+  overview: OverviewContent & { wordmark: CaseImage };
+  brief: TopicContent[];
+  features: FeatureCardContent[];
+  solution: TopicFigureContent;
+  interface: MediaTextContent[];
+  designSystem: TopicFigureContent;
+  landing: TopicFigureContent;
+  value: TopicContent[];
   otherProjects: OtherProjectsContent;
 };

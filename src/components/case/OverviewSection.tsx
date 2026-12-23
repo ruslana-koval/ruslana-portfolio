@@ -7,7 +7,7 @@ import { classNames } from "@/lib/class-names";
 
 type OverviewSectionProps = OverviewContent & {
   logo?: CaseImage;
-  /** Name of the product as a picture. Replaces the logo and the title. */
+  /** Name of the product as a picture. Replaces the title. */
   wordmark?: CaseImage;
   tagVariant?: CaseTagVariant;
   /** Font of the text, when it differs from the rest of the site. */
@@ -29,8 +29,9 @@ export const OverviewSection = ({
       <Reveal className="flex flex-col items-start gap-3">
         <CaseTag variant={tagVariant}>{tag}</CaseTag>
         {wordmark ? (
-          <h1>
-            <Image {...wordmark} alt={title} />
+          <h1 className="flex max-w-full items-center gap-3.5">
+            {logo && <Image {...logo} alt={logo.alt} className="size-14" />}
+            <Image {...wordmark} alt={title} className="min-w-0" />
           </h1>
         ) : (
           <div className="flex items-center gap-4">

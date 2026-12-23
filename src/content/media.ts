@@ -22,3 +22,14 @@ export type LoopVideoSource = {
     rotation?: number;
   };
 };
+
+/** Video that shows only the part of its frame that is visible in Figma. */
+export const getCroppedVideo = (
+  folder: string,
+  name: string,
+  crop: Region,
+): LoopVideoSource => ({
+  src: `${folder}/${name}.mp4`,
+  poster: `${folder}/${name}-poster.jpg`,
+  screen: { x: 0, y: 0, width: 100, height: 100, crop },
+});

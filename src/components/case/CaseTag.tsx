@@ -4,7 +4,13 @@ import { ACTIVE_LENS } from "@/components/ui/active-lens";
 import { MEDIA_CAPTION } from "@/components/ui/media-caption";
 import { classNames } from "@/lib/class-names";
 
-export type CaseTagVariant = "glass" | "dark" | "mono" | "plain" | "outline";
+export type CaseTagVariant =
+  | "glass"
+  | "dark"
+  | "mono"
+  | "plain"
+  | "quiet"
+  | "outline";
 
 type CaseTagProps = {
   children: ReactNode;
@@ -18,6 +24,7 @@ type CaseTagProps = {
   /**
    * `dark` and `mono` are for dark pages; `mono` is plain accent text.
    * `plain` is accent text in the font of the page.
+   * `quiet` is grey text in Montserrat.
    * `outline` is a thin frame with small capitals.
    */
   variant?: CaseTagVariant;
@@ -67,12 +74,25 @@ export const CaseTag = ({
     );
   }
 
+  if (variant === "quiet") {
+    return (
+      <p
+        className={classNames(
+          "font-montserrat text-note text-ink-secondary",
+          className,
+        )}
+      >
+        {children}
+      </p>
+    );
+  }
+
   if (variant === "outline") {
     return (
       <p className={classNames("flex", className)}>
         <span
           className={classNames(
-            "border border-current font-mulish text-badge font-bold tracking-wider uppercase",
+            "rounded-tag border border-current font-mulish text-badge font-bold tracking-wider uppercase",
             isSmall ? "px-3 py-1" : "px-3.5 py-2",
             !isInherited && "text-case-accent",
           )}

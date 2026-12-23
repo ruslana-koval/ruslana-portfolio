@@ -1,5 +1,5 @@
 import type { SonoStudy } from "@/content/cases/types";
-import type { LoopVideoSource, Region } from "@/content/media";
+import { getCroppedVideo, type Region } from "@/content/media";
 
 const IMAGES = "/images/sono";
 const VIDEOS = "/videos/sono";
@@ -9,12 +9,8 @@ const PHONE_SIZE = { width: 891, height: 1869 } as const;
 /** Rounded from 23.42px in Figma. */
 const ICON_SIZE = { width: 23, height: 23 } as const;
 
-/** Video that shows only the part of its frame that is visible in Figma. */
-const croppedVideo = (name: string, crop: Region): LoopVideoSource => ({
-  src: `${VIDEOS}/${name}.mp4`,
-  poster: `${VIDEOS}/${name}-poster.jpg`,
-  screen: { x: 0, y: 0, width: 100, height: 100, crop },
-});
+const croppedVideo = (name: string, crop: Region) =>
+  getCroppedVideo(VIDEOS, name, crop);
 
 export const SONO: SonoStudy = {
   slug: "sono",

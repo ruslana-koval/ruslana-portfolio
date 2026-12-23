@@ -142,6 +142,7 @@
   --radius-shell: 1.5rem;
   --radius-cover-panel: 1.75rem;
   --radius-cover: 2.5rem;
+  --radius-tag: 0; /* thin frame around a case tag */
 
   /* Layout sizes measured on the Home frame */
   --container-window: 87.5rem;
@@ -169,6 +170,7 @@
   --shadow-arrow: 0 4px 12px rgb(0 0 0 / 0.25);
   --shadow-step: 0 8px 20px -12px rgb(0 0 0 / 0.12);
   --shadow-snippet: 0 8px 24px rgb(26 26 51 / 0.08);
+  --shadow-media: 0 2.667px 12px rgb(0 0 0 / 0.1);
   --shadow-photo: 0 10px 24px rgb(0 0 0 / 0.14);
   --shadow-overlay: -1px 2px 11.4px rgb(0 0 0 / 0.25);
   --shadow-overlay-soft: -1px 2px 11.4px rgb(0 0 0 / 0.08);
@@ -368,6 +370,10 @@
   --text-h3--letter-spacing: -0.015em;
   --text-h3--font-weight: 600;
 
+  --text-topic: 1.5rem; /* title/H2 of Estateon, set in Montserrat */
+  --text-topic--line-height: 1.2;
+  --text-topic--font-weight: 600;
+
   --text-statement: 1.375rem;
   --text-statement--line-height: 1.35;
   --text-statement--font-weight: 500;
@@ -539,6 +545,12 @@
   --case-board-line: #cfcfcf;
 }
 
+[data-case="estateon"] {
+  --case-accent: #7190ae;
+  --case-ink: #000000;
+  --case-board: #f9f9f9;
+}
+
 [data-case="sono"] {
   --case-accent: #f5a026;
   --case-ember: #e8590c;
@@ -553,6 +565,13 @@
 
 [data-corners="compact"] {
   --radius-cover: 1.5rem;
+}
+
+/* Cards of a light SaaS case. */
+[data-corners="tight"] {
+  --radius-cover: 1rem;
+  --radius-content: 1.1875rem;
+  --radius-tag: 1rem;
 }
 
 /* Case with sharp edges: the shared pictures and cards lose their radius. */
