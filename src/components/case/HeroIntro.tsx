@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Glow } from "@/components/case/Glow";
 import { CoverVideo } from "@/components/ui/CoverVideo";
+import { Reveal } from "@/components/ui/Reveal";
 import type { HeroIntroContent, HeroNote } from "@/content/cases/types";
 import { classNames } from "@/lib/class-names";
 
@@ -74,7 +75,8 @@ export const HeroIntro = ({
         </div>
         <ul className="mt-3 grid gap-3 @2xl:grid-cols-3 @5xl:mt-0 @5xl:block">
           {notes.map(({ position, title: noteTitle, text }) => (
-            <li
+            <Reveal
+              as="li"
               key={noteTitle}
               className={classNames(
                 "flex flex-col gap-2 rounded-panel border border-glass-dark-rim bg-glass-poster px-5 pt-4 pb-4.5 backdrop-blur-cover @5xl:absolute @5xl:w-65.5",
@@ -87,7 +89,7 @@ export const HeroIntro = ({
               <p className="text-body-sm leading-normal text-on-cover">
                 {text}
               </p>
-            </li>
+            </Reveal>
           ))}
         </ul>
       </div>

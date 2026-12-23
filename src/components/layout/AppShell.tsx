@@ -7,6 +7,7 @@ import { MenuDrawer } from "@/components/layout/MenuDrawer";
 import { Sidebar } from "@/components/layout/sidebar/Sidebar";
 import { TopBar } from "@/components/layout/TopBar";
 import { classNames } from "@/lib/class-names";
+import { useRouteFade } from "@/lib/use-route-fade";
 
 const SHOW_SIDEBAR_ID = "show-sidebar";
 const HIDE_SIDEBAR_ID = "hide-sidebar";
@@ -19,6 +20,7 @@ type AppShellProps = {
 export const AppShell = ({ children }: AppShellProps) => {
   const [isSidebarVisible, setIsSidebarVisible] = useState(true);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const contentRef = useRouteFade<HTMLDivElement>();
 
   // The pressed button disappears, so move focus to the one that undoes it.
   const toggleSidebar = (isVisible: boolean) => {
@@ -53,7 +55,9 @@ export const AppShell = ({ children }: AppShellProps) => {
           onShowSidebar={() => toggleSidebar(true)}
           onOpenMenu={() => setIsMenuOpen(true)}
         />
-        {children}
+        <div ref={contentRef} className="flex flex-1 flex-col">
+          {children}
+        </div>
       </div>
     </AppWindow>
   );

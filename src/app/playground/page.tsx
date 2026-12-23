@@ -129,7 +129,7 @@ export default function PlaygroundPage() {
         title="Sidebar parts"
         note="In the real sidebar the highlight follows the current page."
       >
-        <div className="grid gap-6 rounded-card bg-window p-4 sm:grid-cols-2 sm:p-6">
+        <div className="isolate grid gap-6 rounded-card bg-window p-4 sm:grid-cols-2 sm:p-6">
           <div className="flex max-w-sidebar flex-col gap-2">
             <ProfileCard />
             <NavItem entry={workEntry} isActive />

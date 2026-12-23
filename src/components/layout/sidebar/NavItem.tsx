@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ACTIVE_LENS, IDLE_ROW } from "@/components/ui/active-lens";
+import { IDLE_ROW } from "@/components/ui/active-lens";
 import { Icon } from "@/components/ui/Icon";
+import { SlidingLens } from "@/components/ui/SlidingLens";
 import type { NavAccent, NavEntry } from "@/content/site";
 import { classNames } from "@/lib/class-names";
 
@@ -20,6 +21,7 @@ const ACCENTS: Record<NavAccent, string> = {
 const ROW =
   "flex h-11 w-full items-center gap-2.5 rounded-control pr-3 pl-2.25 text-body transition duration-select ease-out motion-safe:active:scale-98 lg:h-9";
 
+/** Place it in an `isolate` group, see `SlidingLens`. */
 export const NavItem = ({ entry, isActive = false }: NavItemProps) => {
   const { label, href, icon, accent, isExternal } = entry;
 
@@ -39,19 +41,24 @@ export const NavItem = ({ entry, isActive = false }: NavItemProps) => {
   );
 
   return (
-    <Link
-      href={href}
-      aria-current={isActive ? "page" : undefined}
-      target={isExternal ? "_blank" : undefined}
-      rel={isExternal ? "noopener noreferrer" : undefined}
-      className={classNames(
-        ROW,
-        isActive
-          ? classNames(ACTIVE_LENS, "font-semibold")
-          : classNames(IDLE_ROW, "font-medium"),
-      )}
-    >
-      {content}
-    </Link>
+    <span className="relative block">
+      <SlidingLens
+        id={href}
+        isActive={isActive}
+        cornerClassName="rounded-control"
+      />
+      <Link
+        href={href}
+        aria-current={isActive ? "page" : undefined}
+        target={isExternal ? "_blank" : undefined}
+        rel={isExternal ? "noopener noreferrer" : undefined}
+        className={classNames(
+          ROW,
+          isActive ? "font-semibold" : classNames(IDLE_ROW, "font-medium"),
+        )}
+      >
+        {content}
+      </Link>
+    </span>
   );
 };

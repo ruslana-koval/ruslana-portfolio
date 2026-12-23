@@ -20,7 +20,9 @@ export const ChatAuditSection = ({
   market,
 }: ChatAuditSectionProps) => (
   <CaseSection id="research" className="gap-14 @3xl:gap-18">
-    <CaseTag variant="mono" isLarge>{tag}</CaseTag>
+    <Reveal>
+      <CaseTag variant="mono" isLarge>{tag}</CaseTag>
+    </Reveal>
     <PullQuote lines={quote} />
     <ChatFigure {...chats} />
     <Reveal className="flex max-w-148 flex-col gap-4.5">

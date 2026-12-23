@@ -48,14 +48,11 @@ export const GuidelineSection = ({
               </p>
             </Reveal>
             <GuidelineCards {...cards} />
-            <CaseTag
-              variant="outline"
-              isSmall
-              isInherited
-              className="@3xl:absolute @3xl:bottom-[6.5cqw] @3xl:left-0"
-            >
-              {palette.tag}
-            </CaseTag>
+            <Reveal className="@3xl:absolute @3xl:bottom-[6.5cqw] @3xl:left-0">
+              <CaseTag variant="outline" isSmall isInherited>
+                {palette.tag}
+              </CaseTag>
+            </Reveal>
           </div>
           <GuidelineSwatches swatches={palette.swatches} />
         </div>

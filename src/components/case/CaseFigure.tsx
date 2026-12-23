@@ -47,7 +47,7 @@ export const CaseFigure = ({
           sizes={sizes}
           className={classNames(
             "w-full object-cover",
-            hasOwnRatio ? "h-full" : "aspect-4/3 sm:aspect-auto",
+            hasOwnRatio ? "h-full" : "max-sm:aspect-4/3",
           )}
         />
       )}

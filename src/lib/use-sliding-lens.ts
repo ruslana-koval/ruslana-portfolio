@@ -25,10 +25,13 @@ export const useSlidingLens = <Group extends HTMLElement>(activeId: string) => {
       element.getAnimations().forEach((animation) => animation.cancel()),
     );
     const to = lens.getBoundingClientRect();
+    // Nothing to slide while the group is hidden, like a closed menu.
+    if (from.width === 0 || to.width === 0) return;
+
     lens.animate(
       {
         transform: [
-          `translateX(${from.left - to.left}px) scaleX(${from.width / to.width})`,
+          `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})`,
           "none",
         ],
       },

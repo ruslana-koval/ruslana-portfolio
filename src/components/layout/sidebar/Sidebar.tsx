@@ -1,4 +1,7 @@
+"use client";
+
 import type { ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { ProfileCard } from "@/components/layout/sidebar/ProfileCard";
 import { ProjectList } from "@/components/layout/sidebar/ProjectList";
 import { ResumeCard } from "@/components/layout/sidebar/ResumeCard";
@@ -6,6 +9,7 @@ import { SettingsButton } from "@/components/layout/sidebar/SettingsButton";
 import { SiteNav } from "@/components/layout/sidebar/SiteNav";
 import { WindowControls } from "@/components/layout/sidebar/WindowControls";
 import { RESUME } from "@/content/site";
+import { useSlidingLens } from "@/lib/use-sliding-lens";
 
 type SidebarProps = {
   toggleId?: string;
@@ -21,22 +25,29 @@ export const Sidebar = ({
   toggleLabel,
   onToggle,
   children,
-}: SidebarProps) => (
-  <div className="glass-rim flex w-full flex-col rounded-panel bg-glass bg-sheen shadow-glass-panel backdrop-blur-glass">
-    <div className="flex min-h-0 flex-col gap-2 scrollbar-hidden overflow-y-auto overscroll-contain rounded-panel p-2.25">
-      <WindowControls
-        toggleId={toggleId}
-        toggleLabel={toggleLabel}
-        onToggle={onToggle}
-      />
-      <ProfileCard />
-      <SiteNav />
-      <ProjectList />
-      <div className="flex flex-col gap-2.5 pt-3.5">
-        <SettingsButton />
-        <ResumeCard href={RESUME.href} />
+}: SidebarProps) => {
+  const navRef = useSlidingLens<HTMLDivElement>(usePathname());
+
+  return (
+    <div className="glass-rim flex w-full flex-col rounded-panel bg-glass bg-sheen shadow-glass-panel backdrop-blur-glass">
+      <div className="flex min-h-0 flex-col gap-2 scrollbar-hidden overflow-y-auto overscroll-contain rounded-panel p-2.25">
+        <WindowControls
+          toggleId={toggleId}
+          toggleLabel={toggleLabel}
+          onToggle={onToggle}
+        />
+        <ProfileCard />
+        {/* One group, so the highlight also slides from a page to a project. */}
+        <div ref={navRef} className="isolate flex shrink-0 flex-col gap-2">
+          <SiteNav />
+          <ProjectList />
+        </div>
+        <div className="flex flex-col gap-2.5 pt-3.5">
+          <SettingsButton />
+          <ResumeCard href={RESUME.href} />
+        </div>
+        {children}
       </div>
-      {children}
     </div>
-  </div>
-);
+  );
+};

@@ -24,7 +24,7 @@ export const PhotoTile = ({ photo, onOpen }: PhotoTileProps) => {
       className="group/tile block w-full cursor-pointer rounded-photo @3xl:translate-x-(--shift-x) @3xl:translate-y-(--shift-y) @3xl:opacity-(--fade) @3xl:blur-(--soften) @3xl:hover:opacity-100 @3xl:hover:blur-none @3xl:focus-visible:opacity-100 @3xl:focus-visible:blur-none"
     >
       <span
-        className="relative block rotate-(--tilt) overflow-hidden rounded-photo transition-[translate,rotate,box-shadow] duration-lift ease-calm group-data-front/photo:shadow-photo motion-safe:group-hover/tile:-translate-y-1.5 motion-safe:group-hover/tile:rotate-0"
+        className="relative block rotate-(--tilt) overflow-hidden rounded-photo transition-[translate,rotate,scale,box-shadow] duration-lift ease-calm group-data-front/photo:shadow-photo motion-safe:group-hover/tile:-translate-y-1.5 motion-safe:group-hover/tile:rotate-0 motion-safe:group-active/tile:scale-98"
         style={
           {
             aspectRatio: `${width} / ${height}`,

@@ -8,7 +8,9 @@ type StageCardsProps = ChatAuditContent["stages"];
 /** Numbered stages of a process. The first card is highlighted. */
 export const StageCards = ({ label, items }: StageCardsProps) => (
   <div className="flex flex-col gap-4">
-    <h3 className="text-body text-ink-muted">{label}</h3>
+    <Reveal>
+      <h3 className="text-body text-ink-muted">{label}</h3>
+    </Reveal>
     <ol className="grid gap-4 @lg:grid-cols-2 @3xl:grid-cols-3">
       {items.map(({ title, text }, index) => {
         const isFirst = index === 0;

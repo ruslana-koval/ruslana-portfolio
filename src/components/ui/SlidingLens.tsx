@@ -6,6 +6,8 @@ type SlidingLensProps = {
   isActive: boolean;
   /** Look of the highlight. */
   className?: string;
+  /** Corners of the highlight, the same as those of the item. */
+  cornerClassName?: string;
 };
 
 /**
@@ -16,15 +18,18 @@ export const SlidingLens = ({
   id,
   isActive,
   className = ACTIVE_LENS,
+  cornerClassName = "rounded-pill",
 }: SlidingLensProps) => (
   <span
     aria-hidden="true"
     data-lens={id}
     className={classNames(
-      "absolute inset-0 -z-10 origin-left",
+      "absolute inset-0 -z-10 origin-top-left",
       !isActive && "opacity-0",
     )}
   >
-    <span className={classNames(className, "block size-full rounded-pill")} />
+    <span
+      className={classNames(className, "block size-full", cornerClassName)}
+    />
   </span>
 );
