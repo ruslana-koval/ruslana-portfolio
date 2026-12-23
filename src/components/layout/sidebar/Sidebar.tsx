@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { ProfileCard } from "@/components/layout/sidebar/ProfileCard";
 import { ProjectList } from "@/components/layout/sidebar/ProjectList";
 import { ResumeCard } from "@/components/layout/sidebar/ResumeCard";
-import { SettingsButton } from "@/components/layout/sidebar/SettingsButton";
 import { SiteNav } from "@/components/layout/sidebar/SiteNav";
 import { WindowControls } from "@/components/layout/sidebar/WindowControls";
 import { useSlidingLens } from "@/lib/use-sliding-lens";
@@ -41,8 +40,7 @@ export const Sidebar = ({
           <SiteNav />
           <ProjectList />
         </div>
-        <div className="flex flex-col gap-2.5 pt-3.5">
-          <SettingsButton />
+        <div className="pt-3.5">
           <ResumeCard />
         </div>
         {children}

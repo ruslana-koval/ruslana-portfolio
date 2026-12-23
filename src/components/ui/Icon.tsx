@@ -17,7 +17,6 @@ export type IconName =
   | "nav-linkedin"
   | "nav-work"
   | "search"
-  | "settings"
   | "sidebar";
 
 type IconProps = {

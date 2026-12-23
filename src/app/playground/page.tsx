@@ -10,7 +10,6 @@ import { NavItem } from "@/components/layout/sidebar/NavItem";
 import { ProfileCard } from "@/components/layout/sidebar/ProfileCard";
 import { ProjectRow } from "@/components/layout/sidebar/ProjectRow";
 import { ResumeCard } from "@/components/layout/sidebar/ResumeCard";
-import { SettingsButton } from "@/components/layout/sidebar/SettingsButton";
 import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
 import { GlassCaption } from "@/components/ui/GlassCaption";
@@ -138,7 +137,6 @@ export default function PlaygroundPage() {
           <div className="flex max-w-sidebar flex-col gap-2">
             <ProjectRow project={firstProject} isActive />
             <ProjectRow project={secondProject} />
-            <SettingsButton />
             <ResumeCard />
           </div>
         </div>
