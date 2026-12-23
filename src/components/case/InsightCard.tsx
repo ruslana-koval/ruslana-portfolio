@@ -9,7 +9,7 @@ type InsightCardProps = InsightsContent["stats"][number];
 /** One number, what it means and where it comes from. */
 export const InsightCard = ({ value, lead, text, source }: InsightCardProps) => (
   <Reveal as="li" className="flex flex-col gap-3 rounded-content bg-surface-subtle p-5 pt-5.5 @3xl:min-h-69.25">
-    <p className="text-stat-lg">
+    <p className="text-stat-sm text-case-accent">
       <CountUp value={value} />
     </p>
     <p

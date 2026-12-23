@@ -44,8 +44,6 @@
   /* Card colours: values are set per `[data-tone]` inside a case. */
   --color-tone-surface: var(--tone-surface);
   --color-tone-ink: var(--tone-ink);
-  --color-tone-spark: var(--tone-spark);
-  --color-tone-horizon: var(--tone-horizon);
 }
 
 @theme {
@@ -97,7 +95,7 @@
   --color-accent-indigo: #5e5ce6;
   --color-accent-terracotta: #b5603e;
 
-  /* Case studies: dark panels, survey charts, persona lists */
+  /* Case studies: dark panels, survey charts */
   --color-surface-panel: #171717;
   --color-surface-chart: #191919;
   --color-chart-track: #2c2c2e;
@@ -109,7 +107,6 @@
   --color-chart-yellow: #e8cc7a;
   --color-chart-blue: #6e97e0;
   --color-chart-muted: #3a3a3c;
-  --color-pain: #e5484d;
 
   /* Liquid glass */
   --color-glass: rgb(255 255 255 / 0.55); /* glass/fill-regular */
@@ -174,6 +171,7 @@
   --shadow-snippet: 0 8px 24px rgb(26 26 51 / 0.08);
   --shadow-photo: 0 10px 24px rgb(0 0 0 / 0.14);
   --shadow-overlay: -1px 2px 11.4px rgb(0 0 0 / 0.25);
+  --shadow-overlay-soft: -1px 2px 11.4px rgb(0 0 0 / 0.08);
   --shadow-swatch: -6px 0 18px rgb(0 0 0 / 0.16);
   --shadow-window: 0 24px 60px rgb(0 0 0 / 0.35);
 
@@ -242,6 +240,7 @@
   --blur-glow-lg: 100px;
 
   --tracking-caps: 0.08em;
+  --tracking-snug: -0.011em; /* titles and text in the light case cards */
   --leading-row: 1.45; /* About: list rows and the text in the cloud */
 
   /* Type scale: each text-* utility sets size, line height, tracking, weight */
@@ -322,9 +321,9 @@
   --text-display-xl--letter-spacing: -0.035em;
   --text-display-xl--font-weight: 600;
 
-  --text-stat-lg: 3.25rem;
-  --text-stat-lg--line-height: 1.1;
-  --text-stat-lg--font-weight: 600;
+  --text-stat-sm: 2.5rem;
+  --text-stat-sm--line-height: 1.1;
+  --text-stat-sm--font-weight: 600;
 
   --text-stat: 3rem; /* Heading/Stat */
   --text-stat--line-height: 1.1;
@@ -503,19 +502,16 @@
   & [data-tone="lilac"] {
     --tone-surface: #f1ecff;
     --tone-ink: #3e2a9e;
-    --tone-spark: #8b6cf6;
   }
 
   & [data-tone="peach"] {
     --tone-surface: #ffeee6;
     --tone-ink: #8a3216;
-    --tone-spark: #f08a5d;
   }
 
   & [data-tone="mint"] {
     --tone-surface: #e7f5ee;
     --tone-ink: #17603f;
-    --tone-spark: #3bb37a;
   }
 
   & [data-tone="sky"] {
@@ -525,8 +521,6 @@
   & [data-tone="butter"] {
     --tone-surface: #fff5d1;
     --tone-ink: #7a5a00;
-    --tone-spark: #e0a800;
-    --tone-horizon: #ffe58a;
   }
 }
 

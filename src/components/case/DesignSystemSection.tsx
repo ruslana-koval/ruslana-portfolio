@@ -47,11 +47,11 @@ export const DesignSystemSection = ({
           <GlassCaption>{library.caption}</GlassCaption>
         </figcaption>
       </Reveal>
-      <Reveal className="flex flex-col justify-between gap-16 rounded-cover bg-surface-panel p-6 text-ink-inverse sm:p-8">
+      <Reveal className="flex flex-col justify-between gap-16 rounded-cover bg-surface-subtle p-6 sm:p-8">
         <CaseTag>{library.tag}</CaseTag>
         <div className="flex flex-col gap-3">
-          <h3 className="text-statement font-semibold">{library.title}</h3>
-          <p className="text-body-lg leading-normal text-ink-tertiary">
+          <h3 className="text-statement leading-normal font-semibold tracking-snug">{library.title}</h3>
+          <p className="text-body-lg leading-normal tracking-snug text-ink-muted">
             {library.text}
           </p>
         </div>

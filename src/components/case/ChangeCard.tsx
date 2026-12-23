@@ -23,7 +23,7 @@ export const ChangeCard = ({
   <article
     data-tone={isAfter ? "lilac" : undefined}
     className={classNames(
-      "flex h-full flex-col gap-3.5 rounded-3xl p-3.5 pb-4.5",
+      "flex h-full flex-col gap-3.5 rounded-content p-3.5 pb-4.5",
       isAfter ? "bg-tone-surface" : "bg-surface-subtle",
     )}
   >
@@ -65,7 +65,7 @@ export const ChangeCard = ({
       </h3>
       <p
         className={classNames(
-          "text-body-sm",
+          "text-body-sm leading-normal",
           isAfter ? "text-ink-body" : "text-ink-muted",
         )}
       >

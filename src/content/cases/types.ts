@@ -73,8 +73,6 @@ export type SurveyChartContent = {
   answers: Array<{ label: string; value: number; color: ChartColor }>;
 };
 
-export type PersonaListTone = "pain" | "goal" | "neutral" | "accent";
-
 export type Persona = {
   id: string;
   label: string;
@@ -83,7 +81,7 @@ export type Persona = {
   photo: CaseImage;
   context: string;
   statement: string;
-  lists: Array<{ title: string; tone: PersonaListTone; items: string[] }>;
+  lists: Array<{ title: string; items: string[] }>;
 };
 
 export type PersonasContent = {
@@ -169,20 +167,12 @@ export type ResultsTableContent = {
 export type FindingLayout = "wide" | "tall" | "small";
 
 export type Finding = {
-  /** Card colours: `[data-tone]` inside the case theme in globals.css. */
-  tone: string;
   layout: FindingLayout;
   tag: string;
   title: string;
   text: string;
-  /** Large circle rising from the bottom of the card. */
-  hasHorizon?: boolean;
   /** Pictures; `className` places them in the art area. */
   art: Array<{ image: CaseImage; className: string }>;
-  /** Decorative stars around the pictures, as placement classes. */
-  sparks?: string[];
-  /** One star in the top right corner of the card. */
-  hasCornerSpark?: boolean;
 };
 
 export type TestingContent = {

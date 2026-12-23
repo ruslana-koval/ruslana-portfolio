@@ -15,7 +15,7 @@ export const SwatchRow = ({ swatches }: SwatchRowProps) => (
         key={name}
         style={{ backgroundColor: value }}
         className={classNames(
-          "flex h-21.5 flex-col justify-center gap-1 rounded-pill px-7 text-caption @2xl:flex-1 @2xl:shadow-swatch @2xl:not-first:-ml-12 @2xl:first:max-w-36",
+          "flex h-21.5 flex-col justify-center gap-1 rounded-cover px-7 text-caption @2xl:flex-1 @2xl:shadow-swatch @2xl:not-first:-ml-12 @2xl:first:max-w-36",
           isDark ? "text-ink-inverse" : "text-ink",
         )}
       >

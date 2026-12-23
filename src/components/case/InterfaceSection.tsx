@@ -20,10 +20,11 @@ export const InterfaceSection = ({ intro, screens }: InterfaceSectionProps) => (
             image={image}
             tag={tag}
             isInset
+            isTagCaption
             className="aspect-[455/340]"
           />
           <div className="flex flex-col gap-2 px-3">
-            <h3 className="text-cover-title">{title}</h3>
+            <h3 className="text-cover-title leading-tight tracking-snug">{title}</h3>
             <p className="text-body leading-normal text-ink-body">{text}</p>
           </div>
         </Reveal>

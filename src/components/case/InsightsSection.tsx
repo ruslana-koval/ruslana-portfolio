@@ -18,7 +18,7 @@ export const InsightsSection = ({
       <CaseTag>{tag}</CaseTag>
       <h2 className="text-h3">{title}</h2>
     </Reveal>
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-7">
       <ul className="grid gap-3 @md:grid-cols-2 @3xl:grid-cols-4">
         {stats.map((stat) => (
           <InsightCard key={stat.value} {...stat} />

@@ -84,11 +84,11 @@ export const CharacterCard = ({
       <div
         className={classNames(
           MOTION,
-          "absolute inset-x-0 top-0 min-h-120 rounded-4xl bg-case-board p-2 pb-6 text-ink shadow-case-glow",
+          "absolute inset-x-0 top-0 min-h-120 rounded-content bg-case-board p-2 pb-6 text-ink shadow-case-glow",
           isActive ? "pointer-events-auto" : "scale-75 opacity-0",
         )}
       >
-        <div className="h-65.5 rounded-3xl bg-tone-surface" />
+        <div className="h-65.5 rounded-content bg-tone-surface" />
         <div className="flex flex-col gap-3 px-4 pt-6">
           <div className="flex flex-col gap-1.5">
             <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">

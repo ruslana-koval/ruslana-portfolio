@@ -8,6 +8,8 @@ export type CaseTagVariant = "glass" | "dark" | "mono" | "plain" | "outline";
 type CaseTagProps = {
   children: ReactNode;
   isSmall?: boolean;
+  /** Smallest size, for the name of a screen on its picture. */
+  isCaption?: boolean;
   /** Only for `mono`. */
   isLarge?: boolean;
   /**
@@ -25,6 +27,7 @@ type CaseTagProps = {
 export const CaseTag = ({
   children,
   isSmall = false,
+  isCaption = false,
   isLarge = false,
   variant = "glass",
   isInherited = false,
@@ -87,7 +90,8 @@ export const CaseTag = ({
         className={classNames(
           ACTIVE_LENS,
           "max-w-full rounded-pill px-3.75 py-2 text-ink-body backdrop-blur-control",
-          isSmall ? "text-body-sm" : "text-body",
+          isCaption && "text-caption font-medium",
+          !isCaption && (isSmall ? "text-body-sm" : "text-body"),
         )}
       >
         {children}

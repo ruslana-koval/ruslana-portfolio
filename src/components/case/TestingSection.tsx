@@ -23,6 +23,7 @@ export const TestingSection = ({
         <MediaCard
           key={heatmap.tag}
           {...heatmap}
+          isTagCaption
           className="aspect-[474/405]"
         />
       ))}

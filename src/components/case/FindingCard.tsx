@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { CaseTag } from "@/components/case/CaseTag";
-import { Spark } from "@/components/case/Spark";
 import { Reveal } from "@/components/ui/Reveal";
 import type { Finding, FindingLayout } from "@/content/cases/types";
 import { classNames } from "@/lib/class-names";
@@ -15,37 +14,25 @@ const CARD_LAYOUTS: Record<FindingLayout, string> = {
 
 /** Pictures are placed inside a box of a fixed size, so they never drift. */
 const ART_LAYOUTS: Record<FindingLayout, string> = {
-  wide: "h-85 w-80 origin-bottom @max-sm:scale-90",
+  wide: "mt-6 mb-10 h-53 w-56.5 @xl:my-13 @xl:mr-10.5",
   small: "h-51 w-78",
-  tall: "h-138 w-79",
+  tall: "mt-10 h-106 w-79",
 };
 
 export const FindingCard = ({
-  tone,
   layout,
   tag,
   title,
   text,
-  hasHorizon = false,
   art,
-  sparks = [],
-  hasCornerSpark = false,
 }: FindingCardProps) => (
   <Reveal
     as="li"
-    data-tone={tone}
     className={classNames(
-      "relative flex flex-col justify-between overflow-hidden rounded-cover bg-tone-surface",
+      "relative flex flex-col justify-between overflow-hidden rounded-cover bg-surface-subtle",
       CARD_LAYOUTS[layout],
     )}
   >
-    {hasHorizon && (
-      <div
-        aria-hidden="true"
-        className="absolute -bottom-47 left-1/2 h-105 w-[177%] -translate-x-1/2 rounded-[50%] bg-tone-horizon"
-      />
-    )}
-    {hasCornerSpark && <Spark className="top-6 right-5 text-lg" />}
     <div
       className={classNames(
         "relative flex flex-col items-start gap-3 pt-5 pl-6 @sm:pl-7",
@@ -53,7 +40,7 @@ export const FindingCard = ({
       )}
     >
       <CaseTag>{tag}</CaseTag>
-      <h3 className="max-w-70 text-finding text-tone-ink">{title}</h3>
+      <h3 className="max-w-70 text-finding">{title}</h3>
       <p className="max-w-70 text-body-lg text-ink-body">{text}</p>
     </div>
     <div
@@ -67,9 +54,6 @@ export const FindingCard = ({
           sizes="332px"
           className={classNames("absolute max-w-none", className)}
         />
-      ))}
-      {sparks.map((className) => (
-        <Spark key={className} className={className} />
       ))}
     </div>
   </Reveal>

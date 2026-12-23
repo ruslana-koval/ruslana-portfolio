@@ -14,6 +14,8 @@ type MediaCardProps = {
   isInset?: boolean;
   /** Long tag on a narrow card. */
   isTagTight?: boolean;
+  /** Smallest tag, for the name of a screen. */
+  isTagCaption?: boolean;
   tagVariant?: CaseTagVariant;
   className?: string;
 };
@@ -27,6 +29,7 @@ export const MediaCard = ({
   hasBorder = false,
   isInset = false,
   isTagTight = false,
+  isTagCaption = false,
   tagVariant,
   className,
 }: MediaCardProps) => {
@@ -62,7 +65,13 @@ export const MediaCard = ({
               : "inset-x-4 bottom-4 sm:inset-x-6 sm:bottom-6",
           )}
         >
-          <CaseTag isSmall={isTagTight} variant={tagVariant}>{tag}</CaseTag>
+          <CaseTag
+            isSmall={isTagTight}
+            isCaption={isTagCaption}
+            variant={tagVariant}
+          >
+            {tag}
+          </CaseTag>
         </figcaption>
       )}
     </Reveal>

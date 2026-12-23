@@ -216,7 +216,6 @@ export const LUNAFLOW: LunaFlowStudy = {
           lists: [
             {
               title: "Pains",
-              tone: "pain",
               items: [
                 "Extra clicks and confusing UX",
                 "Looking for materials in chats",
@@ -225,7 +224,6 @@ export const LUNAFLOW: LunaFlowStudy = {
             },
             {
               title: "Goals",
-              tone: "goal",
               items: [
                 "A clear course structure: modules, lessons, tasks, deadlines",
                 "Several courses in one system",
@@ -233,7 +231,6 @@ export const LUNAFLOW: LunaFlowStudy = {
             },
             {
               title: "Motivation",
-              tone: "neutral",
               items: [
                 "A sense of control and progress",
                 "Clear indicators: % completed, time per lesson",
@@ -242,7 +239,6 @@ export const LUNAFLOW: LunaFlowStudy = {
             },
             {
               title: "Behaviour",
-              tone: "accent",
               items: [
                 "Progress bars, checklists, calendar",
                 "Studies in the evening after work",
@@ -269,7 +265,6 @@ export const LUNAFLOW: LunaFlowStudy = {
           lists: [
             {
               title: "Pains",
-              tone: "pain",
               items: [
                 "Constant lack of time",
                 "Distractions from work, family and messages",
@@ -278,7 +273,6 @@ export const LUNAFLOW: LunaFlowStudy = {
             },
             {
               title: "Goals",
-              tone: "goal",
               items: [
                 "Learn in free time without overload",
                 "Practical skills he can use right away",
@@ -287,7 +281,6 @@ export const LUNAFLOW: LunaFlowStudy = {
             },
             {
               title: "Motivation",
-              tone: "neutral",
               items: [
                 "Short, clear lessons of 20–30 minutes",
                 "Listening in the background, faster playback",
@@ -296,7 +289,6 @@ export const LUNAFLOW: LunaFlowStudy = {
             },
             {
               title: "Behaviour",
-              tone: "accent",
               items: [
                 "Studies in the evening or on the commute",
                 "Uses PDF summaries as the main material",
@@ -323,7 +315,6 @@ export const LUNAFLOW: LunaFlowStudy = {
           lists: [
             {
               title: "Pains",
-              tone: "pain",
               items: [
                 "Dry content without practice or examples",
                 "No mentor feedback, so her confidence drops",
@@ -332,7 +323,6 @@ export const LUNAFLOW: LunaFlowStudy = {
             },
             {
               title: "Goals",
-              tone: "goal",
               items: [
                 "Learn at her own pace, but with structure and deadlines",
                 "Quality feedback to feel sure of her knowledge",
@@ -341,7 +331,6 @@ export const LUNAFLOW: LunaFlowStudy = {
             },
             {
               title: "Motivation",
-              tone: "neutral",
               items: [
                 "The course price: she doesn’t want to lose the investment",
                 "Practical examples that work in real life",
@@ -350,7 +339,6 @@ export const LUNAFLOW: LunaFlowStudy = {
             },
             {
               title: "Behaviour",
-              tone: "accent",
               items: [
                 "Watches recorded lectures when it suits her",
                 "Does homework right after a lesson to keep the context",
@@ -377,7 +365,6 @@ export const LUNAFLOW: LunaFlowStudy = {
           lists: [
             {
               title: "Pains",
-              tone: "pain",
               items: [
                 "Courses without certificates or cases don’t feel like progress",
                 "Material without current examples feels dead",
@@ -385,7 +372,6 @@ export const LUNAFLOW: LunaFlowStudy = {
             },
             {
               title: "Goals",
-              tone: "goal",
               items: [
                 "Practical skills he can show an employer",
                 "Certificates for LinkedIn and his portfolio",
@@ -394,7 +380,6 @@ export const LUNAFLOW: LunaFlowStudy = {
             },
             {
               title: "Motivation",
-              tone: "neutral",
               items: [
                 "Certificates and formal proof",
                 "Practical results: projects and cases",
@@ -403,7 +388,6 @@ export const LUNAFLOW: LunaFlowStudy = {
             },
             {
               title: "Behaviour",
-              tone: "accent",
               items: [
                 "Chooses courses with certificates and real projects",
                 "Keeps LinkedIn updated and shares achievements",
@@ -620,7 +604,6 @@ export const LUNAFLOW: LunaFlowStudy = {
     ],
     findings: [
       {
-        tone: "lilac",
         layout: "wide",
         tag: "72.7% misclicks on this step",
         title: "An extra option stole the main step",
@@ -628,27 +611,16 @@ export const LUNAFLOW: LunaFlowStudy = {
         art: [
           {
             image: {
-              src: `${IMAGES}/snippet-study-days.png`,
+              src: `${IMAGES}/snippet-study-week.png`,
               alt: "New study-days step: five days selected, the intensive days are greyed out while their switch is off.",
               width: 678,
               height: 636,
             },
-            className: "top-12.25 left-1.75 w-56.5 rounded-2xl shadow-snippet",
-          },
-          {
-            image: {
-              src: `${IMAGES}/luna-tablet.png`,
-              alt: "Luna thinking, with a tablet in her hand.",
-              width: 420,
-              height: 996,
-            },
-            className: "top-30 left-52.75 w-26.25",
+            className: "top-0 left-0 w-56.5 rounded-2xl shadow-snippet",
           },
         ],
-        sparks: ["top-7.5 -left-5 text-xl", "top-10 left-70 text-sm"],
       },
       {
-        tone: "peach",
         layout: "small",
         tag: "50% misclicks on this screen",
         title: "Two roads to one lesson",
@@ -661,7 +633,7 @@ export const LUNAFLOW: LunaFlowStudy = {
               width: 582,
               height: 382,
             },
-            className: "top-3 left-7 w-48.5 rounded-xl",
+            className: "top-2.5 left-7 w-48.5 rounded-2xl",
           },
           {
             image: {
@@ -670,13 +642,11 @@ export const LUNAFLOW: LunaFlowStudy = {
               width: 714,
               height: 268,
             },
-            className: "top-20.75 left-14.75 w-59.5 rounded-xl shadow-overlay",
+            className: "top-23 left-15.5 w-59.5 rounded-2xl shadow-overlay-soft",
           },
         ],
-        hasCornerSpark: true,
       },
       {
-        tone: "mint",
         layout: "small",
         tag: "55.6% misclicks on this screen",
         title: "Homework hid below the fold",
@@ -689,48 +659,35 @@ export const LUNAFLOW: LunaFlowStudy = {
               width: 993,
               height: 398,
             },
-            className: "top-3.5 -left-2.5 w-82.75",
+            className: "top-7.5 left-2 w-68.25",
           },
         ],
-        sparks: ["top-39 left-18.75 text-lg"],
       },
       {
-        tone: "butter",
         layout: "tall",
         tag: "1 of 4 used the banner",
         title: "Banners get ignored",
         text: "3 of 4 connected their calendar through the sidebar, not the banner. The banner now appears only until a calendar is connected.",
-        hasHorizon: true,
         art: [
           {
             image: {
               src: `${IMAGES}/snippet-navigation.png`,
               alt: "Menu with the AI Planner item selected.",
-              width: 867,
+              width: 840,
               height: 132,
             },
-            className: "top-7 left-3.5 w-72.25 rounded-pill shadow-snippet",
+            className: "top-0 left-4.5 w-70 rounded-pill shadow-snippet",
           },
           {
             image: {
-              src: `${IMAGES}/snippet-luna-banner.png`,
-              alt: "Banner: Luna introduces herself as a personal AI planner.",
-              width: 870,
-              height: 276,
+              src: `${IMAGES}/snippet-dashboard-banner.png`,
+              alt: "Dashboard banner: Luna with a laptop introduces herself as a personal AI planner.",
+              width: 840,
+              height: 1029,
             },
-            className: "top-21.25 left-3.5 w-72.5",
-          },
-          {
-            image: {
-              src: `${IMAGES}/luna-laptop.png`,
-              alt: "Luna standing with a laptop under her arm.",
-              width: 620,
-              height: 1190,
-            },
-            className: "-bottom-2 left-17.5 w-43",
+            className: "top-15.75 left-4.5 w-70 rounded-content",
           },
         ],
-        sparks: ["top-2.5 left-67.5 text-lg", "top-65 left-10 text-sm"],
       },
     ],
     takeaways: {

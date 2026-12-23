@@ -31,7 +31,7 @@ export const TypefaceCards = ({
           <p className="-ml-[1cqw] text-[29cqw] leading-none tracking-tighter whitespace-nowrap">
             {name}
           </p>
-          <div className="absolute -top-28 right-0 @sm:-top-[14cqw] flex flex-col gap-2.5 rounded-3xl border border-glass-dark-rim bg-glass-poster px-[7cqw] py-[5cqw] backdrop-blur-glass">
+          <div className="absolute -top-28 right-0 @sm:-top-[14cqw] flex flex-col gap-2.5 rounded-content border border-glass-dark-rim bg-glass-poster px-[7cqw] py-[5cqw] backdrop-blur-glass">
             <p className="text-h3 font-normal">{weightsTitle}</p>
             <ul className="text-caption leading-normal text-on-cover">
               {weights.map(({ label, value }) => (
