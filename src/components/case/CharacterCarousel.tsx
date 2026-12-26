@@ -5,6 +5,7 @@ import { IconButton } from "@/components/ui/IconButton";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import type { CharacterContent } from "@/content/cases/types";
 import { classNames } from "@/lib/class-names";
+import { useActiveInView } from "@/lib/use-active-in-view";
 import { useLoopCarousel, wrapIndex } from "@/lib/use-loop-carousel";
 
 type CharacterCarouselProps = Pick<
@@ -44,6 +45,7 @@ export const CharacterCarousel = ({
     swipeProps,
   } = useLoopCarousel(states.length);
   const active = states[activeIndex];
+  const switchRef = useActiveInView<HTMLDivElement>(active.trigger);
 
   return (
     <div
@@ -53,15 +55,23 @@ export const CharacterCarousel = ({
       aria-label={label}
       className="flex w-full flex-col items-center gap-7"
     >
-      <SegmentedControl
-        variant="accent"
-        label={triggersLabel}
-        options={triggers.map((trigger) => ({ value: trigger, label: trigger }))}
-        value={active.trigger}
-        onChange={(trigger) =>
-          goToIndex(states.findIndex((state) => state.trigger === trigger))
-        }
-      />
+      {/* On phones the switch scrolls sideways instead of wrapping. */}
+      <div
+        ref={switchRef}
+        className="scrollbar-hidden flex max-md:w-full max-md:snap-x max-md:overflow-x-auto max-md:overflow-y-hidden max-md:overscroll-x-contain max-md:px-4 max-md:pt-4"
+      >
+        <div className="mx-auto shrink-0">
+          <SegmentedControl
+            variant="accent"
+            label={triggersLabel}
+            options={triggers.map((trigger) => ({ value: trigger, label: trigger }))}
+            value={active.trigger}
+            onChange={(trigger) =>
+              goToIndex(states.findIndex((state) => state.trigger === trigger))
+            }
+          />
+        </div>
+      </div>
 
       {/* Silent during autoplay, so it does not interrupt the reader. */}
       <p aria-live={isPaused ? "polite" : "off"} className="sr-only">

@@ -29,8 +29,8 @@ const VARIANTS: Record<
     idle: classNames(IDLE_ROW, "text-ink-secondary"),
   },
   accent: {
-    group: "gap-0.5 border border-line-faint bg-glass-poster p-1 max-sm:max-w-full max-sm:flex-wrap max-sm:justify-center max-sm:rounded-3xl",
-    option: "px-1.75 text-body-sm sm:px-4.5 sm:text-body",
+    group: "gap-0.5 border border-line-faint bg-glass-poster p-1",
+    option: "px-3.5 text-body-sm whitespace-nowrap max-md:h-9 md:px-4.5 md:text-body",
     lens: "bg-case-accent",
     selected: "text-ink-inverse",
     idle: "text-on-cover-meta hover:text-ink-inverse active:bg-glass-poster",
@@ -72,7 +72,7 @@ export const SegmentedControl = <Value extends string>({
         const isSelected = option.value === value;
 
         return (
-          <span key={option.value} className="relative">
+          <span key={option.value} className="relative shrink-0 snap-center">
             <SlidingLens
               id={option.value}
               isActive={isSelected}

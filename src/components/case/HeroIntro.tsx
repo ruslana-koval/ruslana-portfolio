@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ANCHOR_OFFSET } from "@/components/case/CaseSection";
 import { Glow } from "@/components/case/Glow";
 import { CoverVideo } from "@/components/ui/CoverVideo";
 import { Reveal } from "@/components/ui/Reveal";
@@ -31,7 +32,10 @@ export const HeroIntro = ({
   <section
     id="overview"
     data-scheme="dark"
-    className="@container relative isolate scroll-mt-26 overflow-hidden rounded-content"
+    className={classNames(
+      ANCHOR_OFFSET,
+      "@container relative isolate overflow-hidden rounded-content",
+    )}
   >
     <Glow className="-top-65 left-[33.5%] h-175 w-225 bg-case-ember/55 blur-glow-lg" />
     <Glow className="top-10 left-[67%] h-125 w-150 bg-case-accent/30 blur-glow-lg" />
