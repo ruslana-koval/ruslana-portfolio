@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, type MouseEvent } from "react";
-import { CvActions } from "@/components/cv/CvActions";
-import { CvDocument } from "@/components/cv/CvDocument";
+import { CvBar } from "@/components/cv/CvBar";
+import { CvSheet } from "@/components/cv/CvSheet";
 import { IconButton } from "@/components/ui/IconButton";
 import { RESUME } from "@/content/site";
 
@@ -36,24 +36,27 @@ export const CvDialog = ({ onClose }: CvDialogProps) => {
       aria-labelledby={TITLE_ID}
       onClose={onClose}
       onClick={closeOnBackdrop}
-      className="m-auto max-h-[calc(100dvh-1rem)] w-[calc(100%-1rem)] max-w-3xl overflow-hidden rounded-panel bg-transparent text-ink opacity-100 shadow-window transition duration-select ease-calm backdrop:bg-glass-caption backdrop:backdrop-blur-control open:flex sm:max-h-[calc(100dvh-2rem)] sm:w-[calc(100%-2rem)] starting:open:opacity-0 motion-safe:starting:open:translate-y-4 motion-safe:starting:open:scale-98"
+      className="m-auto h-dvh max-h-none w-full max-w-none overflow-hidden bg-surface text-ink opacity-100 shadow-window transition duration-select ease-calm backdrop:bg-glass-caption backdrop:backdrop-blur-control open:flex open:flex-col sm:h-auto sm:max-h-[calc(100dvh-2rem)] sm:w-[calc(100%-2rem)] sm:max-w-sheet sm:rounded-panel starting:open:opacity-0 motion-safe:starting:open:translate-y-4 motion-safe:starting:open:scale-98"
     >
-      <div className="glass-rim flex min-h-0 w-full flex-col rounded-panel bg-glass-thick bg-sheen-thick backdrop-blur-glass not-supports-backdrop-filter:bg-window">
-        <header className="flex flex-wrap items-center gap-2 p-2.5 pl-4">
-          <h2 id={TITLE_ID} className="flex-1 text-card-title">
-            {RESUME.title}
-          </h2>
-          <CvActions className="max-sm:order-last max-sm:w-full" />
-          <IconButton
-            icon="close"
-            label={RESUME.closeLabel}
-            variant="glass"
-            onClick={close}
-          />
-        </header>
-        <div className="min-h-0 overflow-y-auto overscroll-contain rounded-b-panel px-2.5 pb-2.5">
-          <CvDocument embedClassName="max-h-[calc(100dvh-6.5rem)]" />
-        </div>
+      <CvBar
+        titleId={TITLE_ID}
+        className="shrink-0 border-b border-line bg-window p-2.5 pl-5"
+      >
+        <IconButton
+          icon="close"
+          label={RESUME.closeLabel}
+          variant="glass"
+          onClick={close}
+        />
+      </CvBar>
+      {/* Focusable, so the arrow keys scroll it in every browser. */}
+      <div
+        role="region"
+        aria-labelledby={TITLE_ID}
+        tabIndex={0}
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain -outline-offset-3"
+      >
+        <CvSheet className="px-5 py-8 sm:p-12" />
       </div>
     </dialog>
   );

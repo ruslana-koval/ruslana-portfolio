@@ -149,6 +149,7 @@
   /* Layout sizes measured on the Home frame */
   --container-window: 87.5rem;
   --container-search: 33.375rem;
+  --container-sheet: 47.5rem; /* CV: A4 paper */
   --spacing-sidebar: 14.75rem;
   --spacing-gutter: 5.0625rem; /* side padding of the content card */
 

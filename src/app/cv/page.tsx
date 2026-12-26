@@ -1,7 +1,7 @@
-import { CvActions } from "@/components/cv/CvActions";
-import { CvDocument } from "@/components/cv/CvDocument";
+import { CvBar } from "@/components/cv/CvBar";
+import { CvSheet } from "@/components/cv/CvSheet";
 import { ContentCard } from "@/components/layout/ContentCard";
-import { PROFILE, RESUME } from "@/content/site";
+import { PROFILE } from "@/content/site";
 import { getPageMetadata } from "@/lib/page-metadata";
 
 export const metadata = getPageMetadata({
@@ -13,12 +13,9 @@ export const metadata = getPageMetadata({
 export default function CvPage() {
   return (
     <ContentCard>
-      <div className="mx-auto flex max-w-3xl flex-col gap-6">
-        <header className="flex flex-wrap items-center justify-between gap-4">
-          <h1 className="text-h2">{RESUME.title}</h1>
-          <CvActions />
-        </header>
-        <CvDocument />
+      <div className="mx-auto flex max-w-sheet flex-col gap-6">
+        <CvBar />
+        <CvSheet className="sm:border sm:border-line sm:p-12 sm:shadow-glass-panel" />
       </div>
     </ContentCard>
   );
