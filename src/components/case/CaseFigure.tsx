@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import { CoverVideo } from "@/components/ui/CoverVideo";
 import { GlassCaption } from "@/components/ui/GlassCaption";
 import { Reveal } from "@/components/ui/Reveal";
@@ -16,6 +17,7 @@ type CaseFigureProps = FigureContent & {
 export const CaseFigure = ({
   image,
   caption,
+  phoneRatio,
   isFullBleed = false,
   hasOwnRatio = false,
 }: CaseFigureProps) => {
@@ -30,12 +32,16 @@ export const CaseFigure = ({
       className={classNames(
         "relative overflow-hidden bg-surface-panel",
         video && !hasOwnRatio && "aspect-4/3 sm:aspect-video",
+        hasOwnRatio && "aspect-(--own-ratio)",
+        phoneRatio &&
+          "max-sm:aspect-(--phone-ratio) sm:max-md:aspect-auto sm:max-md:h-170",
         isFullBleed ? FULL_BLEED : "rounded-cover",
       )}
       style={
-        hasOwnRatio
-          ? { aspectRatio: `${image.width} / ${image.height}` }
-          : undefined
+        {
+          "--own-ratio": `${image.width} / ${image.height}`,
+          "--phone-ratio": phoneRatio,
+        } as CSSProperties
       }
     >
       {video ? (

@@ -22,6 +22,7 @@ type MediaCardProps = {
   /** Wider than half of the page: loads a larger picture. */
   isWide?: boolean;
   className?: string;
+  imageClassName?: string;
 };
 
 /*
@@ -44,6 +45,7 @@ export const MediaCard = ({
   tagVariant,
   isWide = false,
   className,
+  imageClassName,
 }: MediaCardProps) => {
   const sizes = isWide ? WIDE_SIZES : COLUMN_SIZES;
   const { video, ...still } = image;
@@ -66,7 +68,7 @@ export const MediaCard = ({
           {...still}
           alt={still.alt}
           sizes={sizes}
-          className="size-full object-cover"
+          className={classNames("size-full object-cover", imageClassName)}
         />
       )}
       {tag && (

@@ -11,6 +11,14 @@ type MediaMosaicProps = MosaicContent & {
   tagVariant?: CaseTagVariant;
 };
 
+/** Small pictures while the mosaic is a single column, up to `@2xl`. */
+const NARROW_LAYOUT = {
+  /** Whole frame of a 16:9 video. */
+  video: "@max-2xl:aspect-video @max-2xl:max-h-60 @max-2xl:w-full @max-2xl:col-span-full",
+  /** Portrait with the head in view. */
+  portrait: "@max-2xl:max-h-90 @max-2xl:w-full @max-2xl:col-span-full",
+} as const;
+
 /**
  * Tall picture on the left; a wide one and two small ones on the right. With
  * a single small picture the right side is wider and the two are stacked.
@@ -47,7 +55,7 @@ export const MediaMosaic = ({
           image={wide}
           className="aspect-[483/317] @sm:col-span-2 @2xl:aspect-auto"
         />
-        {small.map(({ image, tag }) => (
+        {small.map(({ image, tag, narrowLayout }) => (
           <MediaCard
             key={image.src}
             image={image}
@@ -58,7 +66,11 @@ export const MediaMosaic = ({
             className={classNames(
               "@2xl:aspect-auto",
               isStacked ? "aspect-[588/311] @sm:col-span-2" : "aspect-[233/317]",
+              narrowLayout && NARROW_LAYOUT[narrowLayout],
             )}
+            imageClassName={
+              narrowLayout === "portrait" ? "@max-2xl:object-top" : undefined
+            }
           />
         ))}
       </div>

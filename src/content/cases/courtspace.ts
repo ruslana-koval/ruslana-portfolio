@@ -206,6 +206,7 @@ export const COURTSPACE: CourtSpaceStudy = {
     },
     small: [
       {
+        narrowLayout: "video",
         image: {
           src: `${IMAGES}/tile-logo-3d-poster.jpg`,
           alt: "CourtSpace logo in 3D with a tennis ball instead of the “o”.",
@@ -226,6 +227,7 @@ export const COURTSPACE: CourtSpaceStudy = {
         },
       },
       {
+        narrowLayout: "portrait",
         image: {
           src: `${IMAGES}/tile-coach.jpg`,
           alt: "A coach in a light polo shirt holds a racket on the court.",
@@ -237,6 +239,8 @@ export const COURTSPACE: CourtSpaceStudy = {
   },
 
   showcase: {
+    // The phone on the rope fills 90% of the width.
+    phoneRatio: "10 / 19",
     image: {
       src: `${IMAGES}/saved-clubs-poster.jpg`,
       alt: "A phone hangs on an orange rope and shows the Saved screen with four tennis clubs.",

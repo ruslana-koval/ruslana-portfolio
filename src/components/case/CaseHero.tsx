@@ -17,8 +17,11 @@ const SIZES = "(min-width: 1440px) 1144px, (min-width: 640px) 100vw, 150vw";
 export const CaseHero = ({ image, caption, poster }: CaseHeroProps) => (
   <figure
     className={classNames(
-      "relative overflow-hidden rounded-content bg-surface-panel sm:aspect-[1144/760]",
-      poster ? "@container aspect-3/4" : "aspect-square",
+      "relative overflow-hidden rounded-content bg-surface-panel",
+      // On phones the caption of a poster stands below it and adds to the height.
+      poster
+        ? "@container md:aspect-[1144/760]"
+        : "aspect-square sm:aspect-[1144/760]",
     )}
   >
     {image.video ? (

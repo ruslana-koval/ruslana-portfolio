@@ -206,6 +206,8 @@ export type InterfaceContent = {
 /** One large picture, with a glass caption if there is something to add. */
 export type FigureContent = {
   image: CaseMedia;
+  /** Width / height on phones: a narrow frame enlarges the middle. */
+  phoneRatio?: string;
   caption?: string;
 };
 
@@ -269,7 +271,12 @@ export type DesignSystemContent = {
 export type MosaicContent = {
   tall: CaseMedia;
   wide: CaseMedia;
-  small: Array<{ image: CaseMedia; tag?: string }>;
+  small: Array<{
+    image: CaseMedia;
+    tag?: string;
+    /** Own shape on phones, where a tall tile takes the whole width. */
+    narrowLayout?: "video" | "portrait";
+  }>;
 };
 
 export type MobileContent = MosaicContent & { intro: SectionIntro };
