@@ -13,6 +13,7 @@ type NavItemProps = {
 const ACCENTS: Record<NavAccent, string> = {
   blue: "bg-accent-blue",
   orange: "bg-accent-orange",
+  purple: "bg-accent-purple",
   red: "bg-accent-red",
   green: "bg-accent-green",
   indigo: "bg-accent-indigo",

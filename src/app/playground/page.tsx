@@ -17,7 +17,7 @@ import { IconButton } from "@/components/ui/IconButton";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { PROJECTS } from "@/content/projects";
 import { RECOMMENDATIONS, WORK } from "@/content/home";
-import { NAV_ENTRIES } from "@/content/site";
+import { CONTACT_PATH, NAV_ENTRIES } from "@/content/site";
 import { jetbrainsMono } from "@/fonts/cases";
 
 export const metadata: Metadata = {
@@ -47,7 +47,7 @@ export default function PlaygroundPage() {
         note="Hover, press and tab through them to see the other states."
       >
         <div className="flex flex-wrap gap-3">
-          <Button>Get in touch</Button>
+          <Button href={CONTACT_PATH}>Get in touch</Button>
           <Button variant="secondary">Download CV</Button>
           <Button href={DEMO_HREF}>Open link</Button>
           <Button disabled>Get in touch</Button>

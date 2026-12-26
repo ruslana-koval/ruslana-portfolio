@@ -7,9 +7,15 @@ import {
   getProjectThumbnail,
   PROJECTS,
 } from "@/content/projects";
-import { NAV_ENTRIES, PROFILE, RESUME, SOCIAL } from "@/content/site";
+import {
+  CONTACT_PATH,
+  NAV_ENTRIES,
+  PROFILE,
+  RESUME,
+  SOCIAL,
+} from "@/content/site";
 
-/** What happens when an item is chosen. `href` is a page or a mail link. */
+/** What happens when an item is chosen. `href` is a page. */
 export type SearchTarget =
   | { type: "link"; href: string }
   | { type: "external"; href: string }
@@ -46,7 +52,7 @@ const getPages = (): SearchItem[] => [
       return {
         id: `page:${label}`,
         title: isHome ? "Home" : label,
-        meta: href.startsWith("mailto:") ? PROFILE.email : undefined,
+        meta: href === CONTACT_PATH ? PROFILE.email : undefined,
         keywords: isHome ? [label] : undefined,
         icon,
         target: { type: "link", href },

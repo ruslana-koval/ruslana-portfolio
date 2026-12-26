@@ -14,6 +14,7 @@ export type IconName =
   | "nav-about"
   | "nav-contact"
   | "nav-experiments"
+  | "nav-history"
   | "nav-linkedin"
   | "nav-work"
   | "search"

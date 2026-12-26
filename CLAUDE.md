@@ -1,7 +1,7 @@
 # Ruslana Portfolio
 
-macOS-window style portfolio for a product designer. Pages in v1: Home, About
-and five case studies (LunaFlow, CourtSpace, Estateon, The Coat, Sono).
+macOS-window style portfolio for a product designer. Pages in v1: Home, About,
+History, Contact and five case studies (LunaFlow, CourtSpace, Estateon, The Coat, Sono).
 
 Figma file key: `ffVpNI8eNlNSo9nQEF9fUR`, page "done".
 

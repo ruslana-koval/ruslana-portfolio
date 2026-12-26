@@ -4,7 +4,7 @@ export const ABOUT_INTRO = {
   eyebrow: "About",
   name: PROFILE.fullName,
   bio: "I’m a product designer with a background in graphic design. I work on SaaS, web and mobile products: research, user flows, UI and design systems, with AI-assisted workflows in Figma.",
-  // Figma also has "See my history". The History page is hidden for v1.
+  // Figma also has "See my history", left out for now.
   contactLabel: "Get in touch",
   portrait: "/images/about/portrait.jpg",
   portraitAlt:

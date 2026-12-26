@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { ABOUT_INTRO } from "@/content/about";
-import { PROFILE } from "@/content/site";
+import { CONTACT_PATH } from "@/content/site";
 
 export const AboutIntro = () => (
   <section className="flex flex-col gap-8 @3xl:flex-row @3xl:items-center @3xl:gap-12">
@@ -12,9 +12,7 @@ export const AboutIntro = () => (
         {ABOUT_INTRO.bio}
       </p>
       <div className="pt-3">
-        <Button href={`mailto:${PROFILE.email}`}>
-          {ABOUT_INTRO.contactLabel}
-        </Button>
+        <Button href={CONTACT_PATH}>{ABOUT_INTRO.contactLabel}</Button>
       </div>
     </div>
     <div className="relative aspect-91/110 w-full max-w-91 shrink-0 overflow-hidden rounded-card">
