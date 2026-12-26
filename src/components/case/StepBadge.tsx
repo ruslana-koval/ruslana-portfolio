@@ -16,7 +16,7 @@ export const StepBadge = ({
     className={classNames(
       "flex w-fit flex-col items-start gap-1.5 rounded-3xl px-4 pt-4 pb-3.5",
       isAccent
-        ? "bg-case-ember"
+        ? "bg-case-ember-fade"
         : "border border-line-faint bg-surface-subtle",
     )}
   >

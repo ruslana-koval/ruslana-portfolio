@@ -33,7 +33,7 @@
   --color-case-ember: var(--case-ember);
   --color-case-board: var(--case-board);
   --color-case-board-line: var(--case-board-line);
-  --background-image-case-ember: linear-gradient(
+  --background-image-case-ember-fade: linear-gradient(
     var(--case-ember-from),
     var(--case-ember-via) 45%,
     var(--case-ember-to)
