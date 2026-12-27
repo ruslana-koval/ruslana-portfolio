@@ -1,15 +1,13 @@
 "use client";
 
 import { IconButton, type IconButtonVariant } from "@/components/ui/IconButton";
-import { classNames } from "@/lib/class-names";
 import { toggleMotion, useMotionPause } from "@/lib/motion-pause";
 
 type MotionToggleProps = {
   variant: IconButtonVariant;
-  /** Steps aside while a part of the page shows its own button. */
+  /** Steps aside while it would cover a part of the page. */
   isFloating?: boolean;
   className?: string;
-  buttonClassName?: string;
 };
 
 /**
@@ -20,10 +18,9 @@ export const MotionToggle = ({
   variant,
   isFloating = false,
   className,
-  buttonClassName,
 }: MotionToggleProps) => {
-  const { hasLoops, hasOwnToggle, isPaused } = useMotionPause();
-  if (!hasLoops || (isFloating && hasOwnToggle)) return null;
+  const { hasLoops, isFloatingHidden, isPaused } = useMotionPause();
+  if (!hasLoops || (isFloating && isFloatingHidden)) return null;
 
   const label = isPaused ? "Play animations" : "Pause animations";
 
@@ -35,7 +32,7 @@ export const MotionToggle = ({
         title={label}
         variant={variant}
         onClick={toggleMotion}
-        className={classNames("motion-reduce:hidden", buttonClassName)}
+        className="motion-reduce:hidden"
       />
     </div>
   );

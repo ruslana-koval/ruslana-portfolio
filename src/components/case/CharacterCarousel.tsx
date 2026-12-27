@@ -2,7 +2,6 @@
 
 import { CharacterCard } from "@/components/case/CharacterCard";
 import { IconButton } from "@/components/ui/IconButton";
-import { MotionToggle } from "@/components/ui/MotionToggle";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import type { CharacterContent } from "@/content/cases/types";
 import { classNames } from "@/lib/class-names";
@@ -26,7 +25,8 @@ type CharacterCarouselProps = Pick<
  */
 const OFFSETS = [-4, -3, -2, -1, 0, 1, 2, 3, 4];
 
-const ARROW = "md:absolute md:top-60 md:-translate-1/2 lg:size-10!";
+/** On the sides of the active card. On phones they lie on its edges. */
+const ARROW = "absolute top-60 z-20 -translate-1/2 lg:size-10!";
 
 /** Endless row of the character's states with the active one enlarged. */
 export const CharacterCarousel = ({
@@ -81,13 +81,13 @@ export const CharacterCarousel = ({
         {active.title}
       </p>
 
-      <div className="relative w-full">
+      <div className="relative w-full [--card-width:min(18.75rem,82cqw)]">
         <div
           {...swipeProps}
           role="group"
           aria-label={active.title}
           tabIndex={0}
-          className="relative h-146 touch-pan-y max-[22rem]:h-160 rounded-content select-none [--card-gap:0.75rem] [--card-width:min(18.75rem,82cqw)] [--first-step:calc((var(--card-width)+var(--tile-width))/2+var(--card-gap))] [--next-step:calc(var(--tile-width)+var(--card-gap))] [--tile-width:min(13.75rem,var(--card-width)*0.85)] md:h-126 md:[--card-gap:1rem]"
+          className="relative h-146 touch-pan-y max-[22rem]:h-160 rounded-content select-none [--card-gap:0.75rem] [--first-step:calc((var(--card-width)+var(--tile-width))/2+var(--card-gap))] [--next-step:calc(var(--tile-width)+var(--card-gap))] [--tile-width:min(13.75rem,var(--card-width)*0.85)] md:h-126 md:[--card-gap:1rem]"
         >
           {OFFSETS.map((offset) => {
             const cardPosition = position + offset;
@@ -107,51 +107,49 @@ export const CharacterCarousel = ({
           })}
         </div>
 
-        <div className="mt-6 flex items-center justify-center px-3 max-[22rem]:px-1 md:gap-4 md:px-0">
+        <div className="mt-6 flex items-center justify-center">
           <IconButton
             icon="chevron-left"
             label={previousLabel}
             variant="solid"
             onClick={() => move(-1)}
-            className={classNames(ARROW, "z-20 md:left-[calc(50%-10.75rem)]")}
+            className={classNames(
+              ARROW,
+              "left-[calc(50%-var(--card-width)/2)] md:left-[calc(50%-10.75rem)]",
+            )}
           />
-          <div className="relative flex min-w-0 items-center">
-            <div className="flex min-w-0">
-              {states.map(({ id, title }, index) => {
-                const isActive = index === activeIndex;
-  
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    aria-label={title}
-                    aria-current={isActive}
-                    onClick={() => goToIndex(index)}
-                    className="flex h-11 w-11 min-w-6 max-[22rem]:min-w-5 cursor-pointer items-center justify-center rounded-pill px-0.75 lg:h-6 lg:w-auto"
-                  >
-                    <span
-                      className={classNames(
-                        "h-1.5 rounded-pill",
-                        isActive ? "w-5.5 bg-case-accent" : "w-1.5 bg-surface/30",
-                      )}
-                    />
-                  </button>
-                );
-              })}
-            </div>
-            <MotionToggle
-              variant="solid"
-              className="shrink-0 max-md:mx-1 md:absolute md:left-full md:ml-2"
-              // The button is 36px, but the touch area is 44px.
-              buttonClassName="relative size-9! after:absolute after:-inset-1"
-            />
+          <div className="flex min-w-0">
+            {states.map(({ id, title }, index) => {
+              const isActive = index === activeIndex;
+
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  aria-label={title}
+                  aria-current={isActive}
+                  onClick={() => goToIndex(index)}
+                  className="flex h-11 w-8 min-w-6 cursor-pointer items-center justify-center rounded-pill px-0.75 md:w-11 lg:h-6 lg:w-auto"
+                >
+                  <span
+                    className={classNames(
+                      "h-1.5 rounded-pill",
+                      isActive ? "w-5.5 bg-case-accent" : "w-1.5 bg-surface/30",
+                    )}
+                  />
+                </button>
+              );
+            })}
           </div>
           <IconButton
             icon="chevron-right"
             label={nextLabel}
             variant="solid"
             onClick={() => move(1)}
-            className={classNames(ARROW, "z-20 md:left-[calc(50%+10.75rem)]")}
+            className={classNames(
+              ARROW,
+              "left-[calc(50%+var(--card-width)/2)] md:left-[calc(50%+10.75rem)]",
+            )}
           />
         </div>
       </div>

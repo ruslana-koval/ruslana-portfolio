@@ -5,7 +5,7 @@ const PAUSED_ATTRIBUTE = "data-motion-paused";
 
 const listeners = new Set<() => void>();
 let loopCount = 0;
-let ownToggleCount = 0;
+let hiddenToggleCount = 0;
 let isPaused = false;
 
 const notify = () => listeners.forEach((listener) => listener());
@@ -43,28 +43,28 @@ export const registerLoop = (onPauseChange: () => void) => {
 };
 
 /**
- * For a part of the page with a pause button of its own. The floating button
- * is hidden until the returned function is called.
+ * For a part of the page that the floating pause button would cover. It is
+ * hidden until the returned function is called.
  */
-export const claimToggle = () => {
-  ownToggleCount += 1;
+export const hideFloatingToggle = () => {
+  hiddenToggleCount += 1;
   notify();
 
   return () => {
-    ownToggleCount -= 1;
+    hiddenToggleCount -= 1;
     notify();
   };
 };
 
-const getHasOwnToggle = () => ownToggleCount > 0;
+const getIsFloatingHidden = () => hiddenToggleCount > 0;
 const getHasLoops = () => loopCount > 0;
 const getServerValue = () => false;
 
 export const useMotionPause = () => ({
   hasLoops: useSyncExternalStore(subscribe, getHasLoops, getServerValue),
-  hasOwnToggle: useSyncExternalStore(
+  isFloatingHidden: useSyncExternalStore(
     subscribe,
-    getHasOwnToggle,
+    getIsFloatingHidden,
     getServerValue,
   ),
   isPaused: useSyncExternalStore(subscribe, isMotionPaused, getServerValue),

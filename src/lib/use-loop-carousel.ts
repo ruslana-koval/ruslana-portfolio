@@ -7,7 +7,12 @@ import {
   type PointerEvent,
 } from "react";
 import { prefersReducedMotion } from "@/lib/motion";
-import { claimToggle, registerLoop, useMotionPause } from "@/lib/motion-pause";
+import {
+  hideFloatingToggle,
+  registerLoop,
+  useMotionPause,
+} from "@/lib/motion-pause";
+import { useIsPhone } from "@/lib/use-is-phone";
 
 const AUTOPLAY_MS = 4000;
 
@@ -23,6 +28,7 @@ export const wrapIndex = (position: number, count: number) =>
 /**
  * Carousel without ends. `position` keeps growing or shrinking instead of
  * jumping back to 0, so the row always moves in the direction of the step.
+ * On phones it moves only by hand.
  */
 export const useLoopCarousel = (count: number) => {
   const ref = useRef<HTMLDivElement>(null);
@@ -34,7 +40,9 @@ export const useLoopCarousel = (count: number) => {
 
   const activeIndex = wrapIndex(position, count);
   const { isPaused: isMotionPaused } = useMotionPause();
-  const isPaused = isMotionPaused || isHovered || isFocused || !isVisible;
+  const isPhone = useIsPhone();
+  const isPaused =
+    isPhone || isMotionPaused || isHovered || isFocused || !isVisible;
 
   useEffect(() => {
     const element = ref.current;
@@ -47,24 +55,24 @@ export const useLoopCarousel = (count: number) => {
     return () => observer.disconnect();
   }, []);
 
-  // The carousel has a pause button, so the floating one must not cover it.
   useEffect(() => {
+    if (!isPhone) return registerLoop(() => undefined);
+
+    // Nothing moves here on phones, so the pause button must not cover it.
     const element = ref.current;
     if (!element) return;
     let release: (() => void) | undefined;
     const observer = new IntersectionObserver(([entry]) => {
       release?.();
-      release = entry.isIntersecting ? claimToggle() : undefined;
+      release = entry.isIntersecting ? hideFloatingToggle() : undefined;
     });
     observer.observe(element);
-    const unregister = registerLoop(() => undefined);
 
     return () => {
       observer.disconnect();
       release?.();
-      unregister();
     };
-  }, []);
+  }, [isPhone]);
 
   // `position` restarts the wait after every manual step.
   useEffect(() => {
