@@ -474,9 +474,7 @@
 /* `static`: only a script reads these, so Tailwind would drop them. */
 @theme static {
   --color-snow: #ffffff;
-  --color-snow-clear: rgb(255 255 255 / 0);
-  --color-snow-shade: rgb(62 92 130 / 0.65); /* makes flakes visible on white */
-  --color-snow-shade-clear: rgb(62 92 130 / 0);
+  --color-snow-shade: rgb(120 140 170 / 0.25); /* outline of a flake on white */
 }
 
 /*
