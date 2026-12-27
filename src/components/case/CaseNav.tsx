@@ -5,6 +5,7 @@ import { SlidingLens } from "@/components/ui/SlidingLens";
 import { SteadyLabel } from "@/components/ui/SteadyLabel";
 import type { CaseStudy } from "@/content/cases/types";
 import { classNames } from "@/lib/class-names";
+import { landOnSection } from "@/lib/land-on-section";
 import { useActiveInView } from "@/lib/use-active-in-view";
 import { useActiveSection } from "@/lib/use-active-section";
 import { useOverflowEdges } from "@/lib/use-overflow-edges";
@@ -40,6 +41,7 @@ export const CaseNav = ({ items }: CaseNavProps) => {
                 <SlidingLens id={id} isActive={isActive} />
                 <a
                   href={`#${id}`}
+                  onClick={() => landOnSection(id)}
                   aria-current={isActive ? "location" : undefined}
                   className={classNames(
                     "flex h-full items-center justify-center rounded-pill px-3 text-center text-body-sm whitespace-nowrap transition duration-select ease-out motion-safe:active:scale-98 md:h-11 md:px-3.75 md:text-body lg:h-9",

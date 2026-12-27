@@ -15,7 +15,7 @@ export const TestingSection = ({
   findings,
   takeaways,
 }: TestingSectionProps) => (
-  <CaseSection id="testing" className="gap-8 @3xl:gap-10">
+  <CaseSection className="gap-8 @3xl:gap-10">
     <SectionHeader {...intro} />
     <ResultsTable {...results} />
     <div className="grid gap-6 @2xl:grid-cols-2">

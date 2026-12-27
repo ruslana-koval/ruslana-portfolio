@@ -15,7 +15,7 @@ export const OutcomeSection = ({
   value: { image, ...value },
   closing,
 }: OutcomeSectionProps) => (
-  <CaseSection navId="solution" className="gap-14 @3xl:gap-33">
+  <CaseSection className="gap-14 @3xl:gap-33">
     <TextBlock {...solution} className="max-w-118 @3xl:ml-40" />
     <div className={classNames(FULL_BLEED, "grid @2xl:grid-cols-2")}>
       <MediaCard isWide image={image} className={TILE} />

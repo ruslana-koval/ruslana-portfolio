@@ -31,7 +31,6 @@ export const HeroIntro = ({
 }: HeroIntroProps) => (
   <section
     id="overview"
-    data-nav-section="overview"
     data-scheme="dark"
     className={classNames(
       ANCHOR_OFFSET,

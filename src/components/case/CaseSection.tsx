@@ -1,29 +1,28 @@
 import type { ReactNode } from "react";
-import type { CaseSectionId } from "@/content/cases/types";
 import { classNames } from "@/lib/class-names";
 
-/** For every anchor of a case: room for the sticky header above a section. */
+/**
+ * For every anchor of a case: room for the sticky header above a section. Not
+ * more than the header and the gap in `useActiveSection`, or a click on a nav
+ * item would leave the item before it active.
+ */
 export const ANCHOR_OFFSET =
-  "scroll-mt-[calc(4rem+env(safe-area-inset-top))] md:scroll-mt-26";
+  "scroll-mt-[calc(3.25rem+env(safe-area-inset-top))] md:scroll-mt-21 lg:scroll-mt-19";
 
 type CaseSectionProps = {
   children: ReactNode;
-  /** Anchor for the case nav. */
+  /** Anchor of a nav item. Sections without one belong to the item above. */
   id?: string;
-  /** Nav item to highlight, when it is not the one of the section above. */
-  navId?: CaseSectionId;
   className?: string;
 };
 
 export const CaseSection = ({
   children,
   id,
-  navId,
   className,
 }: CaseSectionProps) => (
   <section
     id={id}
-    data-nav-section={navId ?? id}
     className={classNames(ANCHOR_OFFSET, "flex flex-col", className)}
   >
     {children}

@@ -10,7 +10,7 @@ import type {
 type EditorialFigureSectionProps = {
   intro: EditorialIntro;
   figure: FigureContent;
-  navId?: CaseSectionId;
+  id?: CaseSectionId;
   isFullBleed?: boolean;
   titleClassName?: string;
   /** Has to include the gap between the header and the picture. */
@@ -21,12 +21,12 @@ type EditorialFigureSectionProps = {
 export const EditorialFigureSection = ({
   intro,
   figure,
-  navId,
+  id,
   isFullBleed,
   titleClassName,
   className = "gap-10 @3xl:gap-16",
 }: EditorialFigureSectionProps) => (
-  <CaseSection navId={navId} className={className}>
+  <CaseSection id={id} className={className}>
     <EditorialHeader {...intro} titleClassName={titleClassName} />
     <CaseFigure {...figure} isFullBleed={isFullBleed} hasOwnRatio />
   </CaseSection>

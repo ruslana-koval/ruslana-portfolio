@@ -16,8 +16,9 @@ export const useActiveInView = <Row extends HTMLElement>(activeId: string) => {
     const rowBox = row.getBoundingClientRect();
     const itemBox = item.getBoundingClientRect();
     // Not `scrollIntoView`: that would also move the page.
-    row.scrollBy({
+    row.scrollTo({
       left:
+        row.scrollLeft +
         itemBox.left + itemBox.width / 2 - (rowBox.left + rowBox.width / 2),
       behavior: prefersReducedMotion() ? "instant" : "smooth",
     });

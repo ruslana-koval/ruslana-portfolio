@@ -19,7 +19,7 @@ export const GuidelineSection = ({
   intro,
   guideline: { eyebrow, typeface, note, cards, palette },
 }: GuidelineSectionProps) => (
-  <CaseSection id="design-system" className="gap-10 @3xl:gap-26">
+  <CaseSection className="gap-10 @3xl:gap-26">
     <EditorialHeader {...intro} />
     <div
       className={classNames(
