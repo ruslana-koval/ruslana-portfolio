@@ -21,11 +21,7 @@ const LAST_VISIBLE_OFFSET = 2;
 const getCardOpacity = (offset: number) => {
   const distance = Math.abs(offset);
   if (distance > LAST_VISIBLE_OFFSET) return "opacity-0";
-  return classNames(
-    distance === LAST_VISIBLE_OFFSET && "opacity-55",
-    // On phones only the next card peeks in.
-    offset < 0 && "max-md:opacity-0",
-  );
+  return classNames(distance === LAST_VISIBLE_OFFSET && "opacity-55");
 };
 
 const MOTION = "transition duration-slide ease-out";
@@ -62,7 +58,7 @@ export const CharacterCard = ({
       }
       className={classNames(
         MOTION,
-        "pointer-events-none absolute inset-y-0 left-0 w-(--card-width) translate-x-[calc(var(--near)*var(--first-step)+var(--far)*var(--next-step))] md:left-1/2 md:-ml-[calc(var(--card-width)/2)]",
+        "pointer-events-none absolute inset-y-0 left-1/2 -ml-[calc(var(--card-width)/2)] w-(--card-width) translate-x-[calc(var(--near)*var(--first-step)+var(--far)*var(--next-step))]",
         isActive && "z-10",
         getCardOpacity(offset),
       )}

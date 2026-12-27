@@ -2,11 +2,13 @@
 
 import { CharacterCard } from "@/components/case/CharacterCard";
 import { IconButton } from "@/components/ui/IconButton";
+import { MotionToggle } from "@/components/ui/MotionToggle";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import type { CharacterContent } from "@/content/cases/types";
 import { classNames } from "@/lib/class-names";
 import { useActiveInView } from "@/lib/use-active-in-view";
 import { useLoopCarousel, wrapIndex } from "@/lib/use-loop-carousel";
+import { useOverflowEdges } from "@/lib/use-overflow-edges";
 
 type CharacterCarouselProps = Pick<
   CharacterContent,
@@ -46,6 +48,7 @@ export const CharacterCarousel = ({
   } = useLoopCarousel(states.length);
   const active = states[activeIndex];
   const switchRef = useActiveInView<HTMLDivElement>(active.trigger);
+  useOverflowEdges(switchRef);
 
   return (
     <div
@@ -55,12 +58,12 @@ export const CharacterCarousel = ({
       aria-label={label}
       className="flex w-full flex-col items-center gap-7"
     >
-      {/* On phones the switch scrolls sideways instead of wrapping. */}
+      {/* On phones the switch scrolls sideways and fades where more follows. */}
       <div
         ref={switchRef}
-        className="scrollbar-hidden flex max-md:w-full max-md:snap-x max-md:overflow-x-auto max-md:overflow-y-hidden max-md:overscroll-x-contain max-md:px-4 max-md:pt-4"
+        className="scrollbar-hidden flex max-md:w-full max-md:min-w-0 max-md:snap-x max-md:scroll-px-4 max-md:overflow-x-auto max-md:overflow-y-hidden max-md:overscroll-x-contain max-md:pt-4 max-md:data-overflow-start:mask-l-from-[calc(100%-2.5rem)] max-md:data-overflow-end:mask-r-from-[calc(100%-2.5rem)]"
       >
-        <div className="mx-auto shrink-0">
+        <div className="mx-auto shrink-0 max-md:px-4">
           <SegmentedControl
             variant="accent"
             label={triggersLabel}
@@ -84,7 +87,7 @@ export const CharacterCarousel = ({
           role="group"
           aria-label={active.title}
           tabIndex={0}
-          className="relative h-146 touch-pan-y max-[22rem]:h-160 rounded-content select-none [--card-width:min(18.75rem,100cqw-4.5rem)] [--first-step:calc((var(--card-width)+var(--tile-width))/2+1rem)] [--next-step:calc(var(--tile-width)+1rem)] [--tile-width:min(13.75rem,var(--card-width)*0.85)] max-md:mx-4 md:h-126"
+          className="relative h-146 touch-pan-y max-[22rem]:h-160 rounded-content select-none [--card-gap:0.75rem] [--card-width:min(18.75rem,82cqw)] [--first-step:calc((var(--card-width)+var(--tile-width))/2+var(--card-gap))] [--next-step:calc(var(--tile-width)+var(--card-gap))] [--tile-width:min(13.75rem,var(--card-width)*0.85)] md:h-126 md:[--card-gap:1rem]"
         >
           {OFFSETS.map((offset) => {
             const cardPosition = position + offset;
@@ -104,7 +107,7 @@ export const CharacterCarousel = ({
           })}
         </div>
 
-        <div className="mt-6 flex items-center justify-center max-md:-mx-1 md:gap-4">
+        <div className="mt-6 flex items-center justify-center px-3 max-[22rem]:px-1 md:gap-4 md:px-0">
           <IconButton
             icon="chevron-left"
             label={previousLabel}
@@ -112,28 +115,36 @@ export const CharacterCarousel = ({
             onClick={() => move(-1)}
             className={classNames(ARROW, "z-20 md:left-[calc(50%-10.75rem)]")}
           />
-          <div className="flex min-w-0">
-            {states.map(({ id, title }, index) => {
-              const isActive = index === activeIndex;
-
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  aria-label={title}
-                  aria-current={isActive}
-                  onClick={() => goToIndex(index)}
-                  className="flex h-11 w-11 min-w-6 cursor-pointer items-center justify-center rounded-pill px-0.75 lg:h-6 lg:w-auto"
-                >
-                  <span
-                    className={classNames(
-                      "h-1.5 rounded-pill",
-                      isActive ? "w-5.5 bg-case-accent" : "w-1.5 bg-surface/30",
-                    )}
-                  />
-                </button>
-              );
-            })}
+          <div className="relative flex min-w-0 items-center">
+            <div className="flex min-w-0">
+              {states.map(({ id, title }, index) => {
+                const isActive = index === activeIndex;
+  
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-label={title}
+                    aria-current={isActive}
+                    onClick={() => goToIndex(index)}
+                    className="flex h-11 w-11 min-w-6 max-[22rem]:min-w-5 cursor-pointer items-center justify-center rounded-pill px-0.75 lg:h-6 lg:w-auto"
+                  >
+                    <span
+                      className={classNames(
+                        "h-1.5 rounded-pill",
+                        isActive ? "w-5.5 bg-case-accent" : "w-1.5 bg-surface/30",
+                      )}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+            <MotionToggle
+              variant="solid"
+              className="shrink-0 max-md:mx-1 md:absolute md:left-full md:ml-2"
+              // The button is 36px, but the touch area is 44px.
+              buttonClassName="relative size-9! after:absolute after:-inset-1"
+            />
           </div>
           <IconButton
             icon="chevron-right"

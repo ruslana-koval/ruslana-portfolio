@@ -75,6 +75,7 @@ export const AppShell = ({ searchIndex, children }: AppShellProps) => {
             />
             <MotionToggle
               variant="solid"
+              isFloating
               className="fixed right-4 bottom-4 z-30 lg:right-8 lg:bottom-6"
             />
             <div ref={contentRef} className="flex flex-1 flex-col">

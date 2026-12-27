@@ -17,7 +17,8 @@ export const CharacterSection = ({
   ...carousel
 }: CharacterSectionProps) => (
   <CaseSection>
-    <Reveal className="@container flex flex-col items-center gap-7 overflow-hidden rounded-cover bg-surface-chart pt-14 pb-12 text-ink-inverse">
+    {/* `clip`, because the browser can still scroll a `hidden` box sideways. */}
+    <Reveal className="@container flex flex-col items-center gap-7 overflow-hidden supports-[overflow:clip]:overflow-clip rounded-cover bg-surface-chart pt-14 pb-12 text-ink-inverse">
       <div className="flex flex-col items-center gap-3 px-3 text-center">
         <CaseTag>{tag}</CaseTag>
         <h2 className="text-display sm:text-display-2xl">

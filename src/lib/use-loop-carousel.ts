@@ -7,6 +7,7 @@ import {
   type PointerEvent,
 } from "react";
 import { prefersReducedMotion } from "@/lib/motion";
+import { claimToggle, registerLoop, useMotionPause } from "@/lib/motion-pause";
 
 const AUTOPLAY_MS = 4000;
 
@@ -32,7 +33,8 @@ export const useLoopCarousel = (count: number) => {
   const [isFocused, setIsFocused] = useState(false);
 
   const activeIndex = wrapIndex(position, count);
-  const isPaused = isHovered || isFocused || !isVisible;
+  const { isPaused: isMotionPaused } = useMotionPause();
+  const isPaused = isMotionPaused || isHovered || isFocused || !isVisible;
 
   useEffect(() => {
     const element = ref.current;
@@ -43,6 +45,25 @@ export const useLoopCarousel = (count: number) => {
     );
     observer.observe(element);
     return () => observer.disconnect();
+  }, []);
+
+  // The carousel has a pause button, so the floating one must not cover it.
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    let release: (() => void) | undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      release?.();
+      release = entry.isIntersecting ? claimToggle() : undefined;
+    });
+    observer.observe(element);
+    const unregister = registerLoop(() => undefined);
+
+    return () => {
+      observer.disconnect();
+      release?.();
+      unregister();
+    };
   }, []);
 
   // `position` restarts the wait after every manual step.
