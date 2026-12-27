@@ -7,14 +7,12 @@ type PhotoTileProps = {
   onOpen: (event: MouseEvent<HTMLButtonElement>) => void;
 };
 
-export const PHOTO_FOLDER = "/images/about";
-
 /**
  * Opens the photo. Lifts and straightens on hover; the button itself stays
  * put. The parent is a `group/photo` and sets the place in the cloud.
  */
 export const PhotoTile = ({ photo, onOpen }: PhotoTileProps) => {
-  const { file, alt, width, height, rotation, focusY = 50 } = photo;
+  const { src, alt, width, height, rotation, focusY = 50 } = photo;
 
   return (
     <button
@@ -33,7 +31,7 @@ export const PhotoTile = ({ photo, onOpen }: PhotoTileProps) => {
         }
       >
         <Image
-          src={`${PHOTO_FOLDER}/${file}`}
+          src={src}
           alt={alt}
           fill
           sizes="(min-width: 1280px) 160px, 50vw"

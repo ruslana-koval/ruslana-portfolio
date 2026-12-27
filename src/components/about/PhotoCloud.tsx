@@ -33,8 +33,8 @@ const getStyle = (photo: CloudPhoto) => {
 export const PhotoCloud = ({ children }: PhotoCloudProps) => {
   const { rootRef, listRef } = usePhotoSphere(CLOUD_PHOTOS);
   const [opened, setOpened] = useState<{
-    photo: CloudPhoto;
-    origin: DOMRect;
+    startIndex: number;
+    opener: HTMLElement;
   } | null>(null);
 
   return (
@@ -48,10 +48,10 @@ export const PhotoCloud = ({ children }: PhotoCloudProps) => {
         // 16px from the edges of the card on phones, so no tilted photo touches them.
         className="grid grid-cols-2 gap-3 max-sm:-mx-1 @xl:grid-cols-3 @3xl:contents"
       >
-        {CLOUD_PHOTOS.map((photo) => (
+        {CLOUD_PHOTOS.map((photo, index) => (
           <Reveal
             as="li"
-            key={photo.file}
+            key={photo.src}
             data-front={getRestPlace(photo).isFront ? "" : undefined}
             className="group/photo has-focus-visible:z-30! @3xl:absolute @3xl:top-(--y) @3xl:left-(--x) @3xl:w-(--width)"
             style={getStyle(photo)}
@@ -60,8 +60,8 @@ export const PhotoCloud = ({ children }: PhotoCloudProps) => {
               photo={photo}
               onOpen={(event) =>
                 setOpened({
-                  photo,
-                  origin: event.currentTarget.getBoundingClientRect(),
+                  startIndex: index,
+                  opener: event.currentTarget,
                 })
               }
             />

@@ -102,9 +102,10 @@ export const LANGUAGES = {
 export type PhotoDepth = "front" | "near" | "middle" | "far";
 
 export type CloudPhoto = {
-  /** File in /public/images/about/. */
-  file: string;
-  /** What the photo shows. */
+  src: string;
+  /** Shown above the opened photo. */
+  caption: string;
+  /** What the photo shows, for screen readers. */
   alt: string;
   /** Place and size in the Figma cloud, in pixels. */
   x: number;
@@ -121,37 +122,27 @@ export type CloudPhoto = {
 export const BEYOND_WORK = {
   title: "Beyond work",
   text: "I will always choose an hour-long walk over a taxi, and the mountains over the sea. I draw energy from travel and live concerts; I attend Pilates three times a week, and at home, a collection of cute mugs, a fluffy cat, and a growing stack of books for my future library await me.",
+  viewerLabel: "Photo viewer",
+  previousPhotoLabel: "Previous photo",
+  nextPhotoLabel: "Next photo",
   closePhotoLabel: "Close",
+  credit: "Photo: Ruslana Koval",
   chips: ["Mountains > sea", "Pilates", "Concerts", "Cat & books"],
 };
 
 export const CLOUD_PHOTOS: CloudPhoto[] = [
-  // 01
-  { file: "photo-01.jpg", alt: "Home desk under wall shelves full of books", x: 96, y: 40, width: 120, height: 150, depth: "front", rotation: -3 },
-  // 02
-  { file: "photo-02.jpg", alt: "Tennis racket and balls on a bench by the net", x: 250, y: 10, width: 110, height: 80, depth: "near", rotation: 2 },
-  // 03
-  { file: "photo-03.jpg", alt: "Ruslana in a red checked shirt in front of a concert stage", x: 420, y: 0, width: 96, height: 124, depth: "middle", rotation: -2 },
-  // 04
-  { file: "photo-04.jpg", alt: "Pink yoga mat with weights, a cushion and a water bottle", x: 560, y: 30, width: 140, height: 96, depth: "front", rotation: 2, focusY: 75 },
-  // 05
-  { file: "photo-05.jpg", alt: "Grey cat lying on a bed next to a bookshelf", x: 740, y: 60, width: 110, height: 140, depth: "near", rotation: 3 },
-  // 06
-  { file: "photo-06.jpg", alt: "Gondolas on a canal in Venice", x: 860, y: 200, width: 90, height: 70, depth: "middle", rotation: -2 },
-  // 07
-  { file: "photo-07.jpg", alt: "Garden with cacti and a sun umbrella below a rocky mountain", x: 34, y: 220, width: 96, height: 80, depth: "near", rotation: 2 },
-  // 08
-  { file: "photo-08.jpg", alt: "Ruslana in front of the Fountain of Neptune in Florence", x: 150, y: 300, width: 130, height: 170, depth: "far", rotation: -2 },
-  // 10
-  { file: "photo-10.jpg", alt: "Grey cat in a hoodie by a Christmas tree", x: 600, y: 440, width: 100, height: 130, depth: "far", rotation: -3 },
-  // 11
-  { file: "photo-11.jpg", alt: "Seafood pasta and a glass of beer on a restaurant table", x: 760, y: 330, width: 150, height: 104, depth: "front", rotation: 3, focusY: 100 },
-  // 12
-  { file: "photo-12.jpg", alt: "Ruslana under the lights of a big Christmas tree at night", x: 480, y: 540, width: 120, height: 90, depth: "front", rotation: -2 },
-  // 13
-  { file: "photo-13.jpg", alt: "Ruslana posing with the Leaning Tower of Pisa", x: 260, y: 560, width: 90, height: 110, depth: "near", rotation: 3 },
-  // 14
-  { file: "photo-14.jpg", alt: "Handmade mugs with painted faces", x: 700, y: 560, width: 96, height: 72, depth: "middle", rotation: 2, focusY: 87 },
-  // 15
-  { file: "photo-15.jpg", alt: "Clouds over forested mountains", x: 20, y: 470, width: 84, height: 110, depth: "middle", rotation: -3 },
+  { src: "/images/about/photo-01.jpg", caption: "My desk and the start of my home library", alt: "Home desk under wall shelves full of books", x: 96, y: 40, width: 120, height: 150, depth: "front", rotation: -3 },
+  { src: "/images/about/photo-02.jpg", caption: "Tennis practice", alt: "Tennis racket and balls on a bench by the net", x: 250, y: 10, width: 110, height: 80, depth: "near", rotation: 2 },
+  { src: "/images/about/photo-03.jpg", caption: "Imagine Dragons, Prague", alt: "Ruslana in a red checked shirt in front of a concert stage", x: 420, y: 0, width: 96, height: 124, depth: "middle", rotation: -2 },
+  { src: "/images/about/photo-04.jpg", caption: "Pilates, three times a week", alt: "Pink yoga mat with weights, a cushion and a water bottle", x: 560, y: 30, width: 140, height: 96, depth: "front", rotation: 2, focusY: 75 },
+  { src: "/images/about/photo-05.jpg", caption: "Shusha, my cat", alt: "Grey cat lying on a bed next to a bookshelf", x: 740, y: 60, width: 110, height: 140, depth: "near", rotation: 3 },
+  { src: "/images/about/photo-06.jpg", caption: "Venice, 2026", alt: "Gondolas on a canal in Venice", x: 860, y: 200, width: 90, height: 70, depth: "middle", rotation: -2 },
+  { src: "/images/about/photo-07.jpg", caption: "Beldibi, Türkiye", alt: "Garden with cacti and a sun umbrella below a rocky mountain", x: 34, y: 220, width: 96, height: 80, depth: "near", rotation: 2 },
+  { src: "/images/about/photo-08.jpg", caption: "Florence, 2026", alt: "Ruslana in front of the Fountain of Neptune in Florence", x: 150, y: 300, width: 130, height: 170, depth: "far", rotation: -2 },
+  { src: "/images/about/photo-10.jpg", caption: "Shusha, holiday edition", alt: "Grey cat in a hoodie by a Christmas tree", x: 600, y: 440, width: 100, height: 130, depth: "far", rotation: -3 },
+  { src: "/images/about/photo-11.jpg", caption: "Seafood dinner in Rimini, Italy", alt: "Seafood pasta and a glass of beer on a restaurant table", x: 760, y: 330, width: 150, height: 104, depth: "front", rotation: 3, focusY: 100 },
+  { src: "/images/about/photo-12.jpg", caption: "Christmas lights in Kyiv", alt: "Ruslana under the lights of a big Christmas tree at night", x: 480, y: 540, width: 120, height: 90, depth: "front", rotation: -2 },
+  { src: "/images/about/photo-13.jpg", caption: "Pisa", alt: "Ruslana posing with the Leaning Tower of Pisa", x: 260, y: 560, width: 90, height: 110, depth: "near", rotation: 3 },
+  { src: "/images/about/photo-14.jpg", caption: "Part of my mug collection", alt: "Handmade mugs with painted faces", x: 700, y: 560, width: 96, height: 72, depth: "middle", rotation: 2, focusY: 87 },
+  { src: "/images/about/photo-15.jpg", caption: "Above the clouds, Verkhovyna, Ukraine", alt: "Clouds over forested mountains", x: 20, y: 470, width: 84, height: 110, depth: "middle", rotation: -3 },
 ];
