@@ -72,7 +72,7 @@ export const SegmentedControl = <Value extends string>({
         const isSelected = option.value === value;
 
         return (
-          <span key={option.value} className="relative shrink-0 snap-center">
+          <span key={option.value} className="relative flex shrink-0 snap-center">
             <SlidingLens
               id={option.value}
               isActive={isSelected}

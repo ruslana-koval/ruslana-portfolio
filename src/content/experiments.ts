@@ -105,52 +105,6 @@ const EXPERIMENTS: Experiment[] = [
     links: { demo: "https://goncharne-kolo.vercel.app" },
     size: "large",
   },
-  {
-    slug: "lunaflow-dashboard",
-    title: "LunaFlow dashboard fly-over",
-    text: "A short 3D pass over the dashboard, made as a quick presentation for the case hero.",
-    tags: ["Motion", "3D"],
-    year: 2026,
-    media: {
-      type: "video",
-      src: "/videos/lunaflow/hero-luna-dashboard.mp4",
-      poster: "/videos/lunaflow/hero-luna-dashboard-poster.jpg",
-      alt: "The camera flies over the LunaFlow dashboard on a laptop.",
-      fit: "cover",
-    },
-    size: "large",
-  },
-  {
-    slug: "luna-states",
-    title: "Luna’s five states",
-    text: "The mascot reacts to login time, progress, deadlines and breaks.",
-    tags: ["Motion"],
-    year: 2026,
-    media: {
-      type: "image",
-      src: "/images/lunaflow/luna-state-morning.png",
-      alt: "Luna, a girl with cat ears and headphones, writes on a tablet.",
-      fit: "contain",
-      backdrop: "lilac",
-    },
-    size: "tall",
-  },
-  {
-    slug: "sono-logo",
-    title: "Sono logo remix",
-    text: "An animated take on the Sono mark.",
-    tags: ["Motion"],
-    year: 2025,
-    media: {
-      type: "video",
-      src: "/videos/sono/logo.mp4",
-      // The last frame: the first one is an empty orange background.
-      poster: "/videos/sono/logo-poster.jpg",
-      alt: "The Sono logo, an orange sound wave on a black tile, draws itself.",
-      fit: "cover",
-    },
-    size: "normal",
-  },
 ];
 
 export const getExperiments = (filter: ExperimentFilter) =>
