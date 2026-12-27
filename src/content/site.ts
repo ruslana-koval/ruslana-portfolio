@@ -7,7 +7,7 @@ export const PROFILE = {
   name: "Ruslana",
   fullName: "Ruslana Koval",
   role: "Product designer, Irpin",
-  status: "Open to projects",
+  status: "Open to work",
   location: "Irpin, Ukraine",
   // "Europe/Kyiv" is the newer name, but older browsers only know this one.
   timeZone: "Europe/Kiev",
@@ -67,12 +67,12 @@ export const NAV_ENTRIES: NavEntry[] = [
 ];
 
 export const RESUME = {
-  title: "Resume",
-  meta: "PDF · 0.8 MB",
+  title: "CV",
+  meta: "PDF · 0.7 MB",
   /** The file. `pageHref` shows it on the site. */
   href: "/Ruslana-Koval-Product-Designer-CV.pdf",
   pageHref: "/cv",
   viewerTitle: `${PROFILE.fullName} · CV`,
   downloadLabel: "Download PDF",
-  closeLabel: "Close resume",
+  closeLabel: "Close CV",
 } as const;

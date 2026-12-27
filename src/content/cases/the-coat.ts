@@ -265,7 +265,7 @@ export const THE_COAT: TheCoatStudy = {
         name: "Mulish",
       },
       note: {
-        label: "Guide line",
+        label: "Guideline",
         text: "Mulish is a calm sans serif that works for lookbook headings and card prices alike. Colour appears only on action buttons, so photos and looks stay the main thing on screen.",
       },
       cards: {

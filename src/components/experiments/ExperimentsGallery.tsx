@@ -10,6 +10,7 @@ import {
   EXPERIMENT_FILTERS,
   EXPERIMENTS_PAGE,
   getExperiments,
+  HAS_EXPERIMENT_FILTERS,
   type Experiment,
   type ExperimentFilter,
 } from "@/content/experiments";
@@ -37,17 +38,20 @@ export const ExperimentsGallery = ({
 
   return (
     <div className="flex flex-col gap-10">
-      <div>
-        <SegmentedControl
-          label={filterLabel}
-          options={EXPERIMENT_FILTERS}
-          value={filter}
-          onChange={onFilterChange}
-          variant="plain"
-        />
-      </div>
+      {HAS_EXPERIMENT_FILTERS && (
+        <div>
+          <SegmentedControl
+            label={filterLabel}
+            options={EXPERIMENT_FILTERS}
+            value={filter}
+            onChange={onFilterChange}
+            variant="plain"
+          />
+        </div>
+      )}
       <p role="status" className="sr-only">
-        {experiments.length} experiments shown
+        {experiments.length}{" "}
+        {experiments.length === 1 ? "experiment" : "experiments"} shown
       </p>
       <div>
         <ul

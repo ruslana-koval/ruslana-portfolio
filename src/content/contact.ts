@@ -11,7 +11,7 @@ export const CONTACT_PAGE = {
   copiedLabel: "Copied",
   copyFailedLabel: "Could not copy",
   facts: [
-    { label: "Availability", value: "Open to work now" },
+    { label: "Availability", value: "Open to work" },
     { label: "Answers", value: "Within a day" },
     { label: "Based in", value: "Irpin · remote" },
   ],

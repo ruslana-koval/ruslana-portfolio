@@ -4,7 +4,7 @@ export const HERO = {
   title:
     "I design digital products and interfaces that are clear, useful and good to look at.",
   contactLabel: "Get in touch",
-  resumeLabel: "Download CV",
+  resumeLabel: "View CV",
 };
 
 export type Platform = "web" | "mobile";

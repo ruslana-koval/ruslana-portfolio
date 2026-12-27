@@ -62,7 +62,8 @@ const getPages = (): SearchItem[] => [
   {
     id: "page:cv",
     title: "CV",
-    meta: RESUME.title,
+    meta: RESUME.meta,
+    keywords: ["Resume"],
     icon: "file-text",
     target: { type: "link", href: RESUME.pageHref },
   },
@@ -117,7 +118,7 @@ const getActions = (): SearchItem[] => [
   {
     id: "action:open-cv",
     title: "Open CV",
-    keywords: [RESUME.title],
+    keywords: ["Resume"],
     icon: "file-text",
     target: { type: "cv" },
   },
@@ -125,7 +126,7 @@ const getActions = (): SearchItem[] => [
     id: "action:download-cv",
     title: "Download CV",
     meta: RESUME.meta,
-    keywords: [RESUME.title],
+    keywords: ["Resume"],
     icon: "download",
     target: { type: "download", href: RESUME.href },
   },

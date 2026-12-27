@@ -68,7 +68,7 @@ export const EXPERIMENTS_PAGE = {
   eyebrow: "Experiments",
   titleLines: ["Things I make", "between projects"],
   intro:
-    "Motion, prototypes and small coded tools: what I try while learning vibe coding, plus short clips from real work.",
+    "Prototypes and small coded tools I make while learning vibe coding.",
   filterLabel: "Filter experiments",
   empty: {
     title: "Nothing here yet",
@@ -112,6 +112,9 @@ export const getExperiments = (filter: ExperimentFilter) =>
     ({ draft, tags }) =>
       !draft && (filter === "all" || tags.includes(FILTER_TAGS[filter])),
   );
+
+/** One experiment leaves nothing to filter. */
+export const HAS_EXPERIMENT_FILTERS = getExperiments("all").length > 1;
 
 /** A filter without experiments stays hidden until the first one has its tag. */
 export const EXPERIMENT_FILTERS: { value: ExperimentFilter; label: string }[] =

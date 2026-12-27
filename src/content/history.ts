@@ -17,7 +17,7 @@ export const HISTORY_PAGE = {
   titleLines: ["From print", "to product"],
   intro:
     "Five years of graphic design for small businesses, then product design: SaaS, EdTech and mobile products from research to a working UI kit.",
-  resumeLabel: "Download CV",
+  resumeLabel: "View CV",
   contactLabel: "Get in touch",
 };
 

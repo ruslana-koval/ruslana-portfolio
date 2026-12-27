@@ -121,7 +121,7 @@ export type CloudPhoto = {
 
 export const BEYOND_WORK = {
   title: "Beyond work",
-  text: "I will always choose an hour-long walk over a taxi, and the mountains over the sea. I draw energy from travel and live concerts; I attend Pilates three times a week, and at home, a collection of cute mugs, a fluffy cat, and a growing stack of books for my future library await me.",
+  text: "I will always choose an hour-long walk over a taxi, and the mountains over the sea. I get my energy from travel and live concerts, and I do Pilates three times a week. At home I have a collection of cute mugs, a fluffy cat and a growing stack of books for my future library.",
   viewerLabel: "Photo viewer",
   previousPhotoLabel: "Previous photo",
   nextPhotoLabel: "Next photo",

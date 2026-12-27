@@ -5,7 +5,7 @@ const VIDEOS = "/videos/lunaflow";
 
 export const LUNAFLOW: LunaFlowStudy = {
   slug: "lunaflow",
-  category: "Ed Platform",
+  category: "EdTech",
   logo: { src: `${IMAGES}/logo.svg`, alt: "", width: 56, height: 56 },
   nav: [
     { id: "overview", label: "Overview" },
@@ -28,7 +28,7 @@ export const LUNAFLOW: LunaFlowStudy = {
   },
 
   overview: {
-    tag: "Ed Platform · SaaS · 2026",
+    tag: "EdTech · SaaS · 2026",
     title: "LunaFlow",
     paragraphs: [
       "LunaFlow is a learning platform for online courses. It brings courses, lessons, homework, team messages and the schedule into one place, and Luna, an AI planner, helps students build a realistic study plan.",

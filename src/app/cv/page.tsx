@@ -5,7 +5,7 @@ import { PROFILE } from "@/content/site";
 import { getPageMetadata } from "@/lib/page-metadata";
 
 export const metadata = getPageMetadata({
-  title: "Resume — Ruslana, Product Designer",
+  title: "CV — Ruslana, Product Designer",
   description: `CV of ${PROFILE.fullName}, product designer.`,
   path: "/cv",
 });

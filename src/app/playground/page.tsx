@@ -48,7 +48,7 @@ export default function PlaygroundPage() {
       >
         <div className="flex flex-wrap gap-3">
           <Button href={CONTACT_PATH}>Get in touch</Button>
-          <Button variant="secondary">Download CV</Button>
+          <Button variant="secondary">View CV</Button>
           <Button href={DEMO_HREF}>Open link</Button>
           <Button disabled>Get in touch</Button>
           <Button variant="secondary" disabled>
