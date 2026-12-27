@@ -72,7 +72,7 @@ export const EDUCATION = {
       year: "2023",
       name: "UI/UX, GoIT IT School",
       description:
-        "UX research, wireframing, user flows and adaptive design. Course projects: a café website redesign, a lost-pet finder web service (team project) and a landing page.",
+        "UX research, wireframing, user flows and adaptive design. Course projects: a café website redesign, an Android app for finding lost pets (team project) and a landing page.",
     },
     {
       year: "2019",

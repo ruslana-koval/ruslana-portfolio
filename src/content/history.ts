@@ -68,6 +68,8 @@ export const HISTORY_LISTS: HistoryList[] = [
         accent: "indigo",
         title: "UI/UX Design",
         place: "GoIT IT School · online",
+        description:
+          "Team project: an Android app for finding lost pets. I worked on the UX/UI design in a Scrum team.",
         period: "2023",
       },
       {

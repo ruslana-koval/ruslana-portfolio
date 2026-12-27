@@ -77,7 +77,7 @@ export const CV = {
       {
         year: "2023",
         name: "UI/UX Design",
-        school: "GoIT IT School · team project: lost-pet finder web service",
+        school: "GoIT IT School · team project: lost-pet finder Android app",
       },
       {
         year: "2019",
