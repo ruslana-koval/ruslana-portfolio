@@ -32,7 +32,7 @@ export const CvSheet = ({ className }: CvSheetProps) => {
               key={href}
               href={href}
               {...(href.startsWith("http") && NEW_TAB)}
-              className="inline-flex items-center rounded-glyph text-accent-indigo underline-offset-4 hover:underline max-sm:min-h-11"
+              className="inline-flex items-center rounded-glyph text-accent-indigo underline-offset-4 hover:underline max-sm:min-h-11 sm:min-h-6"
             >
               {label}
             </a>

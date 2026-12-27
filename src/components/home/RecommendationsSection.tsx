@@ -19,7 +19,7 @@ export const RecommendationsSection = () => (
           href={PROFILE.recommendationsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center rounded-glyph text-body-lg text-ink-secondary underline underline-offset-2 transition-colors duration-hover ease-out hover:text-ink max-lg:min-h-11"
+          className="inline-flex items-center rounded-glyph text-body-lg text-ink-secondary underline underline-offset-2 transition-colors duration-hover ease-out hover:text-ink max-lg:min-h-11 lg:min-h-6"
         >
           {RECOMMENDATIONS.seeAllLabel}
         </a>

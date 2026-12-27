@@ -88,6 +88,8 @@
   /* Accents */
   --color-accent-blue: #0a84ff;
   --color-accent-orange: #ff9f0a;
+  --color-accent-blue-deep: #0071e3; /* under white text: 4.5:1 */
+  --color-accent-orange-deep: #b85c00; /* under white text: 4.5:1 */
   --color-accent-purple: #bf5af2;
   --color-accent-red: #ff375f;
   --color-accent-green: #30d158;
@@ -451,12 +453,12 @@
   --text-label-caps--letter-spacing: 0.1em;
   --text-label-caps--font-weight: 600;
 
-  --text-badge: 0.6875rem;
+  --text-badge: 0.75rem; /* 11px in Figma: hard to read */
   --text-badge--line-height: 1.2;
   --text-badge--font-weight: 600;
 
   /* Project card text: raw values in Figma, no text styles */
-  --text-cover-meta: 0.6875rem;
+  --text-cover-meta: 0.75rem; /* 11px in Figma: hard to read */
   --text-cover-meta--line-height: 1rem;
   --text-cover-meta--font-weight: 400;
 
@@ -680,6 +682,13 @@
   :focus-visible {
     outline: 3px solid var(--color-focus-ring);
     outline-offset: 2px;
+  }
+
+  /* The pause button. Videos and timers stop in `motion-pause.ts`. */
+  [data-motion-paused] *,
+  [data-motion-paused] ::before,
+  [data-motion-paused] ::after {
+    animation-play-state: paused !important;
   }
 
   /* Baseline only: framer-motion animations must also use useReducedMotion. */

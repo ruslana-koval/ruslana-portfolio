@@ -2,6 +2,9 @@ import type { ReactNode } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { classNames } from "@/lib/class-names";
 
+/** Target of the "Skip to content" link. */
+export const MAIN_ID = "main-content";
+
 type ContentCardProps = {
   children: ReactNode;
   /** Case studies: sections run edge to edge and set their own padding. */
@@ -29,8 +32,11 @@ export const ContentCard = ({
     )}
   >
     <main
+      id={MAIN_ID}
+      // Lets the skip link move the keyboard focus here.
+      tabIndex={-1}
       className={classNames(
-        "flex-1",
+        "flex-1 outline-none",
         !isFullBleed && classNames(SIDE_PADDING, "pt-8 sm:pt-14"),
       )}
     >

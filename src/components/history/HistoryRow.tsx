@@ -4,8 +4,8 @@ import { classNames } from "@/lib/class-names";
 type HistoryRowProps = { item: HistoryItem };
 
 const ACCENTS: Record<HistoryAccent, string> = {
-  blue: "bg-accent-blue",
-  orange: "bg-accent-orange",
+  blue: "bg-accent-blue-deep",
+  orange: "bg-accent-orange-deep",
   indigo: "bg-accent-indigo",
 };
 

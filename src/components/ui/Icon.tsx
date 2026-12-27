@@ -17,6 +17,8 @@ export type IconName =
   | "nav-history"
   | "nav-linkedin"
   | "nav-work"
+  | "pause"
+  | "play"
   | "search"
   | "sidebar";
 
@@ -26,7 +28,7 @@ type IconProps = {
 };
 
 /**
- * Decorative icon, exported from Figma (`nav-linkedin` is drawn to match). Used as a mask, so it takes the text
+ * Decorative icon, exported from Figma (`nav-linkedin`, `pause` and `play` are drawn to match). Used as a mask, so it takes the text
  * colour of its parent and follows hover and disabled states.
  */
 export const Icon = ({ name, className = "size-4" }: IconProps) => {

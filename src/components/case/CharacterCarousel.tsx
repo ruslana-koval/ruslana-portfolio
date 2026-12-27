@@ -123,7 +123,7 @@ export const CharacterCarousel = ({
                   aria-label={title}
                   aria-current={isActive}
                   onClick={() => goToIndex(index)}
-                  className="flex h-11 w-11 min-w-6 cursor-pointer items-center justify-center rounded-pill px-0.75 lg:h-6 lg:w-auto lg:min-w-0"
+                  className="flex h-11 w-11 min-w-6 cursor-pointer items-center justify-center rounded-pill px-0.75 lg:h-6 lg:w-auto"
                 >
                   <span
                     className={classNames(

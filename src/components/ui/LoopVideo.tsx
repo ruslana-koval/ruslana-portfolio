@@ -1,6 +1,7 @@
 "use client";
 
 import { type CSSProperties, useEffect, useRef } from "react";
+import { isMotionPaused, registerLoop } from "@/lib/motion-pause";
 
 type LoopVideoProps = {
   src: string;
@@ -21,7 +22,8 @@ const VISIBLE_SHARE = 0.2;
 const LOAD_MARGIN = "50% 0px";
 
 /**
- * Silent looped video that plays only while it is on screen. There is no
+ * Silent looped video that plays only while it is on screen and the visitor has
+ * not paused the page. There is no
  * `autoPlay`, because it makes the browser download every video at once. Even
  * the metadata waits until the video is close to the screen.
  * With reduced motion the browser skips the source and shows the poster. A
@@ -44,7 +46,7 @@ export const LoopVideo = ({
     let isVisible = false;
 
     const update = () => {
-      if (isVisible && motionQuery.matches) {
+      if (isVisible && motionQuery.matches && !isMotionPaused()) {
         // Rejects when the browser blocks autoplay. The poster stays then.
         video.play().catch(() => undefined);
       } else {
@@ -79,8 +81,10 @@ export const LoopVideo = ({
     );
     loadObserver.observe(video);
     motionQuery.addEventListener("change", handleMotionChange);
+    const unregister = registerLoop(update);
 
     return () => {
+      unregister();
       observer.disconnect();
       loadObserver.disconnect();
       motionQuery.removeEventListener("change", handleMotionChange);

@@ -4,10 +4,13 @@ import { useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { CvViewerProvider } from "@/components/cv/CvViewerProvider";
 import { AppWindow } from "@/components/layout/AppWindow";
+import { MAIN_ID } from "@/components/layout/ContentCard";
 import { MenuDrawer } from "@/components/layout/MenuDrawer";
 import { Sidebar } from "@/components/layout/sidebar/Sidebar";
 import { TopBar } from "@/components/layout/TopBar";
 import { SearchProvider } from "@/components/search/SearchProvider";
+import { getButtonClasses } from "@/components/ui/Button";
+import { MotionToggle } from "@/components/ui/MotionToggle";
 import type { SearchGroup } from "@/content/search";
 import { classNames } from "@/lib/class-names";
 import { useRouteFade } from "@/lib/use-route-fade";
@@ -37,6 +40,15 @@ export const AppShell = ({ searchIndex, children }: AppShellProps) => {
   return (
     <CvViewerProvider>
       <SearchProvider index={searchIndex}>
+        <a
+          href={`#${MAIN_ID}`}
+          className={getButtonClasses(
+            "primary",
+            "fixed top-4 left-4 z-50 not-focus:sr-only",
+          )}
+        >
+          Skip to content
+        </a>
         <AppWindow>
           <aside
             aria-label="Sidebar"
@@ -60,6 +72,10 @@ export const AppShell = ({ searchIndex, children }: AppShellProps) => {
               showSidebarId={SHOW_SIDEBAR_ID}
               onShowSidebar={() => toggleSidebar(true)}
               onOpenMenu={() => setIsMenuOpen(true)}
+            />
+            <MotionToggle
+              variant="solid"
+              className="fixed right-4 bottom-4 z-30 lg:right-8 lg:bottom-6"
             />
             <div ref={contentRef} className="flex flex-1 flex-col">
               {children}
