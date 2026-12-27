@@ -471,6 +471,14 @@
   --text-cover-body--font-weight: 400;
 }
 
+/* `static`: only a script reads these, so Tailwind would drop them. */
+@theme static {
+  --color-snow: #ffffff;
+  --color-snow-clear: rgb(255 255 255 / 0);
+  --color-snow-shade: rgb(62 92 130 / 0.65); /* makes flakes visible on white */
+  --color-snow-shade-clear: rgb(62 92 130 / 0);
+}
+
 /*
  * 1px gradient border. A pseudo-element, because CSS borders cannot take a
  * gradient on rounded corners. It also keeps active rows from changing size.
