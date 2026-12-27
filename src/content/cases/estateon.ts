@@ -38,6 +38,7 @@ export const ESTATEON: EstateonStudy = {
   ],
   hero: {
     image: DASHBOARD_LAPTOP,
+    deviceCenter: 51.9,
     caption: "One workspace for a property portfolio",
   },
 

@@ -18,7 +18,7 @@ export const FirstVersionSection = ({
 }: FirstVersionSectionProps) => (
   <CaseSection className="gap-8 @3xl:gap-10.5">
     <SectionHeader {...intro} />
-    <div className="grid gap-8 @3xl:grid-cols-[474fr_468fr] @3xl:gap-10">
+    <div className="grid gap-8 @3xl:grid-cols-[minmax(0,474fr)_minmax(0,468fr)] @3xl:gap-10">
       <MediaCard {...wireframes} className="aspect-[474/463]" />
       <Reveal className="flex flex-col justify-between gap-8">
         <div className="flex flex-col items-start gap-3">

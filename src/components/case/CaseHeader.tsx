@@ -10,6 +10,7 @@ type CaseHeaderProps = {
   category: string;
   logo?: CaseImage;
   nav: CaseStudy["nav"];
+  isDark: boolean;
 };
 
 /** Neighbours in the project list. The list loops, so both always exist. */
@@ -21,46 +22,42 @@ const getNeighbours = (project: Project) => {
   };
 };
 
-/**
- * Glass bar that floats over the hero and follows the scroll. The sticky box
- * has no height, so the hero starts at the top of the card, under the bar.
- */
+/** Sticky bar with the name of the case, its sections and its neighbours. */
 export const CaseHeader = ({
   project,
   category,
   logo,
   nav,
+  isDark,
 }: CaseHeaderProps) => {
   const { previous, next } = getNeighbours(project);
 
   return (
-    <div className="sticky top-0 z-20 h-0">
-      <CaseHeaderBar>
-        <div className="grid items-center gap-3 md:p-1.5 md:grid-cols-[1fr_auto_1fr] md:pr-3 md:pl-5">
-          <p className="hidden items-center gap-1.5 text-body md:flex">
-            {logo && (
-              <Image {...logo} alt={logo.alt} className="size-6.25" />
-            )}
-            <span className="font-semibold">{project.title}</span>
-            <span className="font-medium max-xl:hidden">{category}</span>
-          </p>
-          <CaseNav items={nav} />
-          <div className="hidden justify-end gap-1.5 md:flex">
-            <IconLink
-              icon="chevron-left"
-              label={`Previous project: ${previous.title}`}
-              href={getProjectHref(previous)}
-              variant="glass"
-            />
-            <IconLink
-              icon="chevron-right"
-              label={`Next project: ${next.title}`}
-              href={getProjectHref(next)}
-              variant="glass"
-            />
-          </div>
+    <CaseHeaderBar isDark={isDark}>
+      <div className="grid items-center gap-3 md:p-1.5 md:grid-cols-[1fr_auto_1fr] md:pr-3 md:pl-5">
+        <p className="hidden items-center gap-1.5 text-body md:flex">
+          {logo && (
+            <Image {...logo} alt={logo.alt} className="size-6.25" />
+          )}
+          <span className="font-semibold">{project.title}</span>
+          <span className="font-medium max-xl:hidden">{category}</span>
+        </p>
+        <CaseNav items={nav} />
+        <div className="hidden justify-end gap-1.5 md:flex">
+          <IconLink
+            icon="chevron-left"
+            label={`Previous project: ${previous.title}`}
+            href={getProjectHref(previous)}
+            variant="glass"
+          />
+          <IconLink
+            icon="chevron-right"
+            label={`Next project: ${next.title}`}
+            href={getProjectHref(next)}
+            variant="glass"
+          />
         </div>
-      </CaseHeaderBar>
-    </div>
+      </div>
+    </CaseHeaderBar>
   );
 };

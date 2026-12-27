@@ -37,7 +37,7 @@ export const MediaMosaic = ({
     <div
       className={classNames(
         "grid gap-4",
-        isStacked ? "@2xl:grid-cols-[368fr_588fr]" : "@2xl:grid-cols-2",
+        isStacked ? "@2xl:grid-cols-[minmax(0,368fr)_minmax(0,588fr)]" : "@2xl:grid-cols-2",
       )}
     >
       <div className="relative">

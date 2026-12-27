@@ -1,13 +1,13 @@
-import { useEffect, useState } from "react";
-
-/** Always visible this close to the top of the page. */
-const TOP_ZONE_PX = 80;
+import { useEffect, useState, type RefObject } from "react";
 
 /** Smaller movements are a resting finger, not a change of direction. */
 const MIN_MOVE_PX = 8;
 
-/** `true` after scrolling down, `false` again after scrolling up. */
-export const useHideOnScroll = () => {
+/**
+ * `true` after scrolling down, `false` again after scrolling up. A sticky
+ * element that has not reached the top of the window yet always stays visible.
+ */
+export const useHideOnScroll = (stickyRef: RefObject<HTMLElement | null>) => {
   const [isHidden, setIsHidden] = useState(false);
 
   useEffect(() => {
@@ -20,7 +20,8 @@ export const useHideOnScroll = () => {
 
     const update = () => {
       const current = getScroll();
-      if (current <= TOP_ZONE_PX) {
+      const top = stickyRef.current?.getBoundingClientRect().top ?? 0;
+      if (top > 0) {
         setIsHidden(false);
       } else if (Math.abs(current - last) < MIN_MOVE_PX) {
         return;
@@ -32,7 +33,7 @@ export const useHideOnScroll = () => {
 
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
-  }, []);
+  }, [stickyRef]);
 
   return isHidden;
 };

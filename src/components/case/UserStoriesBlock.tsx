@@ -11,7 +11,7 @@ export const UserStoriesBlock = ({
   text,
   board,
 }: UserStoriesBlockProps) => (
-  <div className="grid items-center gap-8 @3xl:grid-cols-[468fr_474fr] @3xl:gap-10">
+  <div className="grid items-center gap-8 @3xl:grid-cols-[minmax(0,468fr)_minmax(0,474fr)] @3xl:gap-10">
     <Reveal className="flex flex-col items-start gap-3">
       <CaseTag>{tag}</CaseTag>
       <h3 className="text-h3">{title}</h3>

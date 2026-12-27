@@ -40,7 +40,7 @@ export const HeroIntro = ({
     <Glow className="-top-65 left-[33.5%] h-175 w-225 bg-case-ember/55 blur-glow-lg" />
     <Glow className="top-10 left-[67%] h-125 w-150 bg-case-accent/30 blur-glow-lg" />
 
-    <div className="flex flex-col px-3 pt-23 @3xl:px-6 @3xl:pt-25">
+    <div className="flex flex-col px-3 pt-23 max-md:pt-6 @3xl:px-6 @3xl:pt-25">
       <dl className="flex justify-between gap-4 px-2 @3xl:px-0">
         {meta.map(({ label, value }) => (
           <div key={label} className="flex flex-col gap-1">

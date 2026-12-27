@@ -8,20 +8,26 @@ import { classNames } from "@/lib/class-names";
 type CaseHeroProps = {
   image: CaseMedia;
   caption: string;
+  deviceCenter?: number;
   poster?: HeroPosterContent;
 };
 
-// On phones the frame is a square, so a wide picture runs past its sides.
-const SIZES = "(min-width: 1440px) 1144px, (min-width: 640px) 100vw, 150vw";
+// On phones the frame is less wide than the picture, so its sides are cut.
+const SIZES = "(min-width: 1440px) 1144px, (min-width: 768px) 100vw, 115vw";
 
-export const CaseHero = ({ image, caption, poster }: CaseHeroProps) => (
+export const CaseHero = ({
+  image,
+  caption,
+  deviceCenter,
+  poster,
+}: CaseHeroProps) => (
   <figure
     className={classNames(
       "relative overflow-hidden rounded-content bg-surface-panel",
       // On phones the caption of a poster stands below it and adds to the height.
       poster
         ? "@container md:aspect-[1144/760]"
-        : "aspect-square sm:aspect-[1144/760]",
+        : "aspect-4/3 md:aspect-[1144/760]",
     )}
   >
     {image.video ? (
@@ -30,6 +36,7 @@ export const CaseHero = ({ image, caption, poster }: CaseHeroProps) => (
         image={image}
         sizes={SIZES}
         loading="eager"
+        phoneCenter={deviceCenter}
       />
     ) : (
       <Image

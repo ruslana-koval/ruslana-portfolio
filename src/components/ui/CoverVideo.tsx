@@ -9,6 +9,8 @@ type CoverVideoProps = {
   image: { src: string; alt: string; width: number; height: number };
   sizes: string;
   loading?: "eager" | "lazy";
+  /** Point of the picture, in percent of its width, that phones centre on. */
+  phoneCenter?: number;
 };
 
 const FULL: Region = { x: 0, y: 0, width: 100, height: 100 };
@@ -32,7 +34,13 @@ const toCroppedBox = ({ x, y, width, height }: Region) =>
   });
 
 /** Fills its positioned parent like `object-fit: cover`. */
-export const CoverVideo = ({ video, image, sizes, loading }: CoverVideoProps) => {
+export const CoverVideo = ({
+  video,
+  image,
+  sizes,
+  loading,
+  phoneCenter = 50,
+}: CoverVideoProps) => {
   const { src, poster, screen } = video;
 
   if (!screen) {
@@ -52,12 +60,15 @@ export const CoverVideo = ({ video, image, sizes, loading }: CoverVideoProps) =>
     <span className="absolute inset-0 block overflow-hidden [container-type:size]">
       {/* Covers the parent as one piece, so the screen stays on the device. */}
       <span
-        className="absolute top-1/2 left-1/2 block -translate-1/2"
+        className="absolute top-1/2 left-1/2 block -translate-1/2 max-md:-translate-x-(--phone-center)"
         // The extra pixel hides a gap at the edge when sizes are rounded.
-        style={{
-          width: `calc(max(100cqw, ${100 * ratio}cqh) + 1px)`,
-          aspectRatio: ratio,
-        }}
+        style={
+          {
+            "--phone-center": toPercent(phoneCenter),
+            width: `calc(max(100cqw, ${100 * ratio}cqh) + 1px)`,
+            aspectRatio: ratio,
+          } as CSSProperties
+        }
       >
         <Image
           src={image.src}

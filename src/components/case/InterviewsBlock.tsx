@@ -11,7 +11,7 @@ export const InterviewsBlock = ({
   title,
   text,
 }: InterviewsBlockProps) => (
-  <div className="grid gap-3 @3xl:grid-cols-[474fr_496fr]">
+  <div className="grid gap-3 @3xl:grid-cols-[minmax(0,474fr)_minmax(0,496fr)]">
     <MediaCard {...board} className="aspect-square" />
     <Reveal className="flex flex-col justify-between gap-16 rounded-cover bg-surface-subtle p-6 sm:p-8">
       <CaseTag>{tag}</CaseTag>

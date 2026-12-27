@@ -45,7 +45,8 @@ export const PhotoCloud = ({ children }: PhotoCloudProps) => {
       {children}
       <ul
         ref={listRef}
-        className="grid grid-cols-3 items-center gap-4 @3xl:contents"
+        // 16px from the edges of the card on phones, so no tilted photo touches them.
+        className="grid grid-cols-2 gap-3 max-sm:-mx-1 @xl:grid-cols-3 @3xl:contents"
       >
         {CLOUD_PHOTOS.map((photo) => (
           <Reveal

@@ -34,7 +34,7 @@ export const BentoSection = ({
   <CaseSection className={className}>
     <div
       data-corners="compact"
-      className="grid gap-4 @2xl:grid-cols-[315fr_641fr]"
+      className="grid gap-4 @2xl:grid-cols-[minmax(0,315fr)_minmax(0,641fr)]"
     >
       <div className="flex flex-col gap-4">
         <BentoTile className="aspect-[308/307]">

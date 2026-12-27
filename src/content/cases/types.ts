@@ -327,7 +327,13 @@ export type CaseStudy = {
   logo?: CaseImage;
   nav: Array<{ id: CaseSectionId; label: string }>;
   hero:
-    | { image: CaseMedia; caption: string; poster?: HeroPosterContent }
+    | {
+        image: CaseMedia;
+        caption: string;
+        /** Middle of the device, in percent of the picture width. */
+        deviceCenter?: number;
+        poster?: HeroPosterContent;
+      }
     | HeroIntroContent;
 };
 

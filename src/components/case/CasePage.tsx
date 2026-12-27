@@ -29,12 +29,17 @@ export const CasePage = ({
   className,
 }: CasePageProps) => (
   <ContentCard isFullBleed isDark={isDark}>
-    <article data-case={study.slug} className={className}>
+    {/* On phones the nav stands between the hero and the text. */}
+    <article
+      data-case={study.slug}
+      className={classNames("max-md:flex max-md:flex-col", className)}
+    >
       <CaseHeader
         project={getProject(study.slug)}
         category={study.category}
         logo={study.logo}
         nav={study.nav}
+        isDark={isDark}
       />
       {"title" in study.hero ? (
         <HeroIntro {...study.hero} />
@@ -44,7 +49,7 @@ export const CasePage = ({
       {/* The header stays light: it is glass over the page. */}
       <div
         data-scheme={isDark ? "dark" : undefined}
-        className={classNames(SIDE_PADDING, "pt-10 sm:pt-16")}
+        className={classNames(SIDE_PADDING, "pt-10 max-md:order-2 max-md:pt-6 sm:pt-16")}
       >
         <div className="@container flex flex-col gap-18 lg:gap-26">
           {children}

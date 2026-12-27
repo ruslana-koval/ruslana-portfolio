@@ -645,6 +645,16 @@
     overflow: hidden;
   }
 
+  /*
+   * One column that never outgrows its box. Without it Safari 18 and older
+   * sizes the column by the `aspect-ratio` of its items, and the items by the
+   * column, until both are millions of pixels wide. `grid-cols-*`
+   * overrides it; write its `fr` columns as `minmax(0, 1fr)` for this reason.
+   */
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   :focus-visible {
     outline: 3px solid var(--color-focus-ring);
     outline-offset: 2px;

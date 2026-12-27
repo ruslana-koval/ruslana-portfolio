@@ -26,7 +26,7 @@ export const DesignSystemSection = ({
       <TypefaceCards {...typeface} />
       <SwatchRow swatches={swatches} />
     </div>
-    <div className="grid gap-3 @2xl:grid-cols-[453fr_517fr]">
+    <div className="grid gap-3 @2xl:grid-cols-[minmax(0,453fr)_minmax(0,517fr)]">
       <Reveal as="figure" className="relative aspect-[453/513] overflow-hidden rounded-cover bg-surface-panel">
         {library.image.video ? (
           <CoverVideo

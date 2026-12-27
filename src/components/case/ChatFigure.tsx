@@ -8,7 +8,7 @@ type ChatFigureProps = ChatAuditContent["chats"];
 export const ChatFigure = ({ images, source, date }: ChatFigureProps) => (
   <Reveal
     as="figure"
-    className="grid gap-5 @xl:grid-cols-2 @3xl:grid-cols-[363fr_363fr_206fr]"
+    className="grid gap-5 @xl:grid-cols-2 @3xl:grid-cols-[minmax(0,363fr)_minmax(0,363fr)_minmax(0,206fr)]"
   >
     {images.map((image) => (
       <Image

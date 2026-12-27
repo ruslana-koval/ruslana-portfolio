@@ -53,12 +53,12 @@ export const UiKitSection = ({
         );
       })}
     </ol>
-    <div className="grid gap-3 @2xl:grid-cols-[474fr_486fr] @3xl:mt-26">
+    <div className="grid gap-3 @2xl:grid-cols-[minmax(0,474fr)_minmax(0,486fr)] @3xl:mt-26">
       <MediaCard
         image={board.image}
         tag={board.tag}
         tagVariant="dark"
-        className="aspect-square"
+        className="aspect-[1062/1064]"
       />
       <GlowCard {...library} className="min-h-80 gap-10 @3xl:gap-18" />
     </div>
