@@ -21,6 +21,7 @@ export const LUNAFLOW: LunaFlowStudy = {
       height: 1176,
       video: {
         src: `${VIDEOS}/hero-luna-dashboard.mp4`,
+        phoneSrc: `${VIDEOS}/hero-luna-dashboard-phone.mp4`,
         poster: `${VIDEOS}/hero-luna-dashboard-poster.jpg`,
       },
     },

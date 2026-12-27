@@ -26,6 +26,7 @@ const CARD_VIDEOS = "/videos/cards";
 /** Size of all covers in `/images/home`. */
 export const COVER_SIZE = { width: 1400, height: 1075 } as const;
 
+/** In the order of the Home page, which the sidebar and the case arrows follow. */
 export const PROJECTS: Project[] = [
   {
     slug: "lunaflow",
@@ -55,15 +56,6 @@ export const PROJECTS: Project[] = [
         radius: "15.5% / 7%",
       },
     },
-  },
-  {
-    slug: "estateon",
-    title: "Estateon",
-    sidebarMeta: "SaaS, 2025",
-    cardMeta: "SaaS / 2025",
-    description: "Real estate management SaaS",
-    searchDescription:
-      "Estateon case study: a SaaS concept for property management companies that keeps buildings, contracts, investors and income in one web app.",
   },
   {
     slug: "the-coat",
@@ -97,6 +89,15 @@ export const PROJECTS: Project[] = [
       src: `${CARD_VIDEOS}/sono.mp4`,
       poster: `${CARD_VIDEOS}/sono-poster.jpg`,
     },
+  },
+  {
+    slug: "estateon",
+    title: "Estateon",
+    sidebarMeta: "SaaS, 2025",
+    cardMeta: "SaaS / 2025",
+    description: "Real estate management SaaS",
+    searchDescription:
+      "Estateon case study: a SaaS concept for property management companies that keeps buildings, contracts, investors and income in one web app.",
   },
 ];
 

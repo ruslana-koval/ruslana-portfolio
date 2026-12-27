@@ -34,7 +34,7 @@ export const WORK: {
   items: [
     {
       slug: "lunaflow",
-      platforms: ["web"],
+      platforms: ["web", "mobile"],
       cover: "/images/home/lunaflow-cover.jpg",
       coverAlt: "Learning dashboard with the Luna AI planner on a laptop",
     },

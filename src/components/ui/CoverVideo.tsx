@@ -41,16 +41,29 @@ export const CoverVideo = ({
   loading,
   phoneCenter = 50,
 }: CoverVideoProps) => {
-  const { src, poster, screen } = video;
+  const { src, phoneSrc, poster, screen } = video;
 
   if (!screen) {
     return (
-      <LoopVideo
-        src={src}
-        poster={poster}
-        label={image.alt || undefined}
-        className="absolute inset-0 size-full object-cover"
-      />
+      <>
+        {/* Not the `poster` attribute: that has one size for every screen. */}
+        <Image
+          src={poster}
+          alt=""
+          fill
+          sizes={sizes}
+          loading={loading}
+          fetchPriority={loading === "eager" ? "high" : undefined}
+          className="object-cover"
+        />
+        <LoopVideo
+          src={src}
+          phoneSrc={phoneSrc}
+          hasBackdrop
+          label={image.alt || undefined}
+          className="absolute inset-0 size-full object-cover"
+        />
+      </>
     );
   }
 

@@ -4,6 +4,8 @@ export type Region = { x: number; y: number; width: number; height: number };
 /** Silent looped video. The poster shows before it plays. */
 export type LoopVideoSource = {
   src: string;
+  /** Smaller file for phones. */
+  phoneSrc?: string;
   poster: string;
   /**
    * For a recording of a device screen: where the screen is in the still
