@@ -68,7 +68,7 @@ export const NAV_ENTRIES: NavEntry[] = [
 
 export const RESUME = {
   title: "Resume",
-  meta: "PDF · 0.9 MB",
+  meta: "PDF · 0.8 MB",
   /** The file. `pageHref` shows it on the site. */
   href: "/Ruslana-Koval-Product-Designer-CV.pdf",
   pageHref: "/cv",

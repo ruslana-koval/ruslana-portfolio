@@ -65,11 +65,11 @@ export const LUNAFLOW: LunaFlowStudy = {
         "I'm LunaFlow's AI planner. Keep scrolling, I'll show you around.",
     },
     metrics: [
-      { value: "100%", caption: "task success across all tasks, 0% drop-off" },
+      { value: "100%", caption: "task success with 4 participants, 0% drop-off" },
       { value: "9/10", caption: "average ease rating for the first task" },
       {
         value: "72.7%",
-        caption: "misclicks on the study-days step, fixed in the final design",
+        caption: "misclicks on the study-days step, redesigned but not retested",
       },
       {
         value: "95 s",
@@ -448,7 +448,7 @@ export const LUNAFLOW: LunaFlowStudy = {
         {
           icon: "list",
           label: "Decision 01",
-          title: "One daily plan instead of five apps",
+          title: "One daily plan instead of four places",
           text: "Answers the 46% and the 4 places.",
         },
         {
@@ -507,7 +507,7 @@ export const LUNAFLOW: LunaFlowStudy = {
       tag: "Usability test",
       title: "Where the interface makes people hesitate",
       paragraphs: [
-        "I tested the First version prototype in Maze with five tasks. The table shows the four core scenarios: starting the first lesson, submitting homework, setting up a study schedule and connecting Google Calendar.",
+        "I tested the First version prototype in Maze with 4 participants and five tasks. The table shows the four core scenarios: starting the first lesson, submitting homework, setting up a study schedule and connecting Google Calendar.",
         "Besides task success, I looked at heatmaps, time on screen and misclicks: they show where the interface makes people hesitate, even when the task gets done in the end. The table averages each whole task; the cards below show the single screen where people hesitated most.",
       ],
     },
@@ -666,7 +666,7 @@ export const LUNAFLOW: LunaFlowStudy = {
       items: [
         {
           title: "The flow works; the friction is in the details.",
-          text: "Every scenario was completed, so the architecture is right; the problems are in the hierarchy of specific screens.",
+          text: "All 4 participants completed every scenario. The problems I saw are in the hierarchy of specific screens.",
         },
         {
           title: "Words ≠ behaviour.",

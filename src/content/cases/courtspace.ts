@@ -17,7 +17,7 @@ export const COURTSPACE: CourtSpaceStudy = {
     { id: "overview", label: "Overview" },
     { id: "research", label: "Research" },
     { id: "solution", label: "Solution" },
-    { id: "results", label: "Results" },
+    { id: "results", label: "Next step" },
   ],
   hero: {
     image: {
@@ -113,30 +113,30 @@ export const COURTSPACE: CourtSpaceStudy = {
         },
         { text: " it took" },
       ],
-      [{ text: "43 minutes and 12 messages", tone: "faded" }],
+      [{ text: "43 minutes and 10 messages", tone: "faded" }],
       [{ text: "in the club chat.”" }],
     ],
     chats: {
       images: [
         {
-          src: `${IMAGES}/chat-first-booking.jpg`,
-          alt: "Telegram chat in Ukrainian: the client asks about free courts, time, equipment and the court number, and sends a receipt.",
+          src: `${IMAGES}/chat-first-booking-blurred.jpg`,
+          alt: "Telegram chat in Ukrainian, club name blurred: the client asks about free courts, time, equipment and the court number, and sends a receipt.",
           width: 1089,
           height: 949,
         },
         {
-          src: `${IMAGES}/chat-second-booking.jpg`,
-          alt: "Second Telegram chat in Ukrainian: agreeing on a later time, equipment and the court number, then a receipt.",
+          src: `${IMAGES}/chat-second-booking-blurred.jpg`,
+          alt: "Second Telegram chat in Ukrainian, club name blurred: agreeing on a later time, equipment and the court number, then a receipt.",
           width: 1089,
           height: 949,
         },
       ],
       source: "Chat with the club,",
-      date: "Telegram · 22.08.2025",
+      date: "Telegram · 22.08 and 21.09.2025",
     },
     method: {
       tag: "How I researched it",
-      text: "I broke two real chats with the club into steps and counted where time was lost: 23 messages across two bookings. Each booking through the chat splits into six stages, and at every stage the client has to ask again.",
+      text: "I broke two real chats with the club into steps and counted where time was lost: 21 messages across two bookings. Each booking through the chat splits into six stages, and at every stage the client has to ask again.",
     },
     stages: {
       label: "Six stages of one booking",
@@ -167,7 +167,7 @@ export const COURTSPACE: CourtSpaceStudy = {
     stats: [
       {
         value: "43 min",
-        caption: "first booking, from first message to confirmation",
+        caption: "first booking, from first to last message, pauses on both sides included",
       },
       { value: "9 min", caption: "second booking, even with a quick admin" },
       { value: "3–4", caption: "back-and-forths just to find a free slot" },
@@ -605,17 +605,17 @@ export const COURTSPACE: CourtSpaceStudy = {
 
   results: {
     intro: {
-      tag: "Results",
-      title: "What changed",
-      titleAccent: "for the player",
+      tag: "Next step",
+      title: "How I'll test it",
+      titleAccent: "with players",
       paragraphs: [
-        "A booking that took six stages and 9 to 43 minutes in the chat is now one flow in the app: club, date, coach, court, summary, payment. The court number, the coach and the payment status are visible before the game. I'll check how it works with real people in a usability test with 5 players, against three criteria:",
+        "A booking that took six stages and 9 to 43 minutes in the chat becomes one flow in the app: club, date, coach, court, summary, payment. The court number, the coach and the payment status are visible before the game. It hasn't been tested yet. The next step is a usability test with 5 players, against three criteria:",
       ],
     },
     cards: [
       {
         title: "Faster than the chat",
-        text: "Booking with a coach and paying takes under 9 minutes, the fastest chat time.",
+        text: "Booking a court and paying takes less time than the faster chat: under 9 minutes.",
       },
       {
         title: "No admin needed",

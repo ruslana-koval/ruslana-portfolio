@@ -38,7 +38,7 @@ export const CV = {
         title: "Product Designer — independent & concept projects",
         period: "2025 – now",
         points: [
-          "**LunaFlow**, SaaS learning platform: interviews and a **survey of 63 students**, **6 personas** and **80+ user stories**. A Maze test of the first version (five tasks) showed where people hesitated and flagged **3 screens with 50%+ misclicks** to fix.",
+          "**LunaFlow**, SaaS learning platform: interviews and a **survey of 63 students**, **4 personas** and **80+ user stories**. A Maze test of the first version (five tasks) showed where people hesitated and flagged **3 screens with 50%+ misclicks** to fix.",
           "**CourtSpace**, booking app: a first club booking took **43 min** of chat. I designed a **six-step flow** where court, coach and price are visible before paying, with payment built in.",
           "**Estateon**, SaaS for property managers: one web app for buildings, contracts and investors instead of spreadsheets; dashboards, data tables and a **token-based design system**.",
           "**The Coat** (e-commerce around complete looks) and **Sono** (iOS music app, mood-based feed).",

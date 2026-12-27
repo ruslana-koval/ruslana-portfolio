@@ -85,8 +85,8 @@ export const ESTATEON: EstateonStudy = {
         "Every property carries a status: active, for rent, sold, under construction or coming soon. Next to it, an income chart puts years side by side, so a drop shows up before anyone builds a report.",
       ],
       image: {
-        src: `${IMAGES}/portfolio-charts.jpg`,
-        alt: "Two dashboard cards: “40% Time saved daily” with a line chart, and a bar chart from January to July.",
+        src: `${IMAGES}/portfolio-overview.jpg`,
+        alt: "Two dashboard cards: “40% Units for rent” with a line chart, and a “Rental income” bar chart from January to July.",
         width: 1242,
         height: 852,
       },
