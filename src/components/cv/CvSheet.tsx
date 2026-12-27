@@ -40,14 +40,9 @@ export const CvSheet = ({ className }: CvSheetProps) => {
         </address>
       </header>
 
-      <div className="flex flex-col gap-2">
-        <p>
-          <BoldText>{CV.summary}</BoldText>
-        </p>
-        <p>
-          <BoldText>{CV.industries}</BoldText>
-        </p>
-      </div>
+      <p>
+        <BoldText>{CV.summary}</BoldText>
+      </p>
 
       <CvSection title={experience.title}>
         {experience.items.map(({ title, period, points }) => (

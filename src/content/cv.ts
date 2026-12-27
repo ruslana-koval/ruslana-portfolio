@@ -28,9 +28,6 @@ export const CV = {
   ] satisfies CvLinkItem[],
   summary:
     "Product designer for **SaaS and EdTech**. **Research-led**: interviews, surveys and usability tests, then flows, UI and design systems in Figma. Background in graphic design in an in-house marketing team. I also prototype and build in code with **AI-assisted development** (Next.js, Vercel).",
-  // Not in the PDF yet.
-  industries:
-    "**Industries:** EdTech, SaaS, e-commerce, mobile apps, music streaming",
   experience: {
     title: "Experience",
     items: [
