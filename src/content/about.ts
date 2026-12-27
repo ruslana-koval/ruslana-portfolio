@@ -8,7 +8,7 @@ export const ABOUT_INTRO = {
   contactLabel: "Get in touch",
   portrait: "/images/about/portrait.jpg",
   portraitAlt:
-    "Ruslana in glasses and a striped T-shirt, sitting in a green armchair in front of bookshelves",
+    "Ruslana smiling in a dark floral dress with a wide white collar, against a dark green backdrop",
 };
 
 export const SERVICES = {
