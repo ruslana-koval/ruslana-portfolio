@@ -151,6 +151,7 @@
   --container-search: 33.375rem;
   --container-sheet: 47.5rem; /* CV: A4 paper */
   --spacing-sidebar: 14.75rem;
+  --spacing-window-inset: 0.625rem; /* from the window edge to the sidebar */
   --spacing-gutter: 5.0625rem; /* side padding of the content card */
 
   /* Shadows */
@@ -492,6 +493,11 @@
 /* For narrow glass panels, where a scrollbar would squeeze the content. */
 @utility scrollbar-hidden {
   scrollbar-width: none;
+}
+
+@utility scrollbar-slim {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink-tertiary) transparent;
 }
 
 /*

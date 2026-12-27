@@ -28,7 +28,7 @@ export const Sidebar = ({
 
   return (
     <div className="glass-rim flex w-full flex-col rounded-panel bg-glass bg-sheen shadow-glass-panel backdrop-blur-glass">
-      <div className="flex min-h-0 flex-col gap-2 scrollbar-hidden overflow-y-auto overscroll-contain rounded-panel p-2.25">
+      <div className="flex min-h-0 grow flex-col gap-2 scrollbar-hidden lg:scrollbar-slim overflow-y-auto overscroll-contain rounded-panel p-2.25">
         <WindowControls
           toggleId={toggleId}
           toggleLabel={toggleLabel}
@@ -40,7 +40,7 @@ export const Sidebar = ({
           <SiteNav />
           <ProjectList />
         </div>
-        <div className="pt-3.5">
+        <div className="mt-auto pt-3.5">
           <ResumeCard />
         </div>
         {children}

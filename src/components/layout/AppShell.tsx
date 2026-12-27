@@ -41,7 +41,7 @@ export const AppShell = ({ searchIndex, children }: AppShellProps) => {
           <aside
             aria-label="Sidebar"
             className={classNames(
-              "sticky top-7.5 hidden max-h-[calc(100dvh-3.125rem)] w-sidebar shrink-0 self-start",
+              "sticky top-window-inset hidden h-[calc(100dvh-2*var(--spacing-window-inset))] w-sidebar shrink-0 self-start",
               isSidebarVisible && "lg:flex",
             )}
           >
