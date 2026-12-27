@@ -684,13 +684,6 @@
     outline-offset: 2px;
   }
 
-  /* The pause button. Videos and timers stop in `motion-pause.ts`. */
-  [data-motion-paused] *,
-  [data-motion-paused] ::before,
-  [data-motion-paused] ::after {
-    animation-play-state: paused !important;
-  }
-
   /* Baseline only: framer-motion animations must also use useReducedMotion. */
   @media (prefers-reduced-motion: reduce) {
     *,

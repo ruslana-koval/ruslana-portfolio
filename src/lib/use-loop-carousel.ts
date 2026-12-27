@@ -7,11 +7,6 @@ import {
   type PointerEvent,
 } from "react";
 import { prefersReducedMotion } from "@/lib/motion";
-import {
-  hideFloatingToggle,
-  registerLoop,
-  useMotionPause,
-} from "@/lib/motion-pause";
 import { useIsPhone } from "@/lib/use-is-phone";
 
 const AUTOPLAY_MS = 4000;
@@ -39,10 +34,8 @@ export const useLoopCarousel = (count: number) => {
   const [isFocused, setIsFocused] = useState(false);
 
   const activeIndex = wrapIndex(position, count);
-  const { isPaused: isMotionPaused } = useMotionPause();
   const isPhone = useIsPhone();
-  const isPaused =
-    isPhone || isMotionPaused || isHovered || isFocused || !isVisible;
+  const isPaused = isPhone || isHovered || isFocused || !isVisible;
 
   useEffect(() => {
     const element = ref.current;
@@ -54,25 +47,6 @@ export const useLoopCarousel = (count: number) => {
     observer.observe(element);
     return () => observer.disconnect();
   }, []);
-
-  useEffect(() => {
-    if (!isPhone) return registerLoop(() => undefined);
-
-    // Nothing moves here on phones, so the pause button must not cover it.
-    const element = ref.current;
-    if (!element) return;
-    let release: (() => void) | undefined;
-    const observer = new IntersectionObserver(([entry]) => {
-      release?.();
-      release = entry.isIntersecting ? hideFloatingToggle() : undefined;
-    });
-    observer.observe(element);
-
-    return () => {
-      observer.disconnect();
-      release?.();
-    };
-  }, [isPhone]);
 
   // `position` restarts the wait after every manual step.
   useEffect(() => {

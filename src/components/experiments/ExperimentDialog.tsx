@@ -5,7 +5,6 @@ import { ExperimentMeta } from "@/components/experiments/ExperimentMeta";
 import { ExperimentPicture } from "@/components/experiments/ExperimentPicture";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
-import { MotionToggle } from "@/components/ui/MotionToggle";
 import { EXPERIMENTS_PAGE, type Experiment } from "@/content/experiments";
 import { classNames } from "@/lib/class-names";
 
@@ -62,7 +61,6 @@ export const ExperimentDialog = ({
         <p aria-hidden="true" className="min-w-0 flex-1 truncate text-title-sm">
           {title}
         </p>
-        <MotionToggle variant="glass" />
         <IconButton
           icon="close"
           label={EXPERIMENTS_PAGE.closeLabel}

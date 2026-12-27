@@ -10,7 +10,6 @@ import { Sidebar } from "@/components/layout/sidebar/Sidebar";
 import { TopBar } from "@/components/layout/TopBar";
 import { SearchProvider } from "@/components/search/SearchProvider";
 import { getButtonClasses } from "@/components/ui/Button";
-import { MotionToggle } from "@/components/ui/MotionToggle";
 import type { SearchGroup } from "@/content/search";
 import { classNames } from "@/lib/class-names";
 import { useRouteFade } from "@/lib/use-route-fade";
@@ -72,11 +71,6 @@ export const AppShell = ({ searchIndex, children }: AppShellProps) => {
               showSidebarId={SHOW_SIDEBAR_ID}
               onShowSidebar={() => toggleSidebar(true)}
               onOpenMenu={() => setIsMenuOpen(true)}
-            />
-            <MotionToggle
-              variant="solid"
-              isFloating
-              className="fixed right-4 bottom-4 z-30 lg:right-8 lg:bottom-6"
             />
             <div ref={contentRef} className="flex flex-1 flex-col">
               {children}
