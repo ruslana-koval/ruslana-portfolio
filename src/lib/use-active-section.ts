@@ -3,24 +3,21 @@ import { useEffect, useState } from "react";
 /** A section becomes active when its top passes this share of the viewport. */
 const ACTIVATION_LINE = 0.35;
 
-/** Rounding tolerance when checking for the end of the page. */
-const PAGE_END_TOLERANCE_PX = 2;
+/** `CaseSection` sets it to the nav item that the section belongs to. */
+const OWNER_SELECTOR = "[data-nav-section]";
 
 const findActiveId = <Id extends string>(ids: Id[]): Id | undefined => {
-  const { scrollHeight } = document.documentElement;
-  const isPageEnd =
-    window.scrollY + window.innerHeight >= scrollHeight - PAGE_END_TOLERANCE_PX;
-  // The last section may be too short to ever reach the line.
-  if (isPageEnd) return ids.at(-1);
-
   const line = window.innerHeight * ACTIVATION_LINE;
-  return ids.findLast((id) => {
-    const section = document.getElementById(id);
-    return section !== null && section.getBoundingClientRect().top <= line;
-  });
+  const section = [
+    ...document.querySelectorAll<HTMLElement>(OWNER_SELECTOR),
+  ].findLast((element) => element.getBoundingClientRect().top <= line);
+  return ids.find((id) => id === section?.dataset.navSection);
 };
 
-/** Id of the section being read. The first one is active above all sections. */
+/**
+ * Nav item of the section being read. A section without an owner belongs to the
+ * one before it. The first item is active above all sections.
+ */
 export const useActiveSection = <Id extends string>(ids: Id[]): Id => {
   const [activeId, setActiveId] = useState(ids[0]);
   const key = ids.join(" ");

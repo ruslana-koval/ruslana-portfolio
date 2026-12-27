@@ -43,11 +43,12 @@ export default function TheCoatPage() {
         <EditorialMobileSection {...THE_COAT.mobile} />
         <EditorialFigureSection
           {...THE_COAT.desktop}
+          navId="solution"
           isFullBleed
           titleClassName="max-w-97"
           className="gap-10 @3xl:mt-12 @3xl:gap-26"
         />
-        <EditorialFigureSection {...THE_COAT.uiKit} />
+        <EditorialFigureSection {...THE_COAT.uiKit} navId="design-system" />
         <GuidelineSection {...THE_COAT.designSystem} />
         <OutcomeSection {...THE_COAT.outcome} />
       </div>

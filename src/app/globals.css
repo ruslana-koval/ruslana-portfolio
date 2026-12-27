@@ -600,6 +600,22 @@
   color: var(--color-ink);
 }
 
+/* Header of a dark case: the glass details are made for light surfaces. */
+[data-case-bar][data-scheme="dark"] {
+  --color-surface: #161616;
+  --color-glass: rgb(255 255 255 / 0.1);
+  --color-glass-thick: rgb(255 255 255 / 0.2);
+  --color-glass-track: rgb(255 255 255 / 0.08);
+  --color-state-hover: rgb(255 255 255 / 0.08);
+  --color-state-pressed: rgb(255 255 255 / 0.14);
+  --background-image-sheen: none;
+  --background-image-sheen-thick: none;
+  --background-image-rim: linear-gradient(
+    rgb(255 255 255 / 0.24),
+    rgb(255 255 255 / 0.08)
+  );
+}
+
 /*
  * Scroll reveal. `Reveal` sets `data-reveal` in the browser, so without
  * JavaScript, in print and with reduced motion everything is simply visible.

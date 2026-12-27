@@ -16,7 +16,7 @@ export const FirstVersionSection = ({
   text,
   tasks,
 }: FirstVersionSectionProps) => (
-  <CaseSection className="gap-8 @3xl:gap-10.5">
+  <CaseSection navId="testing" className="gap-8 @3xl:gap-10.5">
     <SectionHeader {...intro} />
     <div className="grid gap-8 @3xl:grid-cols-[minmax(0,474fr)_minmax(0,468fr)] @3xl:gap-10">
       <MediaCard {...wireframes} className="aspect-[474/463]" />

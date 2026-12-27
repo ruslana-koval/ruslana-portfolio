@@ -1,11 +1,16 @@
 import { CaseFigure } from "@/components/case/CaseFigure";
 import { CaseSection } from "@/components/case/CaseSection";
 import { EditorialHeader } from "@/components/case/EditorialHeader";
-import type { EditorialIntro, FigureContent } from "@/content/cases/types";
+import type {
+  CaseSectionId,
+  EditorialIntro,
+  FigureContent,
+} from "@/content/cases/types";
 
 type EditorialFigureSectionProps = {
   intro: EditorialIntro;
   figure: FigureContent;
+  navId?: CaseSectionId;
   isFullBleed?: boolean;
   titleClassName?: string;
   /** Has to include the gap between the header and the picture. */
@@ -16,11 +21,12 @@ type EditorialFigureSectionProps = {
 export const EditorialFigureSection = ({
   intro,
   figure,
+  navId,
   isFullBleed,
   titleClassName,
   className = "gap-10 @3xl:gap-16",
 }: EditorialFigureSectionProps) => (
-  <CaseSection className={className}>
+  <CaseSection navId={navId} className={className}>
     <EditorialHeader {...intro} titleClassName={titleClassName} />
     <CaseFigure {...figure} isFullBleed={isFullBleed} hasOwnRatio />
   </CaseSection>

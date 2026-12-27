@@ -25,11 +25,11 @@ export const CaseNav = ({ items }: CaseNavProps) => {
   useOverflowEdges(rowRef);
 
   return (
-    <div className="min-w-0 rounded-pill bg-glass-track shadow-glass-track">
+    <div className="relative isolate min-w-0 before:absolute before:inset-0 before:-z-10 before:rounded-pill before:bg-glass-track before:shadow-glass-track max-md:before:inset-y-1">
       <nav
         ref={rowRef}
         aria-label="Case sections"
-        className="scrollbar-hidden isolate rounded-pill p-0.75 max-md:h-11 max-md:data-overflow-start:mask-l-from-[calc(100%-2.5rem)] max-md:data-overflow-end:mask-r-from-[calc(100%-2.5rem)] max-md:snap-x max-md:scroll-px-0.75 max-md:overflow-x-auto max-md:overflow-y-hidden max-md:overscroll-x-contain"
+        className="scrollbar-hidden isolate rounded-pill p-0.75 max-md:h-11 max-md:py-1.75 max-md:data-overflow-start:mask-l-from-[calc(100%-2.5rem)] max-md:data-overflow-end:mask-r-from-[calc(100%-2.5rem)] max-md:snap-x max-md:scroll-px-0.75 max-md:overflow-x-auto max-md:overflow-y-hidden max-md:overscroll-x-contain"
       >
         <ul ref={listRef} className="flex gap-0.5 max-md:h-full max-md:w-max max-md:min-w-full">
           {items.map(({ id, label }) => {
@@ -43,8 +43,8 @@ export const CaseNav = ({ items }: CaseNavProps) => {
                   aria-current={isActive ? "location" : undefined}
                   className={classNames(
                     "flex h-full items-center justify-center rounded-pill px-3 text-center text-body-sm whitespace-nowrap transition duration-select ease-out motion-safe:active:scale-98 md:h-11 md:px-3.75 md:text-body lg:h-9",
-                    // The touch area fills the bar, also around the highlight.
-                    "max-md:after:absolute max-md:after:inset-x-0 max-md:after:-inset-y-0.75",
+                    // The track is 36px high, but the touch area is 44px.
+                    "max-md:after:absolute max-md:after:inset-x-0 max-md:after:-inset-y-1.75",
                     isActive
                       ? "font-semibold"
                       : classNames(IDLE_ROW, "font-medium"),
