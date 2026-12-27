@@ -5,7 +5,6 @@ import { ContentCard } from "@/components/layout/ContentCard";
 import { getPageMetadata } from "@/lib/page-metadata";
 
 export const metadata = getPageMetadata({
-  title: "Ruslana — Product Designer",
   description:
     "Portfolio of Ruslana Koval, a product designer from Irpin, Ukraine. SaaS, web and mobile case studies, from research to interface.",
   path: "/",

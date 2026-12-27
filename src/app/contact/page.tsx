@@ -10,7 +10,7 @@ import { getPageMetadata } from "@/lib/page-metadata";
 const { eyebrow, title, intro, email, writeLabel } = CONTACT_PAGE;
 
 export const metadata = getPageMetadata({
-  title: "Contact — Ruslana, Product Designer",
+  name: "Contact",
   description: intro,
   path: CONTACT_PATH,
 });

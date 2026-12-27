@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { ContentCard } from "@/components/layout/ContentCard";
 import { Button } from "@/components/ui/Button";
+import { getPageTitle } from "@/lib/page-metadata";
 
 export const metadata: Metadata = {
-  title: "Page not found — Ruslana, Product Designer",
+  title: getPageTitle("Page not found"),
   description: "This page does not exist. Go to the start page or see the work.",
 };
 

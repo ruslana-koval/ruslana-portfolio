@@ -12,18 +12,14 @@ import { StatementPanel } from "@/components/case/StatementPanel";
 import { StoryPanel } from "@/components/case/StoryPanel";
 import { SystemStatesSection } from "@/components/case/SystemStatesSection";
 import { COURTSPACE } from "@/content/cases/courtspace";
-import { getProject, getProjectHref } from "@/content/projects";
+import { getProject } from "@/content/projects";
 import { jetbrainsMono, mulish, oswald } from "@/fonts/cases";
 import { classNames } from "@/lib/class-names";
-import { getPageMetadata } from "@/lib/page-metadata";
+import { getCaseMetadata } from "@/lib/page-metadata";
 
 const project = getProject(COURTSPACE.slug);
 
-export const metadata = getPageMetadata({
-  title: `${project.title} — Ruslana, Product Designer`,
-  description: project.searchDescription,
-  path: getProjectHref(project),
-});
+export const metadata = getCaseMetadata(project);
 
 const FONTS = classNames(
   jetbrainsMono.variable,

@@ -6,8 +6,9 @@ import { EXPERIMENTS_PAGE } from "@/content/experiments";
 import { getPageMetadata } from "@/lib/page-metadata";
 
 export const metadata = getPageMetadata({
-  title: "Experiments — Ruslana, Product Designer",
-  description: EXPERIMENTS_PAGE.intro,
+  name: "Experiments",
+  description:
+    "Prototypes and small coded tools by product designer Ruslana Koval, made while learning vibe coding.",
   path: "/experiments",
 });
 

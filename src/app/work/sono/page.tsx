@@ -10,18 +10,14 @@ import { PhonesSection } from "@/components/case/PhonesSection";
 import { UiKitSection } from "@/components/case/UiKitSection";
 import { ValueSection } from "@/components/case/ValueSection";
 import { SONO } from "@/content/cases/sono";
-import { getProject, getProjectHref } from "@/content/projects";
+import { getProject } from "@/content/projects";
 import { anton, jetbrainsMono } from "@/fonts/cases";
 import { classNames } from "@/lib/class-names";
-import { getPageMetadata } from "@/lib/page-metadata";
+import { getCaseMetadata } from "@/lib/page-metadata";
 
 const project = getProject(SONO.slug);
 
-export const metadata = getPageMetadata({
-  title: `${project.title} — Ruslana, Product Designer`,
-  description: project.searchDescription,
-  path: getProjectHref(project),
-});
+export const metadata = getCaseMetadata(project);
 
 const FONTS = classNames(anton.variable, jetbrainsMono.variable);
 

@@ -118,7 +118,7 @@ export const ExperimentDialog = ({
               defaultFit="contain"
               sizes="(min-width: 48rem) 260px, 90vw"
               isEager
-              className="aspect-9/16 max-md:h-[60vh] max-md:max-w-full md:w-full"
+              className="aspect-9/16 max-md:h-[60dvh] max-md:max-w-full md:w-full"
             />
             <figcaption className="px-2.5 text-body-sm text-ink-secondary md:px-1.5">
               {secondMedia.caption}

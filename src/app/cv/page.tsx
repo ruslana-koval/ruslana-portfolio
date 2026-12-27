@@ -1,12 +1,12 @@
 import { CvBar } from "@/components/cv/CvBar";
 import { CvSheet } from "@/components/cv/CvSheet";
 import { ContentCard } from "@/components/layout/ContentCard";
-import { PROFILE } from "@/content/site";
 import { getPageMetadata } from "@/lib/page-metadata";
 
 export const metadata = getPageMetadata({
-  title: "CV — Ruslana, Product Designer",
-  description: `CV of ${PROFILE.fullName}, product designer.`,
+  name: "CV",
+  description:
+    "CV of Ruslana Koval, product designer: experience with SaaS, web and mobile products, skills and education. Read it online or download the PDF.",
   path: "/cv",
 });
 

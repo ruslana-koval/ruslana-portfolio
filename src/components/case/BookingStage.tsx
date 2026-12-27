@@ -22,9 +22,9 @@ export const BookingStage = ({ steps, className }: BookingStageProps) => {
   );
 
   return (
-    <div ref={trackRef} className={classNames("relative h-[480vh]", className)}>
+    <div ref={trackRef} className={classNames("relative h-[480dvh]", className)}>
       {/* The top padding keeps the stage clear of the sticky header. */}
-      <div className="sticky top-0 grid h-screen grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-6 pt-22 pb-6 @4xl:gap-16">
+      <div className="sticky top-0 grid h-dvh grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-6 pt-22 pb-6 @4xl:gap-16">
         <BookingLabels
           steps={steps}
           step={frame.step}
@@ -33,7 +33,7 @@ export const BookingStage = ({ steps, className }: BookingStageProps) => {
         <BookingPhone
           steps={steps}
           frame={frame}
-          className="h-[min(100vh-8.5rem,43rem)]"
+          className="h-[min(100dvh-8.5rem,43rem)]"
         />
         <div className="@4xl:pl-10">
           <StepRail

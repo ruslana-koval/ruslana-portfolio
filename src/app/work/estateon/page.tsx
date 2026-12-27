@@ -6,18 +6,14 @@ import { OverviewSection } from "@/components/case/OverviewSection";
 import { TopicFigureSection } from "@/components/case/TopicFigureSection";
 import { TopicsSection } from "@/components/case/TopicsSection";
 import { ESTATEON } from "@/content/cases/estateon";
-import { getProject, getProjectHref } from "@/content/projects";
+import { getProject } from "@/content/projects";
 import { montserrat, mulish } from "@/fonts/cases";
 import { classNames } from "@/lib/class-names";
-import { getPageMetadata } from "@/lib/page-metadata";
+import { getCaseMetadata } from "@/lib/page-metadata";
 
 const project = getProject(ESTATEON.slug);
 
-export const metadata = getPageMetadata({
-  title: `${project.title} — Ruslana, Product Designer`,
-  description: project.searchDescription,
-  path: getProjectHref(project),
-});
+export const metadata = getCaseMetadata(project);
 
 const FONTS = classNames(montserrat.variable, mulish.variable);
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { notFound } from "next/navigation";
 import { FilterDemo } from "./FilterDemo";
 import { PlaygroundSection } from "./PlaygroundSection";
 import { TokenGallery } from "./TokenGallery";
@@ -34,6 +35,9 @@ const [workEntry, aboutEntry] = NAV_ENTRIES;
 const [firstProject, secondProject] = PROJECTS;
 
 export default function PlaygroundPage() {
+  // A tool for development, not a page of the public site.
+  if (process.env.NODE_ENV === "production") notFound();
+
   return (
     <ContentCard>
       <h1 className="text-display">Playground</h1>
