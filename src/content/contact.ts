@@ -13,6 +13,6 @@ export const CONTACT_PAGE = {
   facts: [
     { label: "Availability", value: "Open to work" },
     { label: "Answers", value: "Within a day" },
-    { label: "Based in", value: "Irpin · remote" },
+    { label: "Based in", value: "Irpin · remote or hybrid" },
   ],
 };

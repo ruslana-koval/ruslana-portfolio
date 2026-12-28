@@ -17,7 +17,7 @@ export type CvStudy = { year: string; name: string; school: string };
 export const CV = {
   name: PROFILE.fullName,
   role: "Product Designer",
-  location: "Irpin, Kyiv region · open to remote",
+  location: "Irpin, Kyiv region · remote or hybrid",
   links: [
     { label: PROFILE.email, href: `mailto:${PROFILE.email}` },
     { label: "linkedin.com/in/ruslana-koval", href: SOCIAL.linkedinUrl },
